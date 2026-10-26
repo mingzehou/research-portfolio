@@ -1,0 +1,113 @@
+﻿sample,group,value
+Control_01,Control,4.935
+Control_02,Control,4.613
+Control_03,Control,4.029
+Control_04,Control,5.453
+Control_05,Control,5.914
+Control_06,Control,4.937
+Control_07,Control,4.368
+Control_08,Control,6.449
+Control_09,Control,4.65
+Control_10,Control,5.751
+Control_11,Control,5.764
+Control_12,Control,5.0
+Control_13,Control,5.516
+Control_14,Control,6.006
+Control_15,Control,4.951
+Control_16,Control,4.913
+Control_17,Control,4.692
+Control_18,Control,4.961
+Control_19,Control,5.187
+Control_20,Control,4.281
+Control_21,Control,5.482
+Control_22,Control,5.261
+Control_23,Control,6.037
+Control_24,Control,4.648
+Control_25,Control,6.61
+Control_26,Control,5.58
+Control_27,Control,5.681
+Control_28,Control,5.302
+Low_dose_01,Low dose,6.966
+Low_dose_02,Low dose,6.717
+Low_dose_03,Low dose,6.689
+Low_dose_04,Low dose,7.216
+Low_dose_05,Low dose,7.254
+Low_dose_06,Low dose,7.331
+Low_dose_07,Low dose,6.505
+Low_dose_08,Low dose,5.628
+Low_dose_09,Low dose,6.549
+Low_dose_10,Low dose,6.324
+Low_dose_11,Low dose,6.794
+Low_dose_12,Low dose,7.555
+Low_dose_13,Low dose,5.009
+Low_dose_14,Low dose,5.792
+Low_dose_15,Low dose,6.691
+Low_dose_16,Low dose,6.236
+Low_dose_17,Low dose,5.555
+Low_dose_18,Low dose,7.158
+Low_dose_19,Low dose,6.263
+Low_dose_20,Low dose,7.404
+Low_dose_21,Low dose,7.702
+Low_dose_22,Low dose,6.909
+Low_dose_23,Low dose,6.47
+Low_dose_24,Low dose,7.194
+Low_dose_25,Low dose,5.43
+Low_dose_26,Low dose,6.43
+Low_dose_27,Low dose,7.066
+Low_dose_28,Low dose,7.392
+High_dose_01,High dose,9.485
+High_dose_02,High dose,9.051
+High_dose_03,High dose,10.737
+High_dose_04,High dose,9.654
+High_dose_05,High dose,9.569
+High_dose_06,High dose,10.444
+High_dose_07,High dose,10.401
+High_dose_08,High dose,9.501
+High_dose_09,High dose,8.176
+High_dose_10,High dose,7.857
+High_dose_11,High dose,9.19
+High_dose_12,High dose,8.987
+High_dose_13,High dose,9.927
+High_dose_14,High dose,8.797
+High_dose_15,High dose,9.08
+High_dose_16,High dose,9.004
+High_dose_17,High dose,9.328
+High_dose_18,High dose,8.419
+High_dose_19,High dose,8.64
+High_dose_20,High dose,7.368
+High_dose_21,High dose,8.847
+High_dose_22,High dose,8.655
+High_dose_23,High dose,9.234
+High_dose_24,High dose,8.089
+High_dose_25,High dose,10.239
+High_dose_26,High dose,10.62
+High_dose_27,High dose,9.695
+High_dose_28,High dose,10.098
+Recovery_01,Recovery,8.305
+Recovery_02,Recovery,7.499
+Recovery_03,Recovery,6.863
+Recovery_04,Recovery,8.129
+Recovery_05,Recovery,7.318
+Recovery_06,Recovery,6.952
+Recovery_07,Recovery,6.751
+Recovery_08,Recovery,6.919
+Recovery_09,Recovery,7.288
+Recovery_10,Recovery,6.249
+Recovery_11,Recovery,6.661
+Recovery_12,Recovery,7.744
+Recovery_13,Recovery,7.074
+Recovery_14,Recovery,7.626
+Recovery_15,Recovery,8.721
+Recovery_16,Recovery,6.852
+Recovery_17,Recovery,8.214
+Recovery_18,Recovery,7.372
+Recovery_19,Recovery,7.066
+Recovery_20,Recovery,7.746
+Recovery_21,Recovery,6.232
+Recovery_22,Recovery,8.533
+Recovery_23,Recovery,7.616
+Recovery_24,Recovery,7.462
+Recovery_25,Recovery,7.353
+Recovery_26,Recovery,6.959
+Recovery_27,Recovery,7.609
+Recovery_28,Recovery,6.579

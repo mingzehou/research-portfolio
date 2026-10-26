@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{
+    "direction":{"enum":["auto","wide_to_long","long_to_wide"],"default":"auto"},
+    "id_columns":{"type":["array","null"],"items":{"type":"string"},"uniqueItems":true,"default":null},
+    "value_columns":{"type":["array","null"],"items":{"type":"string"},"uniqueItems":true,"default":null},
+    "index_columns":{"type":["array","null"],"items":{"type":"string"},"uniqueItems":true,"default":null},
+    "column_column":{"type":["string","null"],"default":"auto"},
+    "value_column":{"type":["string","null"],"default":"auto"},
+    "variable_name":{"type":"string","minLength":1,"maxLength":80,"default":"sample"},
+    "output_value_name":{"type":"string","minLength":1,"maxLength":80,"default":"value"},
+    "aggregation":{"enum":["error","mean","median","sum","min","max","first"],"default":"error"},
+    "drop_missing_values":{"type":"boolean","default":false},
+    "header_row":{"oneOf":[{"const":"auto"},{"type":"integer","minimum":0}],"default":"auto"},
+    "sheet_name":{"oneOf":[{"type":"string"},{"type":"integer","minimum":0}],"default":0},
+    "title":{"type":["string","null"],"maxLength":160,"default":null},
+    "figure_width":{"type":"number","minimum":6,"maximum":24,"default":10},"figure_height":{"type":"number","minimum":4,"maximum":20,"default":6},
+    "font_scale":{"type":"number","minimum":0.6,"maximum":2,"default":0.9},"dpi":{"type":"integer","minimum":72,"maximum":600,"default":300}
+  },"additionalProperties":false
+}

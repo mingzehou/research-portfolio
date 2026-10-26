@@ -1,0 +1,17 @@
+## Config file
+lr:              1e-4
+weight_decay:    1e-5
+power:           0.9
+epochs:          100
+number_classes:  4
+batch_size_tr:   1
+batch_size_va:   1
+modalities:      ['flair', 't1', 't1ce', 't2']
+path_to_data:    '../Brats2018/MICCAI_BraTS_2018_Data_Training/'
+path_to_log:     './results/'
+progress_p:      0.1
+validation_p:    0.1
+test_p:          0.2
+inputshape:      [160, 192, 128]
+weight_mispath:  0.6
+weight_content:  0.2

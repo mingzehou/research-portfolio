@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.chromomap",
+  "slug": "chromomap",
+  "name": "染色体基因分布图",
+  "version": "1.0.0",
+  "publisher": "BioClaw Official",
+  "description": "在整套染色体上展示基因、QTL、SNP 或其他基因组区间的位置与分组。",
+  "kind": "analysis",
+  "category": "植物基因组与农业生信",
+  "tags": ["染色体", "基因分布", "基因定位", "QTL", "区间图"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0-preview.27"}, "platforms": ["windows-x64"]},
+  "routing": {
+    "summary": "将基因、QTL、SNP 或区间坐标定位到整套染色体上并按分组着色。",
+    "keywords": ["染色体基因分布图", "基因定位图", "QTL定位", "染色体位置", "chromosome map"]
+  },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls", "ods", "gff", "gff3"],
+  "inputContract": {
+    "kind": "genomic-intervals",
+    "layouts": ["table", "gff"],
+    "headerDetection": true,
+    "guide": {
+      "title": "染色体坐标或 GFF 注释",
+      "description": "坐标表至少包含染色体和起点；终点、标签、分组及染色体长度可选。",
+      "tips": ["坐标建议使用 bp", "同一染色体的长度可以只填写一次或重复填写", "GFF 会优先读取 ##sequence-region 中的长度"]
+    },
+    "examples": [{"id": "maize-genes", "label": "玉米候选基因染色体分布", "path": "assets/example-chromomap.csv", "layout": "table"}]
+  },
+  "entry": "scripts/render_chromomap.py",
+  "actions": [{"name": "render_chromomap", "description": "绘制整套染色体基因与区间分布图", "parameters": "actions/render-chromomap.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

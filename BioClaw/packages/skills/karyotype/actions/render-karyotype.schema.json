@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "chromosome_column": {"type": ["string", "null"], "default": "auto", "title": "染色体列"},
+    "chromosome_length_column": {"type": ["string", "null"], "default": "auto", "title": "染色体长度列"},
+    "centromere_start_column": {"type": ["string", "null"], "default": "auto", "title": "着丝粒起点列"},
+    "centromere_end_column": {"type": ["string", "null"], "default": "auto", "title": "着丝粒终点列"},
+    "band_start_column": {"type": ["string", "null"], "default": "auto", "title": "区带起点列"},
+    "band_end_column": {"type": ["string", "null"], "default": "auto", "title": "区带终点列"},
+    "band_label_column": {"type": ["string", "null"], "default": "auto", "title": "区带标签列"},
+    "band_color_column": {"type": ["string", "null"], "default": "auto", "title": "区带颜色列"},
+    "chromosome_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#dbe6f2", "title": "染色体颜色"},
+    "centromere_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#f2b84b", "title": "着丝粒颜色"},
+    "outline_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#50657d", "title": "轮廓颜色"},
+    "title": {"type": ["string", "null"], "maxLength": 160, "default": null, "title": "标题"},
+    "figure_width": {"type": "number", "minimum": 6, "maximum": 30, "default": 14, "title": "图宽"},
+    "figure_height": {"type": "number", "minimum": 5, "maximum": 24, "default": 8, "title": "图高"},
+    "font_scale": {"type": "number", "minimum": 0.6, "maximum": 2, "default": 0.9, "title": "字体缩放"},
+    "dpi": {"type": "integer", "minimum": 72, "maximum": 600, "default": 300, "title": "DPI"},
+    "chromosome_width": {"type": "number", "minimum": 0.18, "maximum": 0.8, "default": 0.42, "title": "染色体宽度"},
+    "show_band_labels": {"type": "boolean", "default": false, "title": "显示区带标签"},
+    "show_lengths": {"type": "boolean", "default": true, "title": "显示染色体长度"},
+    "show_legend": {"type": "boolean", "default": true, "title": "显示图例"},
+    "header_row": {"oneOf": [{"const": "auto"}, {"type": "integer", "minimum": 0}], "default": "auto"},
+    "sheet_name": {"oneOf": [{"type": "string"}, {"type": "integer", "minimum": 0}], "default": 0}
+  },
+  "additionalProperties": false
+}

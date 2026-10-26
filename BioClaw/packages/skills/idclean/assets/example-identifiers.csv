@@ -1,0 +1,15 @@
+Identifier,Note
+ENSG00000141510.18,demo_1
+ ENSMUSG00000059552.7 ,demo_2
+NM_000546.6,demo_3
+NP_000537.3,demo_4
+P04637,demo_5
+Q9H0H5,demo_6
+Zm00001eb000010.1,demo_7
+GO:0008150,demo_8
+K00844,demo_9
+BRCA1; BRCA1.2,demo_10
+TP53| P04637,demo_11
+"""AT1G01010.1""",demo_12
+,demo_13
+***invalid***,demo_14

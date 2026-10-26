@@ -1,0 +1,5575 @@
+{
+  "items": [
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.alpha",
+      "slug": "alpha",
+      "name": "Alpha 多样性",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "从微生物丰度矩阵计算观察特征数、Shannon、Simpson、Chao1 和 Pielou 均匀度等 Alpha 指数。",
+      "kind": "analysis",
+      "category": "微生物组与宏基因组",
+      "tags": [
+        "Alpha多样性",
+        "Shannon",
+        "Simpson",
+        "Chao1",
+        "丰富度"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "从丰度矩阵计算样本内丰富度、多样性和均匀度指标。",
+        "keywords": [
+          "Alpha多样性",
+          "Shannon指数",
+          "Simpson指数",
+          "Chao1",
+          "物种丰富度",
+          "均匀度"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "abundance-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "微生物丰度矩阵",
+          "description": "支持特征×样本或样本×特征宽表；原始计数最适合丰富度和 Chao1 计算。",
+          "tips": [
+            "不要输入负数或中心化后的丰度",
+            "不同测序深度会影响观察特征数和 Chao1",
+            "样本名可使用 Group_01 形式自动分组"
+          ]
+        },
+        "examples": [
+          {
+            "id": "microbiome-alpha",
+            "label": "三组根际微生物丰度示例",
+            "path": "assets/example-microbiome-abundance.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/render_alpha.py",
+      "actions": [
+        {
+          "name": "render_alpha",
+          "description": "计算并展示 Alpha 多样性",
+          "parameters": "actions/render-alpha.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 132319,
+        "sha256": "211fabfe70592cf0e4e5e529378583a47b77a282ed09a64b0bca9557ff9bacba",
+        "downloadUrl": "/api/v1/skills/alpha/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/alpha/versions/1.0.1/preview",
+      "publishedAt": "2026-08-30T13:43:24.306Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.alphatest",
+      "slug": "alphatest",
+      "name": "Alpha 多样性组间检验",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "对 Alpha 多样性指数执行 Mann–Whitney U 或 Kruskal–Wallis 检验，并进行两两比较和 BH 校正。",
+      "kind": "analysis",
+      "category": "微生物组与宏基因组",
+      "tags": [
+        "Alpha多样性",
+        "组间检验",
+        "Kruskal-Wallis",
+        "Mann-Whitney",
+        "多重校正"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "检验两个或多个分组之间的 Alpha 多样性差异，并输出效应量和校正后 p 值。",
+        "keywords": [
+          "Alpha组间检验",
+          "Alpha差异",
+          "Kruskal-Wallis",
+          "Mann-Whitney",
+          "多样性显著性",
+          "两两比较"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "alpha-diversity-table-or-abundance-matrix",
+        "layouts": [
+          "alpha-index-table",
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "Alpha 指数表或丰度矩阵",
+          "description": "优先使用含 sample、group 和 Shannon 等指标的表；也可直接输入丰度矩阵并自动计算指数。",
+          "tips": [
+            "每组至少需要两个有效样本",
+            "两个分组使用 Mann–Whitney U，多组使用 Kruskal–Wallis",
+            "两两比较默认使用 BH 方法校正"
+          ]
+        },
+        "examples": [
+          {
+            "id": "alpha-group-test",
+            "label": "三组 Alpha 多样性指数示例",
+            "path": "assets/example-alpha-diversity.csv",
+            "layout": "alpha-index-table"
+          }
+        ]
+      },
+      "entry": "scripts/render_alphatest.py",
+      "actions": [
+        {
+          "name": "render_alphatest",
+          "description": "执行 Alpha 多样性组间检验",
+          "parameters": "actions/render-alphatest.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 95801,
+        "sha256": "4ff190659283f965c226b78e447341073fbfdf48a260ecaf77fd336b6d386de5",
+        "downloadUrl": "/api/v1/skills/alphatest/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/alphatest/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T14:08:42.370Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.beta",
+      "slug": "beta",
+      "name": "Beta 多样性",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "计算微生物群落样本距离、PCoA、PERMANOVA 和组内离散度，评估组间群落结构差异。",
+      "kind": "analysis",
+      "category": "微生物组与宏基因组",
+      "tags": [
+        "Beta多样性",
+        "PERMANOVA",
+        "Bray-Curtis",
+        "PCoA",
+        "群落结构"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "计算 Beta 多样性距离，执行 PERMANOVA、两两比较和组内离散度检查。",
+        "keywords": [
+          "Beta多样性",
+          "PERMANOVA",
+          "群落差异",
+          "Bray-Curtis",
+          "组内离散度",
+          "beta diversity"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "abundance-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "带分组信息的微生物丰度矩阵",
+          "description": "支持特征×样本或样本×特征；样本名采用 Group_01 形式时自动识别分组。",
+          "tips": [
+            "至少需要两个分组",
+            "建议每组至少 3 个样本",
+            "PERMANOVA 应同时查看组内离散度是否显著不同"
+          ]
+        },
+        "examples": [
+          {
+            "id": "microbiome-beta",
+            "label": "三组根际微生物丰度示例",
+            "path": "assets/example-microbiome-abundance.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/render_beta.py",
+      "actions": [
+        {
+          "name": "render_beta",
+          "description": "执行 Beta 多样性与 PERMANOVA",
+          "parameters": "actions/render-beta.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 125803,
+        "sha256": "d9106aeb51604d96284275707f68fd6aef5ef37d42ac45704dcff0eeffeff18c",
+        "downloadUrl": "/api/v1/skills/beta/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/beta/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T14:08:42.389Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.seqstats",
+      "slug": "seqstats",
+      "name": "FASTA/FASTQ 序列统计",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "快速统计 FASTA/FASTQ 的长度、GC、N50、模糊碱基和测序质量。",
+      "kind": "analysis",
+      "category": "序列分析",
+      "tags": [
+        "FASTA",
+        "FASTQ",
+        "序列质控",
+        "GC",
+        "N50"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "离线检查 FASTA/FASTQ 序列长度、组成和质量分布。",
+        "keywords": [
+          "FASTA",
+          "FASTQ",
+          "序列统计",
+          "序列质控",
+          "GC含量",
+          "N50",
+          "read length"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "fasta",
+        "fa",
+        "fna",
+        "faa",
+        "fas",
+        "fastq",
+        "fq",
+        "fasta.gz",
+        "fa.gz",
+        "fna.gz",
+        "faa.gz",
+        "fastq.gz",
+        "fq.gz"
+      ],
+      "inputContract": {
+        "kind": "sequence",
+        "layouts": [
+          "fasta",
+          "fastq"
+        ],
+        "headerDetection": false,
+        "guide": {
+          "title": "FASTA 或 FASTQ 序列文件",
+          "description": "支持核酸、蛋白序列以及 gzip 压缩文件。",
+          "tips": [
+            "FASTQ 每条记录必须包含四行",
+            "核酸文件会计算 GC 和 N 比例",
+            "超大文件可限制读取记录数"
+          ]
+        },
+        "examples": [
+          {
+            "id": "sequences",
+            "label": "示例基因序列",
+            "path": "assets/example-sequences.fasta",
+            "layout": "fasta"
+          }
+        ]
+      },
+      "entry": "scripts/analyze_seqstats.py",
+      "actions": [
+        {
+          "name": "analyze_seqstats",
+          "description": "统计 FASTA/FASTQ 序列质量",
+          "parameters": "actions/analyze-seqstats.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 139578,
+        "sha256": "072d1a63851185b12a0c0986cbc497a014c3f45920cb46e6f4581c0b949d21b0",
+        "downloadUrl": "/api/v1/skills/seqstats/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/seqstats/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.796Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.hubgenes",
+      "slug": "hubgenes",
+      "name": "Hub 基因筛选",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "从加权共表达、PPI 或其他生物网络中计算多种中心性并筛选候选 Hub 基因。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "Hub基因",
+        "网络分析",
+        "中心性",
+        "共表达网络",
+        "PPI"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对加权生物网络计算中心性和综合 Hub 分数，输出候选核心基因排名。",
+        "keywords": [
+          "Hub基因",
+          "核心基因",
+          "关键节点",
+          "网络中心性",
+          "hub gene",
+          "PPI hub"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "network-edge-list",
+        "layouts": [
+          "edge-list"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "生物网络边表",
+          "description": "每行一条边，至少包含 source 和 target；weight 可选。",
+          "tips": [
+            "共表达网络可使用相关系数作为 weight",
+            "PPI 网络没有权重时默认每条边权重为 1",
+            "负权重会保留符号，中心性计算使用绝对连接强度"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-network",
+            "label": "玉米调控网络 Hub 示例",
+            "path": "assets/example-hub-network.csv",
+            "layout": "edge-list"
+          }
+        ]
+      },
+      "entry": "scripts/render_hubgenes.py",
+      "actions": [
+        {
+          "name": "render_hubgenes",
+          "description": "计算并展示候选 Hub 基因",
+          "parameters": "actions/render-hubgenes.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 290513,
+        "sha256": "e8fb293f95b77ac942e5f38a1659ac8bd46743d2264c8ea0eb1c48f6688b54df",
+        "downloadUrl": "/api/v1/skills/hubgenes/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/hubgenes/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T12:15:11.178Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.pca",
+      "slug": "pca",
+      "name": "PCA 降维",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "对表达或丰度矩阵进行主成分分析，输出样本得分图、解释方差、得分与载荷表。",
+      "kind": "analysis",
+      "category": "降维分析",
+      "tags": [
+        "PCA",
+        "主成分分析",
+        "降维",
+        "样本聚类"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对样本×特征矩阵进行主成分分析，查看主要变异方向和样本在 PC 空间中的分布。",
+        "keywords": [
+          "PCA",
+          "pca图",
+          "主成分分析",
+          "降维",
+          "样本分布",
+          "主成分"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "tab.gz",
+        "txt.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "numeric-matrix",
+        "layouts": [
+          "wide",
+          "long",
+          "transposed-wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "PCA 矩阵格式",
+          "description": "默认一行一个特征、一列一个样本；也可自动识别长表或样本在行的转置表。",
+          "tips": [
+            "第一列推荐为唯一特征名。",
+            "至少需要 3 个样本和 2 个有效特征。",
+            "常数特征会被移除并记录在警告中。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "expression-matrix",
+            "label": "表达矩阵",
+            "path": "assets/example-pca.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/run_pca.py",
+      "actions": [
+        {
+          "name": "run_pca",
+          "description": "执行 PCA 并绘制 PC1/PC2 得分图",
+          "parameters": "actions/run-pca.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 105701,
+        "sha256": "faa57a754d00215e62b0c0ca076f6cc2d045fafcce257e2df26c5b50e8f33cd9",
+        "downloadUrl": "/api/v1/skills/pca/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/pca/versions/1.1.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.035Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.ordination",
+      "slug": "ordination",
+      "name": "PCoA 与 NMDS",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "从丰度矩阵计算样本距离，执行 PCoA 与非度量多维尺度分析并输出可复现排序坐标。",
+      "kind": "analysis",
+      "category": "微生物组与宏基因组",
+      "tags": [
+        "PCoA",
+        "NMDS",
+        "排序分析",
+        "Bray-Curtis",
+        "微生物组"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对微生物丰度或多组学矩阵执行 PCoA、NMDS 和样本距离排序。",
+        "keywords": [
+          "PCoA",
+          "NMDS",
+          "主坐标分析",
+          "非度量多维尺度",
+          "排序分析",
+          "beta排序"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "abundance-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "微生物丰度矩阵",
+          "description": "支持特征×样本或样本×特征宽表，样本名使用 Group_01 形式时可自动识别分组。",
+          "tips": [
+            "丰度不能为负数",
+            "特征列可命名 Feature、Taxon、OTU 或 ASV",
+            "建议保留至少 3 个样本和 2 个非零特征"
+          ]
+        },
+        "examples": [
+          {
+            "id": "microbiome-ordination",
+            "label": "三组根际微生物丰度示例",
+            "path": "assets/example-microbiome-abundance.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/render_ordination.py",
+      "actions": [
+        {
+          "name": "render_ordination",
+          "description": "执行 PCoA 与 NMDS 排序分析",
+          "parameters": "actions/render-ordination.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 104806,
+        "sha256": "f385dbf9f0fc2477dfef7241a4df7bda4f94bcd385c245fc60287dc7b73afc93",
+        "downloadUrl": "/api/v1/skills/ordination/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/ordination/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T14:08:42.407Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.qqplot",
+      "slug": "qqplot",
+      "name": "QQ 图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "根据关联检验 P 值生成期望与观测 -log10(P) QQ 图、置信带和 lambda GC。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "QQ图",
+        "GWAS",
+        "P值",
+        "基因组膨胀"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "绘制关联检验 P 值的 QQ 图并检查整体偏离。",
+        "keywords": [
+          "QQ图",
+          "qq plot",
+          "GWAS",
+          "lambda GC",
+          "P值分布"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "association-results",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "QQ 图数据格式",
+          "description": "每行一项检验，至少包含 P value 列。",
+          "tips": [
+            "P 值必须大于 0 且不超过 1。",
+            "可直接使用 GWAS 结果表。",
+            "无效或缺失 P 值会被忽略并记录。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "association-pvalues",
+            "label": "关联检验 P 值",
+            "path": "assets/example-qqplot.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_qqplot.py",
+      "actions": [
+        {
+          "name": "render_qqplot",
+          "description": "绘制关联检验 QQ 图",
+          "parameters": "actions/render-qqplot.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 130852,
+        "sha256": "24354b136fc3582d2c3e2189ff140d0e0780a00ed82e8c413896bba62106f180",
+        "downloadUrl": "/api/v1/skills/qqplot/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/qqplot/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:28:41.176Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.roc",
+      "slug": "roc",
+      "name": "ROC 与 PR 曲线",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "评估二分类模型或生物标志物，输出 ROC、PR 曲线及性能指标。",
+      "kind": "analysis",
+      "category": "模型评估",
+      "tags": [
+        "ROC",
+        "PR曲线",
+        "AUC",
+        "分类模型"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "用真实标签与预测分数计算 ROC、PR、AUC 和平均精确率。",
+        "keywords": [
+          "ROC",
+          "AUC",
+          "PR曲线",
+          "分类器",
+          "生物标志物",
+          "模型评估"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "二分类预测结果",
+          "description": "每行一个样本-模型预测，包含真实标签和连续分数。",
+          "tips": [
+            "分数越大应越倾向阳性",
+            "同一文件可包含 model 列比较多个模型",
+            "必须同时包含正负样本"
+          ]
+        },
+        "examples": [
+          {
+            "id": "biomarker",
+            "label": "两个生物标志物模型",
+            "path": "assets/example-roc.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/analyze_roc.py",
+      "actions": [
+        {
+          "name": "analyze_roc",
+          "description": "计算并绘制 ROC 与 PR 曲线",
+          "parameters": "actions/analyze-roc.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 143335,
+        "sha256": "3389869c09c0e7da57345487e54bfa677c127ea14428bd81a4861931c7371514",
+        "downloadUrl": "/api/v1/skills/roc/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/roc/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.770Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.snpdensity",
+      "slug": "snpdensity",
+      "name": "SNP 密度图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "从 VCF 或变异坐标表按窗口统计并展示各染色体 SNP 密度。",
+      "kind": "analysis",
+      "category": "植物基因组与农业生信",
+      "tags": [
+        "SNP密度",
+        "VCF",
+        "变异分布",
+        "滑动窗口",
+        "染色体"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "从 VCF 或变异坐标按窗口计算 SNP 密度并绘制染色体密度热条图。",
+        "keywords": [
+          "SNP密度图",
+          "变异密度",
+          "VCF密度",
+          "滑动窗口统计",
+          "variant density"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "vcf",
+        "vcf.gz",
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "variant-coordinates",
+        "layouts": [
+          "vcf",
+          "table"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "VCF 或变异坐标表",
+          "description": "表格至少包含染色体和位置；染色体长度可选。VCF 可直接选择。",
+          "tips": [
+            "位置单位使用 bp",
+            "window_size 与 step_size 控制统计窗口",
+            "大文件只输出窗口统计，不复制全部基因型"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-snp-density",
+            "label": "玉米 SNP 聚集分布",
+            "path": "assets/example-snpdensity.csv",
+            "layout": "table"
+          }
+        ]
+      },
+      "entry": "scripts/render_snpdensity.py",
+      "actions": [
+        {
+          "name": "render_snpdensity",
+          "description": "计算并绘制染色体 SNP 密度",
+          "parameters": "actions/render-snpdensity.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 128603,
+        "sha256": "ecc1210ecdc9b800f46075cc37bc55453f01de5c4a7b05b31a102830277b807b",
+        "downloadUrl": "/api/v1/skills/snpdensity/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/snpdensity/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T09:28:14.214Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.setplot",
+      "slug": "setplot",
+      "name": "Venn 与 UpSet",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "读取元素与集合关系，生成 2–3 集合 Venn 图或多集合 UpSet 交集图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "Venn",
+        "UpSet",
+        "集合交集",
+        "重叠"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "展示两个或多个集合的重叠关系与交集规模。",
+        "keywords": [
+          "venn",
+          "upset",
+          "集合交集",
+          "韦恩图",
+          "重叠"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "set-membership",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "集合关系数据格式",
+          "description": "推荐包含 item 和 set 两列，同一 item 可属于多个集合。",
+          "tips": [
+            "2–3 个集合可使用 Venn 模式。",
+            "4 个及以上集合建议使用 UpSet。",
+            "重复的 item-set 组合会自动去重。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "gene-sets",
+            "label": "三个基因集合",
+            "path": "assets/example-setplot.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_setplot.py",
+      "actions": [
+        {
+          "name": "render_setplot",
+          "description": "绘制 Venn 或 UpSet 图",
+          "parameters": "actions/render-setplot.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 188518,
+        "sha256": "0135e688c71f9d6aeacb456dff741277187d697834ad69771648ec7bee801c10",
+        "downloadUrl": "/api/v1/skills/setplot/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/setplot/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.099Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.diff2group",
+      "slug": "diff2group",
+      "name": "两组差异分析",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "比较两个实验组的标准化连续组学数据，输出显著性、效应量和标准化差异结果。",
+      "kind": "analysis",
+      "category": "统计分析",
+      "tags": [
+        "两组差异",
+        "Welch t检验",
+        "Mann-Whitney",
+        "BH校正",
+        "效应量"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对两个独立实验组的标准化表达量、丰度或连续表型执行差异检验。",
+        "keywords": [
+          "两组差异",
+          "处理组对照组",
+          "差异特征",
+          "Welch t",
+          "Mann Whitney",
+          "组间比较"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "grouped-omics-measurements",
+        "layouts": [
+          "long",
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "两组连续组学数据",
+          "description": "支持 feature/sample/group/value 长表，或样本名可识别分组的组学宽矩阵。",
+          "tips": [
+            "宽矩阵样本名可采用 Control_01、Treatment_01 格式",
+            "也可另选包含 Sample 和 Group 的分组表",
+            "原始 RNA-seq counts 请使用专门计数模型"
+          ]
+        },
+        "examples": [
+          {
+            "id": "two-group-expression",
+            "label": "两组标准化表达矩阵",
+            "path": "assets/example-two-group-expression.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/run_diff2group.py",
+      "actions": [
+        {
+          "name": "run_diff2group",
+          "description": "执行两组差异分析",
+          "parameters": "actions/run-diff2group.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 166388,
+        "sha256": "54f6bf33b7ebc946bab120bab57625916ceea2303264e0b2efeb15fe30b35e75",
+        "downloadUrl": "/api/v1/skills/diff2group/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/diff2group/versions/1.0.0/preview",
+      "publishedAt": "2026-08-22T12:06:30.905Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.pathwaychord",
+      "slug": "pathwaychord",
+      "name": "基因—通路弦图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "展示基因与通路、GO 条目或功能类别之间的多对多关联，并输出结构化汇总。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "弦图",
+        "基因通路",
+        "功能关联",
+        "GO",
+        "富集结果"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "把基因与通路或功能条目的多对多关系绘制为弦图。",
+        "keywords": [
+          "基因通路弦图",
+          "通路弦图",
+          "gene pathway chord",
+          "基因GO关系",
+          "功能关联弦图"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "gene-pathway-links",
+        "layouts": [
+          "long-table"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "基因—通路长表",
+          "description": "每行一条基因与通路关联，至少包含 gene 和 pathway；weight、gene_group 可选。",
+          "tips": [
+            "权重可以是富集贡献、命中计数或其他非负关联强度",
+            "没有权重时每条关联按 1 处理",
+            "建议先筛选有解释价值的通路，避免图中过度拥挤"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-gene-pathway",
+            "label": "玉米基因—通路弦图示例",
+            "path": "assets/example-gene-pathway.csv",
+            "layout": "long-table"
+          }
+        ]
+      },
+      "entry": "scripts/render_pathwaychord.py",
+      "actions": [
+        {
+          "name": "render_pathwaychord",
+          "description": "绘制基因—通路弦图",
+          "parameters": "actions/render-pathwaychord.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 575506,
+        "sha256": "7c661c552e58485f7fbbf1f76400af593a13cf8bf06b1091abe634708d783fa1",
+        "downloadUrl": "/api/v1/skills/pathwaychord/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/pathwaychord/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T12:15:11.309Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.genemap",
+      "slug": "genemap",
+      "name": "基因与序列结构图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "从注释表、GFF 或 GenBank 绘制基因、质粒和序列特征结构图。",
+      "kind": "analysis",
+      "category": "序列分析",
+      "tags": [
+        "基因结构图",
+        "质粒图",
+        "GFF",
+        "GenBank",
+        "序列注释"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "将基因组坐标与方向绘制为基因、操纵子或序列结构图。",
+        "keywords": [
+          "基因结构图",
+          "基因图",
+          "质粒图",
+          "GFF",
+          "GenBank",
+          "gene map",
+          "locus"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "gff",
+        "gff3",
+        "gb",
+        "gbk",
+        "genbank"
+      ],
+      "inputContract": {
+        "kind": "annotation",
+        "layouts": [
+          "table",
+          "gff",
+          "genbank"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "序列特征注释",
+          "description": "支持简化坐标表、GFF/GFF3 或 GenBank。",
+          "tips": [
+            "坐标表至少包含 start 和 end",
+            "strand 可使用 +、-、1、-1",
+            "重叠特征会自动分配轨道"
+          ]
+        },
+        "examples": [
+          {
+            "id": "plasmid-region",
+            "label": "示例基因区段",
+            "path": "assets/example-genemap.csv",
+            "layout": "table"
+          }
+        ]
+      },
+      "entry": "scripts/render_genemap.py",
+      "actions": [
+        {
+          "name": "render_genemap",
+          "description": "绘制基因与序列结构图",
+          "parameters": "actions/render-genemap.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 98281,
+        "sha256": "186faa557884c4c88a57795d6947a67921771027c6038d5846bdac538f6638a3",
+        "downloadUrl": "/api/v1/skills/genemap/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/genemap/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.728Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.idclean",
+      "slug": "idclean",
+      "name": "基因与蛋白 ID 清洗",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "清理基因、转录本和蛋白 ID，拆分复合值、移除版本号并生成去重映射。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "基因ID",
+        "蛋白ID",
+        "ID清洗",
+        "去重"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "整理混杂的基因或蛋白编号并识别常见 ID 格式。",
+        "keywords": [
+          "ID清洗",
+          "基因编号整理",
+          "蛋白ID",
+          "去版本号",
+          "Ensembl版本号"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "identifier-table",
+        "layouts": [
+          "records"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "基因或蛋白 ID 表",
+          "description": "一行一个 ID，或在单元格中用分号、逗号或竖线分隔多个 ID。",
+          "tips": [
+            "推荐列名 ID、GeneID、ProteinID 或 Accession",
+            "默认移除末尾版本号",
+            "跨数据库转换应使用独立注释映射工具"
+          ]
+        },
+        "examples": [
+          {
+            "id": "mixed-identifiers",
+            "label": "混合基因蛋白 ID 示例",
+            "path": "assets/example-identifiers.csv",
+            "layout": "records"
+          }
+        ]
+      },
+      "entry": "scripts/run_idclean.py",
+      "actions": [
+        {
+          "name": "clean_identifiers",
+          "description": "清洗基因与蛋白 ID",
+          "parameters": "actions/clean-identifiers.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 62827,
+        "sha256": "6109b84eb008cc830d74d80a6980072c70f5d3fa174752e40eb54fcf41e9c31a",
+        "downloadUrl": "/api/v1/skills/idclean/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/idclean/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T15:03:32.180Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.genefamily",
+      "slug": "genefamily",
+      "name": "基因家族结构综合图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "将系统发育树、亚家族、保守基序、蛋白结构域与外显子结构按基因顺序对齐展示。",
+      "kind": "analysis",
+      "category": "植物基因组与农业生信",
+      "tags": [
+        "基因家族",
+        "系统发育树",
+        "motif",
+        "蛋白结构域",
+        "基因结构"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对齐展示基因家族的进化关系、亚家族、motif、蛋白结构域和外显子结构。",
+        "keywords": [
+          "基因家族结构图",
+          "基因家族综合图",
+          "进化树加motif",
+          "蛋白结构域",
+          "外显子结构",
+          "gene family structure"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "zip"
+      ],
+      "inputContract": {
+        "kind": "gene-family-package",
+        "layouts": [
+          "standard-zip"
+        ],
+        "headerDetection": false,
+        "guide": {
+          "title": "基因家族结构 ZIP 数据包",
+          "description": "ZIP 中必须包含 tree.nwk 和 genes.csv，可选 motifs.csv、domains.csv 与 structures.csv。",
+          "tips": [
+            "所有表的 gene_id 应与树末端名称一致",
+            "蛋白与基因结构坐标分别使用各自长度",
+            "可直接下载示例 ZIP 后替换同名文件"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-nac-family",
+            "label": "玉米 NAC 基因家族示例",
+            "path": "assets/example-genefamily.zip",
+            "layout": "standard-zip"
+          }
+        ]
+      },
+      "entry": "scripts/render_genefamily.py",
+      "actions": [
+        {
+          "name": "render_genefamily",
+          "description": "绘制基因家族结构综合图",
+          "parameters": "actions/render-genefamily.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 151102,
+        "sha256": "3c78fa5a7c4526683ced9048886c85a5cfbaa2df410ebe68ae95296fb39dfc28",
+        "downloadUrl": "/api/v1/skills/genefamily/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/genefamily/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T09:28:14.126Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.gmtcheck",
+      "slug": "gmtcheck",
+      "name": "基因集与 GMT 检查",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "检查 GMT 或条目—基因长表的结构、重复条目、重复基因、空值和基因集大小，输出可复用的标准 GMT 与成员表。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "GMT",
+        "基因集",
+        "通路注释",
+        "格式检查"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "检查、清洗或转换 GMT 基因集文件，为 ORA 和 GSEA 准备注释资源。",
+        "keywords": [
+          "检查GMT",
+          "整理基因集",
+          "基因集格式",
+          "通路注释检查",
+          "GMT转长表"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "gmt",
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "gene-set-collection",
+        "layouts": [
+          "gmt",
+          "long-records"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "基因集或 GMT 文件",
+          "description": "GMT 每行依次为条目 ID、描述和一个或多个基因；也可使用每行一条条目—基因关系的长表。",
+          "tips": [
+            "GMT 使用制表符分隔",
+            "基因 ID 类型应在整个文件中保持一致",
+            "清洗不会把物种 ID 自动转换成另一套 ID"
+          ]
+        },
+        "examples": [
+          {
+            "id": "example-pathways",
+            "label": "示例基因集 GMT",
+            "path": "assets/example-pathways.gmt",
+            "layout": "gmt"
+          }
+        ]
+      },
+      "entry": "scripts/run_gmtcheck.py",
+      "actions": [
+        {
+          "name": "run_gmtcheck",
+          "description": "检查并整理基因集文件",
+          "parameters": "actions/run-gmtcheck.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 164246,
+        "sha256": "bdc56da9922a02141bb0de05e9d5f695c1727018513554802a75d98edfb05cf4",
+        "downloadUrl": "/api/v1/skills/gmtcheck/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/gmtcheck/versions/1.0.0/preview",
+      "publishedAt": "2026-08-23T07:20:31.686Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.enrichcompare",
+      "slug": "enrichcompare",
+      "name": "多组富集比较",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "整合多个分组或对比的富集结果，生成气泡图、显著性热图与统一结果表。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "富集分析",
+        "多组比较",
+        "GO",
+        "KEGG",
+        "气泡图"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "比较多个实验组或多个差异对比的通路富集结果。",
+        "keywords": [
+          "多组富集比较",
+          "富集气泡图",
+          "多个GO结果",
+          "多个KEGG结果",
+          "通路比较"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "enrichment-results",
+        "layouts": [
+          "long-records"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "多组富集结果长表",
+          "description": "每行一个组别或对比中的一个富集条目，至少包含 Group、Term 和 P 值。",
+          "tips": [
+            "可选 GeneRatio、Count 和 FDR 列",
+            "Group 表示实验组或差异对比",
+            "本 Skill 比较既有结果，不重新访问数据库做富集"
+          ]
+        },
+        "examples": [
+          {
+            "id": "multi-group-enrichment",
+            "label": "三个差异对比的富集结果示例",
+            "path": "assets/example-enrichment-comparison.csv",
+            "layout": "long-records"
+          }
+        ]
+      },
+      "entry": "scripts/run_enrichcompare.py",
+      "actions": [
+        {
+          "name": "compare_enrichment",
+          "description": "比较多组富集结果",
+          "parameters": "actions/compare-enrichment.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 191695,
+        "sha256": "34e1db1e417a1f5813eca37f9fde1c15cbc1ccd80c052cc9f3fb565f74f89aa7",
+        "downloadUrl": "/api/v1/skills/enrichcompare/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/enrichcompare/versions/1.1.0/preview",
+      "publishedAt": "2026-08-23T07:19:56.432Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.diffmulti",
+      "slug": "diffmulti",
+      "name": "多组差异分析",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "比较三个及以上实验组，执行总体检验、BH 校正、效应量估计和两两比较。",
+      "kind": "analysis",
+      "category": "统计分析",
+      "tags": [
+        "多组差异",
+        "Welch ANOVA",
+        "Kruskal-Wallis",
+        "两两比较",
+        "效应量"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对三个及以上实验组的连续组学数据执行总体差异检验和两两比较。",
+        "keywords": [
+          "多组差异",
+          "多处理比较",
+          "ANOVA",
+          "Kruskal Wallis",
+          "总体检验",
+          "两两比较"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "grouped-omics-measurements",
+        "layouts": [
+          "long",
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "至少三组的连续组学数据",
+          "description": "支持长表或组学宽矩阵，输出总体检验与每个组对的标准差异结果。",
+          "tips": [
+            "每组建议至少 3 个生物学重复",
+            "非正态或等级数据可选择 Kruskal–Wallis",
+            "原始 RNA-seq counts 请使用专门计数模型"
+          ]
+        },
+        "examples": [
+          {
+            "id": "multi-group-expression",
+            "label": "三组标准化表达数据",
+            "path": "assets/example-multi-group-expression.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/run_diffmulti.py",
+      "actions": [
+        {
+          "name": "run_diffmulti",
+          "description": "执行多组差异分析",
+          "parameters": "actions/run-diffmulti.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 324357,
+        "sha256": "0f478a5709d35fa914a1fa299d641c01a617182c17655dbb0248fe65588d0e4d",
+        "downloadUrl": "/api/v1/skills/diffmulti/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/diffmulti/versions/1.0.0/preview",
+      "publishedAt": "2026-08-22T12:06:30.977Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.enrichment",
+      "slug": "enrichment",
+      "name": "富集气泡图",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "从 GO、KEGG 或其他功能富集结果中识别条目、富集比例、计数和显著性并绘制气泡图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "富集分析",
+        "气泡图",
+        "GO",
+        "KEGG"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "将 GO、KEGG 等富集分析结果绘制为气泡图。",
+        "keywords": [
+          "富集气泡图",
+          "enrichment",
+          "GO",
+          "KEGG",
+          "通路富集"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "enrichment-results",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "富集结果数据格式",
+          "description": "每行一个功能条目，包含 term、GeneRatio 或 Count，以及 P 值、FDR 或 padj。",
+          "tips": [
+            "GeneRatio 可写成 12/180 或小数。",
+            "优先使用 padj、FDR 或 qvalue 着色。",
+            "兼容 BioClaw 标准字段 term_name、gene_ratio 和 overlap_count。",
+            "该 Skill 只绘图，不重新进行富集检验。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "go-results",
+            "label": "GO 富集结果",
+            "path": "assets/example-enrichment.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_enrichment.py",
+      "actions": [
+        {
+          "name": "render_enrichment",
+          "description": "绘制富集气泡图",
+          "parameters": "actions/render-enrichment.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 227635,
+        "sha256": "360428ed2551d021e5e4cbdc232f51cbc558b85ea83ba0d2b09007b50c8458ab",
+        "downloadUrl": "/api/v1/skills/enrichment/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/enrichment/versions/1.1.0/preview",
+      "publishedAt": "2026-08-23T07:20:31.594Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.enrichresult",
+      "slug": "enrichresult",
+      "name": "富集结果整理",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "识别并统一 ORA、GSEA、clusterProfiler、g:Profiler 及常见 GO/KEGG/Reactome 结果字段，输出标准富集表和显著条目。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "富集结果",
+        "字段标准化",
+        "GO",
+        "KEGG",
+        "GSEA"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "清洗和统一来自不同富集工具的结果，为气泡图、多组比较和弦图准备输入。",
+        "keywords": [
+          "整理富集结果",
+          "富集表清洗",
+          "clusterProfiler结果",
+          "GSEA结果整理",
+          "GO结果标准化",
+          "KEGG结果标准化"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "enrichment-results",
+        "layouts": [
+          "wide",
+          "long-records"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "已有富集结果表",
+          "description": "每行一个条目，至少包含条目 ID 或名称以及 P 值/FDR。",
+          "tips": [
+            "支持 GeneRatio 分数形式和小数形式",
+            "缺少 padj 时按本次全部有效条目计算 BH",
+            "保留来源、比较、方法、命中基因和效应字段"
+          ]
+        },
+        "examples": [
+          {
+            "id": "example-mixed-result",
+            "label": "常见富集结果示例",
+            "path": "assets/example-mixed-enrichment.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/run_enrichresult.py",
+      "actions": [
+        {
+          "name": "run_enrichresult",
+          "description": "整理和筛选富集结果",
+          "parameters": "actions/run-enrichresult.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 196729,
+        "sha256": "5f2e51285272ff9caf25aa7b891c63f9e3418df69c6a4a1934028e6c432bd26e",
+        "downloadUrl": "/api/v1/skills/enrichresult/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/enrichresult/versions/1.0.0/preview",
+      "publishedAt": "2026-08-23T07:20:31.634Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.diffresult",
+      "slug": "diffresult",
+      "name": "差异结果整理",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "自动识别并统一差异分析结果的特征、效应、P 值和校正 P 值列，导出标准结果和上下调列表。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "差异结果",
+        "DESeq2",
+        "edgeR",
+        "limma",
+        "列名清洗",
+        "上下调筛选"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "整理来自 DESeq2、edgeR、limma 或其他软件的差异结果并准备下游输入。",
+        "keywords": [
+          "整理差异结果",
+          "差异表清洗",
+          "DESeq2结果",
+          "edgeR结果",
+          "limma结果",
+          "上下调基因"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "differential-results",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "已有差异分析结果表",
+          "description": "每行一个特征，至少包含效应列以及 P 值或校正 P 值列。",
+          "tips": [
+            "常见 gene、log2FoldChange、logFC、PValue、padj、FDR 可自动识别",
+            "普通 Fold Change 会转换为 log2FC",
+            "本 Skill 不重新执行差异检验"
+          ]
+        },
+        "examples": [
+          {
+            "id": "messy-differential-results",
+            "label": "常见差异结果",
+            "path": "assets/example-differential-results.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/run_diffresult.py",
+      "actions": [
+        {
+          "name": "run_diffresult",
+          "description": "整理和筛选差异结果",
+          "parameters": "actions/run-diffresult.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 164846,
+        "sha256": "026c3173452e5108621d4f904a470826348da73f63b7d3da88d543ed03823c32",
+        "downloadUrl": "/api/v1/skills/diffresult/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/diffresult/versions/1.0.0/preview",
+      "publishedAt": "2026-08-22T12:06:31.065Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.scatter",
+      "slug": "scatter",
+      "name": "散点图",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "从常见表格中识别横纵坐标和可选分组列，生成可复现的散点图与绘图数据。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "散点图",
+        "相关性",
+        "分组",
+        "可视化"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "绘制两个连续变量之间的散点图，可按分组着色并添加回归趋势线。",
+        "keywords": [
+          "散点图",
+          "scatter",
+          "相关图",
+          "回归线",
+          "两个变量"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "tab.gz",
+        "txt.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "散点图数据格式",
+          "description": "每行是一条观测，至少包含两个数值列；分组列可选。",
+          "tips": [
+            "推荐把坐标列命名为 x 和 y。",
+            "也可以在运行参数中明确指定任意列。",
+            "表头前允许少量说明行。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "grouped-scatter",
+            "label": "带分组的散点数据",
+            "path": "assets/example-scatter.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_scatter.py",
+      "actions": [
+        {
+          "name": "render_scatter",
+          "description": "绘制散点图",
+          "parameters": "actions/render-scatter.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 241099,
+        "sha256": "f7f4a88e5bb8c69f3621c752a8d9f16eddc646fda50c60a1d5f46be934a298ee",
+        "downloadUrl": "/api/v1/skills/scatter/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/scatter/versions/1.1.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.079Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.manhattan",
+      "slug": "manhattan",
+      "name": "曼哈顿图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "读取染色体、位置和关联 P 值，绘制全基因组 Manhattan 图并标注显著位点。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "曼哈顿图",
+        "GWAS",
+        "SNP",
+        "关联分析"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "将 GWAS 染色体位置与 P 值绘制为 Manhattan 图。",
+        "keywords": [
+          "曼哈顿图",
+          "manhattan",
+          "GWAS",
+          "SNP",
+          "全基因组关联"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "gwas-results",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "GWAS 数据格式",
+          "description": "每行一个标记，至少包含 chromosome、position 和 P value 列。",
+          "tips": [
+            "染色体可使用 1、2…或 Chr1、Chr2…。",
+            "P 值必须位于 0 到 1 之间。",
+            "marker/SNP 列可用于标注最显著位点。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "gwas-results",
+            "label": "多染色体 GWAS 结果",
+            "path": "assets/example-manhattan.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_manhattan.py",
+      "actions": [
+        {
+          "name": "render_manhattan",
+          "description": "绘制 GWAS Manhattan 图",
+          "parameters": "actions/render-manhattan.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 90013,
+        "sha256": "931785545397c6dadea2acf206ad297b5c807b4f7cb0c13d6fc9c3d7871bfcb3",
+        "downloadUrl": "/api/v1/skills/manhattan/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/manhattan/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.019Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.chromomap",
+      "slug": "chromomap",
+      "name": "染色体基因分布图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "在整套染色体上展示基因、QTL、SNP 或其他基因组区间的位置与分组。",
+      "kind": "analysis",
+      "category": "植物基因组与农业生信",
+      "tags": [
+        "染色体",
+        "基因分布",
+        "基因定位",
+        "QTL",
+        "区间图"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "将基因、QTL、SNP 或区间坐标定位到整套染色体上并按分组着色。",
+        "keywords": [
+          "染色体基因分布图",
+          "基因定位图",
+          "QTL定位",
+          "染色体位置",
+          "chromosome map"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods",
+        "gff",
+        "gff3"
+      ],
+      "inputContract": {
+        "kind": "genomic-intervals",
+        "layouts": [
+          "table",
+          "gff"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "染色体坐标或 GFF 注释",
+          "description": "坐标表至少包含染色体和起点；终点、标签、分组及染色体长度可选。",
+          "tips": [
+            "坐标建议使用 bp",
+            "同一染色体的长度可以只填写一次或重复填写",
+            "GFF 会优先读取 ##sequence-region 中的长度"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-genes",
+            "label": "玉米候选基因染色体分布",
+            "path": "assets/example-chromomap.csv",
+            "layout": "table"
+          }
+        ]
+      },
+      "entry": "scripts/render_chromomap.py",
+      "actions": [
+        {
+          "name": "render_chromomap",
+          "description": "绘制整套染色体基因与区间分布图",
+          "parameters": "actions/render-chromomap.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 289708,
+        "sha256": "7c43057cdff41a4f0535c7623ae93552bec6ab970287e20231d5cb4cd661ad4c",
+        "downloadUrl": "/api/v1/skills/chromomap/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/chromomap/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T09:28:14.083Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.karyotype",
+      "slug": "karyotype",
+      "name": "染色体核型图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "按真实染色体长度、着丝粒和可选区带坐标绘制整套染色体核型图。",
+      "kind": "analysis",
+      "category": "植物基因组与农业生信",
+      "tags": [
+        "核型图",
+        "染色体",
+        "着丝粒",
+        "ideogram",
+        "区带"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "根据染色体长度、着丝粒和区带坐标绘制共享尺度的染色体核型图。",
+        "keywords": [
+          "核型图",
+          "染色体核型",
+          "染色体模式图",
+          "着丝粒图",
+          "karyotype",
+          "ideogram"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "chromosome-ideogram",
+        "layouts": [
+          "chromosome-rows",
+          "band-rows"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "染色体长度、着丝粒与区带表",
+          "description": "至少包含染色体和染色体长度；着丝粒起止、区带起止、标签和颜色可选。",
+          "tips": [
+            "同一染色体可用多行描述不同区带",
+            "所有坐标使用相同单位，建议 bp",
+            "缺少着丝粒时仍可绘制无缢痕的染色体模式图"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-karyotype",
+            "label": "玉米染色体核型示例",
+            "path": "assets/example-karyotype.csv",
+            "layout": "band-rows"
+          }
+        ]
+      },
+      "entry": "scripts/render_karyotype.py",
+      "actions": [
+        {
+          "name": "render_karyotype",
+          "description": "绘制染色体核型与区带图",
+          "parameters": "actions/render-karyotype.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 68064,
+        "sha256": "370dacbdc4a72f1f62d2a08061f2ad25c443853f0b18cc563c67f23fe219827a",
+        "downloadUrl": "/api/v1/skills/karyotype/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/karyotype/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T09:28:14.172Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.barplot",
+      "slug": "barplot",
+      "name": "柱状图与误差线",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "按分类和可选分组汇总数值，绘制带 SD、SE 或 95% CI 误差线的柱状图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "柱状图",
+        "误差线",
+        "均值",
+        "分组比较"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "汇总分组数值并绘制柱状图与误差线。",
+        "keywords": [
+          "柱状图",
+          "barplot",
+          "误差线",
+          "error bar",
+          "均值比较"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "柱状图数据格式",
+          "description": "推荐包含 category、value 和可选 group 列；每行一条重复观测。",
+          "tips": [
+            "Skill 会按分类和分组计算均值。",
+            "error_bar 可选 SD、SE、95% CI 或 none。",
+            "至少需要一个分类列和一个数值列。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "treatment-yield",
+            "label": "处理组重复测量",
+            "path": "assets/example-barplot.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_barplot.py",
+      "actions": [
+        {
+          "name": "render_barplot",
+          "description": "绘制柱状图与误差线",
+          "parameters": "actions/render-barplot.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 50000,
+        "sha256": "6606513a0109a7877c77e54d7dc501dbb05e253852bedb6b8012bc0a98415c43",
+        "downloadUrl": "/api/v1/skills/barplot/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/barplot/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:21.844Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.groupcheck",
+      "slug": "groupcheck",
+      "name": "样本分组表校验",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "检查样本分组表中的空值、重复样本、冲突映射、批次列和过小分组。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "样本分组",
+        "实验设计",
+        "分组校验",
+        "批次"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "验证样本名、组别与批次信息是否完整且一致。",
+        "keywords": [
+          "分组表校验",
+          "样本分组",
+          "实验设计表",
+          "检查组别",
+          "重复样本"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "sample-metadata",
+        "layouts": [
+          "records"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "样本分组表",
+          "description": "每行一个样本，至少包含样本列和分组列，可选批次列。",
+          "tips": [
+            "推荐列名 Sample、Group、Batch",
+            "同一样本只能对应一个分组",
+            "每组建议至少 3 个样本"
+          ]
+        },
+        "examples": [
+          {
+            "id": "sample-groups",
+            "label": "样本分组与批次示例",
+            "path": "assets/example-sample-groups.csv",
+            "layout": "records"
+          }
+        ]
+      },
+      "entry": "scripts/run_groupcheck.py",
+      "actions": [
+        {
+          "name": "validate_groups",
+          "description": "校验样本分组表",
+          "parameters": "actions/validate-groups.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 67572,
+        "sha256": "147094bdb721574271a652a5d2a3e6a05b855d1cdfefbf62663051a0cccd6603",
+        "downloadUrl": "/api/v1/skills/groupcheck/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/groupcheck/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T15:03:32.159Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.sampleqc",
+      "slug": "sampleqc",
+      "name": "样本质量评估",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "从组学矩阵评估样本总量、检出特征、缺失率、相关性与 PCA 离群风险。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "样本质控",
+        "异常样本",
+        "样本相关性",
+        "PCA"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "在下游分析前检查样本质量并标记需要复核的样本。",
+        "keywords": [
+          "样本质量评估",
+          "样本质控",
+          "异常样本",
+          "样本相关性",
+          "PCA质控"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "omics-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "用于样本质控的组学矩阵",
+          "description": "支持特征×样本或样本×特征矩阵，样本名采用 Group_01 形式时可自动分组着色。",
+          "tips": [
+            "至少需要 3 个样本",
+            "风险标记仅提示人工复核",
+            "不会自动删除任何样本"
+          ]
+        },
+        "examples": [
+          {
+            "id": "sample-quality",
+            "label": "含一个质量偏低样本的表达矩阵",
+            "path": "assets/example-expression-matrix.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/run_sampleqc.py",
+      "actions": [
+        {
+          "name": "assess_sample_quality",
+          "description": "评估组学矩阵中的样本质量",
+          "parameters": "actions/assess-sample-quality.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 150567,
+        "sha256": "000445200f14255a49f598fde95553626048d7cfbf6105412be1baad13bb75eb",
+        "downloadUrl": "/api/v1/skills/sampleqc/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/sampleqc/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T15:03:32.257Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.forest",
+      "slug": "forest",
+      "name": "森林图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "绘制回归、关联分析或 Meta 分析的效应值与置信区间。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "森林图",
+        "置信区间",
+        "效应值",
+        "Meta分析"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "将效应估计、置信区间与可选 P 值绘制为森林图。",
+        "keywords": [
+          "森林图",
+          "效应值",
+          "置信区间",
+          "OR",
+          "HR",
+          "meta analysis",
+          "forest plot"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "效应值结果表",
+          "description": "每行一个条目，包含标签、估计值、下限和上限。",
+          "tips": [
+            "区间下限不得大于估计值",
+            "比值型效应常使用参考线 1",
+            "可选 group 和 pvalue 列"
+          ]
+        },
+        "examples": [
+          {
+            "id": "traits",
+            "label": "多性状效应值",
+            "path": "assets/example-forest.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_forest.py",
+      "actions": [
+        {
+          "name": "render_forest",
+          "description": "绘制森林图",
+          "parameters": "actions/render-forest.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 161276,
+        "sha256": "c13f42790c79c396e3eb2b857e6a18e5fca37f899a6a438f945a338814c7f5e8",
+        "downloadUrl": "/api/v1/skills/forest/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/forest/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.676Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.volcano",
+      "slug": "volcano",
+      "name": "火山图",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "读取差异分析结果中的倍数变化与显著性列，分类上调、下调和非显著特征并生成火山图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "火山图",
+        "差异分析",
+        "log2FC",
+        "P值"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "根据 log2 fold change 和 P 值或校正 P 值绘制差异分析火山图。",
+        "keywords": [
+          "火山图",
+          "volcano",
+          "差异基因",
+          "差异表达",
+          "log2fc",
+          "pvalue",
+          "padj"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "tab.gz",
+        "txt.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "differential-results",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "火山图数据格式",
+          "description": "每行一个特征，至少包含 log2FC 与 P 值或校正 P 值列。",
+          "tips": [
+            "常见列名 log2FoldChange、logFC、PValue、padj、FDR 可自动识别。",
+            "推荐保留 gene 或 feature 列用于标注。",
+            "阈值只用于图形分类，不重新进行差异检验。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "differential-results",
+            "label": "差异分析结果",
+            "path": "assets/example-volcano.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_volcano.py",
+      "actions": [
+        {
+          "name": "render_volcano",
+          "description": "绘制差异分析火山图",
+          "parameters": "actions/render-volcano.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 215045,
+        "sha256": "88a7e71d0dd8ba598b759d26dfd258cad04da003bd1eb267c37764be1aef4e1c",
+        "downloadUrl": "/api/v1/skills/volcano/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/volcano/versions/1.1.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.127Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.distribution",
+      "slug": "distribution",
+      "name": "直方图与密度图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "识别连续数值和可选分组列，生成直方图、密度曲线或叠加分布图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "直方图",
+        "密度图",
+        "分布",
+        "频数"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "绘制连续变量的直方图、密度图或分组分布。",
+        "keywords": [
+          "直方图",
+          "密度图",
+          "histogram",
+          "density",
+          "分布"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "分布图数据格式",
+          "description": "至少包含一个连续数值列，可选一个分组列。",
+          "tips": [
+            "推荐数值列命名 value 或 measurement。",
+            "分组列可命名 group、treatment 或 condition。",
+            "缺失数值会被忽略并记录。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "grouped-values",
+            "label": "两组连续测量值",
+            "path": "assets/example-distribution.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_distribution.py",
+      "actions": [
+        {
+          "name": "render_distribution",
+          "description": "绘制直方图或密度图",
+          "parameters": "actions/render-distribution.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 138485,
+        "sha256": "40a0f1ebc32ea55c6e539d3acc67045c210f4cfccbb3e8523b46f1d58c72036d",
+        "downloadUrl": "/api/v1/skills/distribution/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/distribution/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:21.941Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.correlation",
+      "slug": "correlation",
+      "name": "相关性热图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "计算数值变量的 Pearson 或 Spearman 相关性，生成聚类相关性热图与相关矩阵。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "相关性",
+        "相关矩阵",
+        "热图",
+        "聚类"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "计算数值变量间相关系数并绘制相关性聚类热图。",
+        "keywords": [
+          "相关性热图",
+          "相关矩阵",
+          "correlation",
+          "pearson",
+          "spearman"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "相关性分析数据格式",
+          "description": "每行一条观测，每列一个数值变量；非数值标识列会自动忽略。",
+          "tips": [
+            "至少保留两个数值列。",
+            "缺失值按成对完整观测计算。",
+            "可在参数中选择 Pearson 或 Spearman。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "traits",
+            "label": "表型与组学指标",
+            "path": "assets/example-correlation.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/render_correlation.py",
+      "actions": [
+        {
+          "name": "render_correlation",
+          "description": "计算并绘制相关性热图",
+          "parameters": "actions/render-correlation.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 166813,
+        "sha256": "864bc106ac0669cb24214279c449c311db910c55fcf11e07241136f2721ccd9c",
+        "downloadUrl": "/api/v1/skills/correlation/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/correlation/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:21.918Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.transpose",
+      "slug": "transpose",
+      "name": "矩阵转置与方向识别",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "识别矩阵中样本和特征所在方向，并按用户确认的目标方向保留或转置数据。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "矩阵转置",
+        "方向识别",
+        "样本",
+        "特征",
+        "行列转换"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "判断矩阵行列角色，并转换为特征×样本或样本×特征方向。",
+        "keywords": [
+          "矩阵转置",
+          "行列反了",
+          "样本在行",
+          "基因在列",
+          "transpose",
+          "features by samples",
+          "samples by features"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide",
+          "transposed-wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "带行标识的数值矩阵",
+          "description": "第一列应包含样本或特征标识，其余列为数值。",
+          "tips": [
+            "自动模式会判断当前方向",
+            "目标方向必须在运行计划中确认",
+            "重复或空白行列标识会被阻止"
+          ]
+        },
+        "examples": [
+          {
+            "id": "samples-in-rows",
+            "label": "样本位于行的表达矩阵",
+            "path": "assets/example-transpose.csv",
+            "layout": "transposed-wide"
+          }
+        ]
+      },
+      "entry": "scripts/transpose_matrix.py",
+      "actions": [
+        {
+          "name": "transpose_matrix",
+          "description": "识别并转换矩阵方向",
+          "parameters": "actions/transpose-matrix.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 160570,
+        "sha256": "0e094462585a4ec39d9fa4de1ea3b1ebf50364b406ab5c153f1f205fbd0c5103",
+        "downloadUrl": "/api/v1/skills/transpose/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/transpose/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T07:57:12.170Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.boxplot",
+      "slug": "boxplot",
+      "name": "箱线图与小提琴图",
+      "version": "1.1.0",
+      "publisher": "BioClaw Official",
+      "description": "比较一个或多个分组的数值分布，生成箱线图或小提琴图及整理后的绘图数据。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "箱线图",
+        "小提琴图",
+        "分组比较",
+        "分布"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "比较分组数据的中位数、离散程度和分布形态，可绘制箱线图或小提琴图。",
+        "keywords": [
+          "箱线图",
+          "boxplot",
+          "小提琴图",
+          "violin",
+          "分组分布",
+          "数据分布"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "tab.gz",
+        "txt.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide",
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "分布图数据格式",
+          "description": "支持“分组列+数值列”的长表，也支持每个数值列代表一组的宽表。",
+          "tips": [
+            "长表推荐列名 group 和 value。",
+            "宽表会把各数值列自动转换为分组。",
+            "缺失值会被忽略并写入警告。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "long-groups",
+            "label": "长表分组数据",
+            "path": "assets/example-boxplot.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_boxplot.py",
+      "actions": [
+        {
+          "name": "render_boxplot",
+          "description": "绘制箱线图或小提琴图",
+          "parameters": "actions/render-boxplot.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 163989,
+        "sha256": "4888f0303b31412bdf523255ea68b5c5646b4519c2afe780e0e6d47949e86670",
+        "downloadUrl": "/api/v1/skills/boxplot/versions/1.1.0/download"
+      },
+      "previewUrl": "/api/v1/skills/boxplot/versions/1.1.0/preview",
+      "publishedAt": "2026-08-15T12:47:21.876Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.preprocess",
+      "slug": "preprocess",
+      "name": "组学矩阵预处理",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "对组学矩阵执行缺失值处理、低质量过滤、归一化、变换与标准化。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "矩阵预处理",
+        "归一化",
+        "缺失值",
+        "标准化"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "生成适合后续统计和可视化的处理后组学矩阵。",
+        "keywords": [
+          "矩阵预处理",
+          "归一化",
+          "标准化",
+          "缺失值填补",
+          "低表达过滤"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "omics-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "待预处理的组学矩阵",
+          "description": "支持表达量、丰度或连续型组学宽表。",
+          "tips": [
+            "保留未经处理的原文件",
+            "自动模式会记录每个处理步骤",
+            "若已有明确预处理方案可在运行参数中指定"
+          ]
+        },
+        "examples": [
+          {
+            "id": "expression-preprocess",
+            "label": "三组表达矩阵预处理示例",
+            "path": "assets/example-expression-matrix.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/run_preprocess.py",
+      "actions": [
+        {
+          "name": "preprocess_matrix",
+          "description": "预处理组学矩阵",
+          "parameters": "actions/preprocess-matrix.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 147833,
+        "sha256": "9de7f72fc6d19f4c5ed66e587160ff8aff869e0319af72cdf0d6517a789d8252",
+        "downloadUrl": "/api/v1/skills/preprocess/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/preprocess/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T15:03:32.224Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.abundance",
+      "slug": "abundance",
+      "name": "组成丰度堆叠图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "将物种、代谢物或功能类别组成绘制为绝对或相对丰度堆叠图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "丰度图",
+        "堆叠图",
+        "组成数据",
+        "微生物组"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "从长表或宽表绘制样本组成与相对丰度堆叠图。",
+        "keywords": [
+          "丰度图",
+          "物种组成",
+          "相对丰度",
+          "堆叠图",
+          "abundance",
+          "composition"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long",
+          "wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "组成丰度表",
+          "description": "支持 sample/category/value 长表或样本×类别宽表。",
+          "tips": [
+            "丰度必须为非负数",
+            "相对丰度会按样本归一化",
+            "低丰度类别可合并为 Other"
+          ]
+        },
+        "examples": [
+          {
+            "id": "taxa",
+            "label": "微生物相对丰度",
+            "path": "assets/example-abundance.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_abundance.py",
+      "actions": [
+        {
+          "name": "render_abundance",
+          "description": "绘制组成丰度堆叠图",
+          "parameters": "actions/render-abundance.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 121213,
+        "sha256": "acba29b94f77f937580014d7a9e36aaeb2430dc412fe6408c4de83e21fd97591",
+        "downloadUrl": "/api/v1/skills/abundance/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/abundance/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.629Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.modules",
+      "slug": "modules",
+      "name": "网络模块识别",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "从加权共表达、PPI 或调控网络中识别连接紧密的功能模块并生成模块网络图。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "网络模块",
+        "Louvain",
+        "社群发现",
+        "共表达网络",
+        "PPI"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "识别生物网络中的拓扑模块，输出节点模块归属、模块统计和可视化。",
+        "keywords": [
+          "网络模块",
+          "模块识别",
+          "功能模块",
+          "Louvain",
+          "community detection",
+          "共表达模块"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "network-edge-list",
+        "layouts": [
+          "edge-list"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "生物网络边表",
+          "description": "每行一条边，至少包含 source 和 target；weight 可选。",
+          "tips": [
+            "共表达网络可使用相关系数作为 weight",
+            "PPI 网络没有权重时默认每条边权重为 1",
+            "负权重保留符号，模块识别使用绝对连接强度"
+          ]
+        },
+        "examples": [
+          {
+            "id": "maize-modules",
+            "label": "玉米调控网络模块示例",
+            "path": "assets/example-module-network.csv",
+            "layout": "edge-list"
+          }
+        ]
+      },
+      "entry": "scripts/render_modules.py",
+      "actions": [
+        {
+          "name": "render_modules",
+          "description": "识别并展示生物网络模块",
+          "parameters": "actions/render-modules.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 243978,
+        "sha256": "4c936ac857625d5e8b36ff84d095213ca33c84bcdd2152585e6560a11194a143",
+        "downloadUrl": "/api/v1/skills/modules/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/modules/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T12:15:11.239Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.tablecheck",
+      "slug": "tablecheck",
+      "name": "表格与矩阵诊断",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "检查科研表格的表头、行列方向、数据类型、缺失值、重复标识和异常单元格，并生成可执行修复建议。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "表格诊断",
+        "矩阵检查",
+        "缺失值",
+        "重复ID",
+        "输入质控"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "在分析前诊断科研表格的结构、表头、方向、缺失值、重复标识和数据类型。",
+        "keywords": [
+          "检查表格",
+          "数据格式",
+          "矩阵诊断",
+          "输入质控",
+          "缺失值",
+          "重复ID",
+          "表头错误",
+          "行列反了"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide",
+          "long",
+          "transposed-wide",
+          "unknown"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "待检查的科研表格",
+          "description": "可以直接选择原始 CSV、TSV 或 Excel，Skill 只读取并报告问题，不修改源文件。",
+          "tips": [
+            "允许表头前存在少量说明行",
+            "会检查重复 ID、缺失值和混合类型",
+            "诊断结果可用于选择后续数据整理 Skill"
+          ]
+        },
+        "examples": [
+          {
+            "id": "expression-table",
+            "label": "带分组信息的表达表",
+            "path": "assets/example-tablecheck.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/analyze_table.py",
+      "actions": [
+        {
+          "name": "analyze_table",
+          "description": "诊断表格结构和数据质量",
+          "parameters": "actions/analyze-table.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 218935,
+        "sha256": "afd4b02887f323d9c62fa5cca797ae9443aae88005472fc68401e611ece36342",
+        "downloadUrl": "/api/v1/skills/tablecheck/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/tablecheck/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T07:57:12.128Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.matrixdiag",
+      "slug": "matrixdiag",
+      "name": "表达矩阵智能诊断",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "自动诊断表达矩阵的方向、缺失值、重复特征、异常样本与数据尺度。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "表达矩阵",
+        "数据诊断",
+        "质量检查",
+        "异常样本"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "在正式分析前检查表达矩阵或组学宽表的结构与质量。",
+        "keywords": [
+          "表达矩阵诊断",
+          "检查矩阵",
+          "数据质量",
+          "缺失值检查",
+          "矩阵方向"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "omics-matrix",
+        "layouts": [
+          "features-by-samples",
+          "samples-by-features"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "表达或组学矩阵",
+          "description": "支持特征×样本或样本×特征宽表，第一列通常为基因、蛋白或代谢物 ID。",
+          "tips": [
+            "允许少量缺失值并在报告中标记",
+            "原始文件不会被修改",
+            "至少保留 3 个样本和 2 个特征"
+          ]
+        },
+        "examples": [
+          {
+            "id": "expression-diagnostic",
+            "label": "三组表达矩阵诊断示例",
+            "path": "assets/example-expression-matrix.csv",
+            "layout": "features-by-samples"
+          }
+        ]
+      },
+      "entry": "scripts/run_matrixdiag.py",
+      "actions": [
+        {
+          "name": "diagnose_matrix",
+          "description": "诊断表达或组学矩阵",
+          "parameters": "actions/diagnose-matrix.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 149712,
+        "sha256": "ac40741ab697749b1a8a93ca685e6de2aa80374abad51760ead9411c48253ebf",
+        "downloadUrl": "/api/v1/skills/matrixdiag/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/matrixdiag/versions/1.0.0/preview",
+      "publishedAt": "2026-08-21T15:03:32.207Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.heatmap",
+      "legacyIds": [
+        "bio.bioclaw.render-expression-heatmap"
+      ],
+      "slug": "heatmap",
+      "name": "表达矩阵热图",
+      "version": "1.2.0",
+      "publisher": "BioClaw Official",
+      "description": "读取表达或丰度矩阵，完成标准化、层次聚类并生成可继续修改的热图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "热图",
+        "表达矩阵",
+        "丰度矩阵",
+        "层次聚类"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对表达或丰度矩阵进行标准化和层次聚类，生成可调整配色、标签与聚类参数的热图。",
+        "keywords": [
+          "热图",
+          "heatmap",
+          "聚类热图",
+          "表达矩阵",
+          "丰度矩阵",
+          "层次聚类"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "tab.gz",
+        "txt.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "numeric-matrix",
+        "layouts": [
+          "wide",
+          "long",
+          "transposed-wide"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "输入格式参考",
+          "description": "Skill 会自动识别常见宽表、长表、转置表和表头前说明行；若识别结果不符合预期，可对照示例整理数据。",
+          "tips": [
+            "宽表：一行一个特征，一列一个样本，并保留一列唯一特征名。",
+            "长表：至少包含特征、样本和数值三列，常见中英文列名均可识别。",
+            "不要合并单元格；分组注释可作为独立非数值列保留。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "wide-expression",
+            "label": "宽表表达矩阵",
+            "path": "assets/example-expression.csv",
+            "layout": "wide"
+          },
+          {
+            "id": "long-expression",
+            "label": "长表表达数据",
+            "path": "assets/example-expression-long.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_heatmap.py",
+      "actions": [
+        {
+          "name": "render_heatmap",
+          "description": "生成或根据新参数重新生成表达矩阵聚类热图",
+          "parameters": "actions/render-heatmap.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "provenance",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 161032,
+        "sha256": "5e4af743c93e6252756eeaed0a9d464064149b1f4b192f58d7479d323c2588b5",
+        "downloadUrl": "/api/v1/skills/heatmap/versions/1.2.0/download"
+      },
+      "previewUrl": "/api/v1/skills/heatmap/versions/1.2.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.002Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.lineplot",
+      "slug": "lineplot",
+      "name": "趋势图与时间序列",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "绘制生长曲线、时间序列、剂量响应及其他有序分组趋势图。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "趋势图",
+        "时间序列",
+        "生长曲线",
+        "误差带"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "从长表绘制分组趋势线、重复均值与不确定性区间。",
+        "keywords": [
+          "趋势图",
+          "折线图",
+          "时间序列",
+          "生长曲线",
+          "剂量响应",
+          "line plot",
+          "time series"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "趋势图长表",
+          "description": "每行是一条观测，至少包含顺序列和数值列。",
+          "tips": [
+            "重复观测可使用 replicate 列",
+            "分组列可省略",
+            "时间文本会按首次出现顺序排列"
+          ]
+        },
+        "examples": [
+          {
+            "id": "growth",
+            "label": "植物生长曲线",
+            "path": "assets/example-lineplot.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_lineplot.py",
+      "actions": [
+        {
+          "name": "render_lineplot",
+          "description": "绘制趋势图与误差带",
+          "parameters": "actions/render-lineplot.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 133463,
+        "sha256": "94015a498785ffc16dff72b8658bcc6f1c6932464e41a017afbad09d41966931",
+        "downloadUrl": "/api/v1/skills/lineplot/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/lineplot/versions/1.0.0/preview",
+      "publishedAt": "2026-08-17T14:54:40.752Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.ora",
+      "slug": "ora",
+      "name": "过度富集分析 ORA",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "使用目标基因、GMT 基因集和可选背景基因执行超几何过度富集检验与 Benjamini–Hochberg 多重校正。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "ORA",
+        "富集分析",
+        "超几何检验",
+        "GMT",
+        "FDR"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "根据目标基因列表和 GMT 基因集执行真实 ORA 富集统计。",
+        "keywords": [
+          "ORA",
+          "过度富集分析",
+          "超几何富集",
+          "基因列表富集",
+          "GO富集",
+          "KEGG富集"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "gene-list-with-gene-sets",
+        "layouts": [
+          "gene-list"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "目标基因列表与 GMT",
+          "description": "主文件为一列或多列的目标基因表；另附 GMT 基因集，可选背景基因列表。",
+          "tips": [
+            "背景应是实验中有机会被检出的全部基因",
+            "未提供背景时使用 GMT 基因并集并明确记录",
+            "基因 ID 类型和大小写必须与 GMT 一致"
+          ]
+        },
+        "examples": [
+          {
+            "id": "example-query",
+            "label": "示例目标基因",
+            "path": "assets/example-query-genes.csv",
+            "layout": "gene-list"
+          }
+        ]
+      },
+      "entry": "scripts/run_ora.py",
+      "actions": [
+        {
+          "name": "run_ora",
+          "description": "执行过度富集分析",
+          "parameters": "actions/run-ora.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 180123,
+        "sha256": "6de214e7cf34fd4cc5124c66650b3aeeea50c823fa251f9667d215f011d508d2",
+        "downloadUrl": "/api/v1/skills/ora/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/ora/versions/1.0.0/preview",
+      "publishedAt": "2026-08-23T07:20:31.763Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.diffpaired",
+      "slug": "diffpaired",
+      "name": "配对差异分析",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "分析前后测量或匹配样本的配对差异，输出完整配对数、显著性和配对效应量。",
+      "kind": "analysis",
+      "category": "统计分析",
+      "tags": [
+        "配对差异",
+        "配对t检验",
+        "Wilcoxon",
+        "前后比较",
+        "匹配样本"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对同一材料两条件、处理前后或匹配样本执行配对差异检验。",
+        "keywords": [
+          "配对差异",
+          "前后比较",
+          "paired t test",
+          "Wilcoxon",
+          "匹配样本",
+          "同一样本"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "paired-omics-measurements",
+        "layouts": [
+          "long",
+          "features-by-samples-with-group-table"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "带配对编号的两条件数据",
+          "description": "长表至少包含 feature、sample、group、pair 和 value；宽矩阵需另选含 Sample、Group、Pair 的分组表。",
+          "tips": [
+            "Pair/Subject 必须在两个条件间对应",
+            "缺失的一侧会按特征排除",
+            "独立样本不能使用配对检验"
+          ]
+        },
+        "examples": [
+          {
+            "id": "paired-expression",
+            "label": "处理前后配对表达数据",
+            "path": "assets/example-paired-expression.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/run_diffpaired.py",
+      "actions": [
+        {
+          "name": "run_diffpaired",
+          "description": "执行配对差异分析",
+          "parameters": "actions/run-diffpaired.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 208932,
+        "sha256": "a06872bd5b258c5a722a255a7495d62a8f41e231cc259fd6445a6d165bcd6c76",
+        "downloadUrl": "/api/v1/skills/diffpaired/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/diffpaired/versions/1.0.0/preview",
+      "publishedAt": "2026-08-22T12:06:31.020Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.deduplicate",
+      "slug": "deduplicate",
+      "name": "重复 ID 聚合",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "发现重复基因或特征 ID，并按明确的数值和文本聚合策略生成唯一 ID 表。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "重复ID",
+        "基因聚合",
+        "探针映射",
+        "去重",
+        "矩阵整理"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "把重复基因、蛋白、OTU 或其他特征 ID 按明确规则聚合为唯一记录。",
+        "keywords": [
+          "重复ID",
+          "重复基因",
+          "duplicate id",
+          "行名重复",
+          "探针聚合",
+          "去重",
+          "合并相同基因"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide",
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "包含重复 ID 的科研表格",
+          "description": "选择 ID 列并明确数值和文本列的聚合方式。",
+          "tips": [
+            "表达值常用均值或中位数",
+            "计数和丰度常用求和",
+            "原始文件不会被覆盖"
+          ]
+        },
+        "examples": [
+          {
+            "id": "probe-gene-map",
+            "label": "重复探针映射基因表",
+            "path": "assets/example-deduplicate.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/aggregate_duplicates.py",
+      "actions": [
+        {
+          "name": "aggregate_duplicates",
+          "description": "按指定规则聚合重复 ID",
+          "parameters": "actions/aggregate-duplicates.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 126032,
+        "sha256": "aae743eabb0b3baa81ac34e2ea204f52bc2ed9788e8f5ded3096246043b561e6",
+        "downloadUrl": "/api/v1/skills/deduplicate/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/deduplicate/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T07:57:12.044Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.reshape",
+      "slug": "reshape",
+      "name": "长宽表转换",
+      "version": "1.0.1",
+      "publisher": "BioClaw Official",
+      "description": "在科研长表和宽表之间安全转换，自动识别常见列角色并保存列映射与聚合记录。",
+      "kind": "analysis",
+      "category": "数据整理与质量检查",
+      "tags": [
+        "长表",
+        "宽表",
+        "数据转换",
+        "pivot",
+        "melt",
+        "tidy data"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "把宽矩阵转换成长表，或把 feature/sample/value 长表展开为宽矩阵。",
+        "keywords": [
+          "宽表转长表",
+          "长表转宽表",
+          "pivot",
+          "melt",
+          "reshape",
+          "tidy data",
+          "整理矩阵"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "wide",
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "需要转换的长表或宽表",
+          "description": "自动模式会根据列名推断方向；正式分析建议在运行计划中核对列角色。",
+          "tips": [
+            "宽转长至少保留一个 ID 列",
+            "长转宽需要索引列、展开列和值列",
+            "重复组合不会被静默处理"
+          ]
+        },
+        "examples": [
+          {
+            "id": "expression-wide",
+            "label": "基因表达宽表",
+            "path": "assets/example-reshape.csv",
+            "layout": "wide"
+          }
+        ]
+      },
+      "entry": "scripts/reshape_table.py",
+      "actions": [
+        {
+          "name": "reshape_table",
+          "description": "执行长宽表转换",
+          "parameters": "actions/reshape-table.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据处理",
+      "package": {
+        "available": true,
+        "bytes": 145686,
+        "sha256": "8ed30ded6e62a4f996fdd2b77e897704f0d35191e2265c50faae32017cbaa73b",
+        "downloadUrl": "/api/v1/skills/reshape/versions/1.0.1/download"
+      },
+      "previewUrl": "/api/v1/skills/reshape/versions/1.0.1/preview",
+      "publishedAt": "2026-08-21T07:57:12.076Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.gsea",
+      "slug": "gsea",
+      "name": "预排序 GSEA",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "基于带符号排序分数与 GMT 基因集执行本地预排序 GSEA，计算 ES、NES、置换 P 值、BH 校正和 leading edge。",
+      "kind": "analysis",
+      "category": "网络与功能分析",
+      "tags": [
+        "GSEA",
+        "预排序富集",
+        "NES",
+        "GMT",
+        "leading edge"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0-preview.27"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "对完整的带符号基因排序列表执行预排序 GSEA。",
+        "keywords": [
+          "GSEA",
+          "预排序GSEA",
+          "基因集富集",
+          "NES",
+          "leading edge",
+          "排序列表富集"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "xlsx",
+        "xlsm",
+        "xls",
+        "ods"
+      ],
+      "inputContract": {
+        "kind": "ranked-gene-list-with-gene-sets",
+        "layouts": [
+          "ranked-list"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "带符号排序列表与 GMT",
+          "description": "主文件每行一个基因，包含基因 ID 和连续排序分数；另附 GMT 基因集。",
+          "tips": [
+            "排序分数必须能表示方向，例如 t 值、Wald statistic 或带符号 -log10(P)",
+            "不要只输入筛选后的显著基因",
+            "相同基因 ID 会保留绝对分数最大的记录"
+          ]
+        },
+        "examples": [
+          {
+            "id": "example-ranking",
+            "label": "示例带符号排序列表",
+            "path": "assets/example-ranked-genes.csv",
+            "layout": "ranked-list"
+          }
+        ]
+      },
+      "entry": "scripts/run_gsea.py",
+      "actions": [
+        {
+          "name": "run_gsea",
+          "description": "执行预排序 GSEA",
+          "parameters": "actions/run-gsea.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "生物信息学",
+      "package": {
+        "available": true,
+        "bytes": 249823,
+        "sha256": "83dfc2d59bf5c0e4ee3860af0f770f019594333a2cafc96373cfb374f0b2f869",
+        "downloadUrl": "/api/v1/skills/gsea/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/gsea/versions/1.0.0/preview",
+      "publishedAt": "2026-08-23T07:20:31.738Z"
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "bioclaw.pie",
+      "slug": "pie",
+      "name": "饼图与环形图",
+      "version": "1.0.0",
+      "publisher": "BioClaw Official",
+      "description": "汇总分类数值并绘制饼图或环形图，支持百分比标签和小类别合并。",
+      "kind": "analysis",
+      "category": "数据可视化",
+      "tags": [
+        "饼图",
+        "环形图",
+        "比例",
+        "组成"
+      ],
+      "maturity": "stable",
+      "media": {
+        "preview": "assets/preview.png"
+      },
+      "compatibility": {
+        "host": {
+          "min": "0.1.0"
+        },
+        "platforms": [
+          "windows-x64"
+        ]
+      },
+      "routing": {
+        "summary": "展示少量分类的数值组成比例，可绘制饼图或环形图。",
+        "keywords": [
+          "饼图",
+          "pie",
+          "环形图",
+          "donut",
+          "组成比例"
+        ]
+      },
+      "resultContract": "bioclaw.skill-result/1.1",
+      "inputFormats": [
+        "csv",
+        "tsv",
+        "tab",
+        "txt",
+        "csv.gz",
+        "tsv.gz",
+        "xlsx",
+        "xlsm",
+        "xls"
+      ],
+      "inputContract": {
+        "kind": "tabular",
+        "layouts": [
+          "long"
+        ],
+        "headerDetection": true,
+        "guide": {
+          "title": "比例图数据格式",
+          "description": "至少包含 category 和 value 两列。",
+          "tips": [
+            "同一分类多行会自动求和。",
+            "负值不能用于饼图。",
+            "类别超过 12 个时建议合并小类别或改用柱状图。"
+          ]
+        },
+        "examples": [
+          {
+            "id": "composition",
+            "label": "样本组成比例",
+            "path": "assets/example-pie.csv",
+            "layout": "long"
+          }
+        ]
+      },
+      "entry": "scripts/render_pie.py",
+      "actions": [
+        {
+          "name": "render_pie",
+          "description": "绘制饼图或环形图",
+          "parameters": "actions/render-pie.schema.json"
+        }
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "selected-input-files"
+          ],
+          "write": [
+            "task-output-directory"
+          ]
+        },
+        "network": false,
+        "process": [
+          "python-runtime"
+        ]
+      },
+      "environment": "environment.lock.json",
+      "outputs": [
+        "image",
+        "table",
+        "parameters",
+        "log"
+      ],
+      "categoryGroup": "数据分析与可视化",
+      "package": {
+        "available": true,
+        "bytes": 162167,
+        "sha256": "9764315ad2a64823811012ad2e86dbab4635b769471ab70acb3e5a31b7761da9",
+        "downloadUrl": "/api/v1/skills/pie/versions/1.0.0/download"
+      },
+      "previewUrl": "/api/v1/skills/pie/versions/1.0.0/preview",
+      "publishedAt": "2026-08-15T12:47:22.054Z"
+    }
+  ],
+  "total": 48
+}

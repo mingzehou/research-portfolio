@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.volcano","slug":"volcano","name":"火山图","version":"1.1.0","publisher":"BioClaw Official",
+  "description":"读取差异分析结果中的倍数变化与显著性列，分类上调、下调和非显著特征并生成火山图。",
+  "kind":"analysis","category":"数据可视化","tags":["火山图","差异分析","log2FC","P值"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0"},"platforms":["windows-x64"]},
+  "routing":{"summary":"根据 log2 fold change 和 P 值或校正 P 值绘制差异分析火山图。","keywords":["火山图","volcano","差异基因","差异表达","log2fc","pvalue","padj"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","tab.gz","txt.gz","xlsx","xlsm","xls"],
+  "inputContract":{"kind":"differential-results","layouts":["wide"],"headerDetection":true,"guide":{"title":"火山图数据格式","description":"每行一个特征，至少包含 log2FC 与 P 值或校正 P 值列。","tips":["常见列名 log2FoldChange、logFC、PValue、padj、FDR 可自动识别。","推荐保留 gene 或 feature 列用于标注。","阈值只用于图形分类，不重新进行差异检验。"]},"examples":[{"id":"differential-results","label":"差异分析结果","path":"assets/example-volcano.csv","layout":"wide"}]},
+  "entry":"scripts/render_volcano.py","actions":[{"name":"render_volcano","description":"绘制差异分析火山图","parameters":"actions/render-volcano.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},"environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

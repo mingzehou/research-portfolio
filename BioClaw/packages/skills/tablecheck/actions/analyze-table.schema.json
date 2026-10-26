@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "header_row": {"oneOf": [{"const": "auto"}, {"type": "integer", "minimum": 0}], "default": "auto"},
+    "sheet_name": {"oneOf": [{"type": "string"}, {"type": "integer", "minimum": 0}], "default": 0},
+    "id_column": {"type": ["string", "null"], "default": "auto"},
+    "orientation": {"enum": ["auto", "features_by_samples", "samples_by_features", "records_by_columns"], "default": "auto"},
+    "missing_warning_pct": {"type": "number", "minimum": 0, "maximum": 100, "default": 20},
+    "max_preview_rows": {"type": "integer", "minimum": 5, "maximum": 200, "default": 30},
+    "title": {"type": ["string", "null"], "maxLength": 160, "default": null},
+    "figure_width": {"type": "number", "minimum": 6, "maximum": 24, "default": 11},
+    "figure_height": {"type": "number", "minimum": 5, "maximum": 24, "default": 7.5},
+    "font_scale": {"type": "number", "minimum": 0.6, "maximum": 2, "default": 0.9},
+    "dpi": {"type": "integer", "minimum": 72, "maximum": 600, "default": 300}
+  },
+  "additionalProperties": false
+}

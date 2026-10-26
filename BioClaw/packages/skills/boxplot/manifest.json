@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.boxplot","slug":"boxplot","name":"箱线图与小提琴图","version":"1.1.0","publisher":"BioClaw Official",
+  "description":"比较一个或多个分组的数值分布，生成箱线图或小提琴图及整理后的绘图数据。",
+  "kind":"analysis","category":"数据可视化","tags":["箱线图","小提琴图","分组比较","分布"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0"},"platforms":["windows-x64"]},
+  "routing":{"summary":"比较分组数据的中位数、离散程度和分布形态，可绘制箱线图或小提琴图。","keywords":["箱线图","boxplot","小提琴图","violin","分组分布","数据分布"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","tab.gz","txt.gz","xlsx","xlsm","xls"],
+  "inputContract":{"kind":"tabular","layouts":["wide","long"],"headerDetection":true,"guide":{"title":"分布图数据格式","description":"支持“分组列+数值列”的长表，也支持每个数值列代表一组的宽表。","tips":["长表推荐列名 group 和 value。","宽表会把各数值列自动转换为分组。","缺失值会被忽略并写入警告。"]},"examples":[{"id":"long-groups","label":"长表分组数据","path":"assets/example-boxplot.csv","layout":"long"}]},
+  "entry":"scripts/render_boxplot.py","actions":[{"name":"render_boxplot","description":"绘制箱线图或小提琴图","parameters":"actions/render-boxplot.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

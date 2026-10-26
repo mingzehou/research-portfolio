@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.snpdensity",
+  "slug": "snpdensity",
+  "name": "SNP 密度图",
+  "version": "1.0.0",
+  "publisher": "BioClaw Official",
+  "description": "从 VCF 或变异坐标表按窗口统计并展示各染色体 SNP 密度。",
+  "kind": "analysis",
+  "category": "植物基因组与农业生信",
+  "tags": ["SNP密度", "VCF", "变异分布", "滑动窗口", "染色体"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0-preview.27"}, "platforms": ["windows-x64"]},
+  "routing": {
+    "summary": "从 VCF 或变异坐标按窗口计算 SNP 密度并绘制染色体密度热条图。",
+    "keywords": ["SNP密度图", "变异密度", "VCF密度", "滑动窗口统计", "variant density"]
+  },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["vcf", "vcf.gz", "csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls", "ods"],
+  "inputContract": {
+    "kind": "variant-coordinates",
+    "layouts": ["vcf", "table"],
+    "headerDetection": true,
+    "guide": {
+      "title": "VCF 或变异坐标表",
+      "description": "表格至少包含染色体和位置；染色体长度可选。VCF 可直接选择。",
+      "tips": ["位置单位使用 bp", "window_size 与 step_size 控制统计窗口", "大文件只输出窗口统计，不复制全部基因型"]
+    },
+    "examples": [{"id": "maize-snp-density", "label": "玉米 SNP 聚集分布", "path": "assets/example-snpdensity.csv", "layout": "table"}]
+  },
+  "entry": "scripts/render_snpdensity.py",
+  "actions": [{"name": "render_snpdensity", "description": "计算并绘制染色体 SNP 密度", "parameters": "actions/render-snpdensity.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

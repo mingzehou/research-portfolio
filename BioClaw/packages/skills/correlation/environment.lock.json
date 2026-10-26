@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","runtime":{"name":"python","version":">=3.9,<4"},"packages":[{"name":"pandas"},{"name":"numpy"},{"name":"scipy"},{"name":"matplotlib"},{"name":"seaborn"},{"name":"openpyxl"},{"name":"xlrd"}]}

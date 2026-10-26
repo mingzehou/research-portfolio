@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.sampleqc","slug":"sampleqc","name":"样本质量评估","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"从组学矩阵评估样本总量、检出特征、缺失率、相关性与 PCA 离群风险。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["样本质控","异常样本","样本相关性","PCA"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"在下游分析前检查样本质量并标记需要复核的样本。","keywords":["样本质量评估","样本质控","异常样本","样本相关性","PCA质控"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"omics-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"用于样本质控的组学矩阵","description":"支持特征×样本或样本×特征矩阵，样本名采用 Group_01 形式时可自动分组着色。","tips":["至少需要 3 个样本","风险标记仅提示人工复核","不会自动删除任何样本"]},"examples":[{"id":"sample-quality","label":"含一个质量偏低样本的表达矩阵","path":"assets/example-expression-matrix.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/run_sampleqc.py","actions":[{"name":"assess_sample_quality","description":"评估组学矩阵中的样本质量","parameters":"actions/assess-sample-quality.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

@@ -1,0 +1,11 @@
+{
+  "input_path": "assets/example-expression.csv",
+  "scaling": "row-zscore",
+  "cluster_rows": true,
+  "cluster_columns": true,
+  "metric": "euclidean",
+  "method": "ward",
+  "palette": "blue-white-red",
+  "figure_width": 10,
+  "figure_height": 8
+}

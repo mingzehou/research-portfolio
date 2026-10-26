@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-10-26",
+  "resources": [
+    {
+      "url": "https://bio.plantclaw.cn/",
+      "status": 200,
+      "bytes": 468,
+      "sha256": "25158714062c044cda4ca8d6e878051ea538835c5ca1a8a06c91a7fdb16b38b6"
+    },
+    {
+      "url": "https://bio.plantclaw.cn/assets/index-BLVrjpBR.js",
+      "status": 200,
+      "bytes": 432430,
+      "sha256": "0bff50305f8fb144e36249686426a2b29c1408c5c73e06e61ef0a3950931e629"
+    },
+    {
+      "url": "https://bio.plantclaw.cn/assets/index-CDcrjA1q.css",
+      "status": 200,
+      "bytes": 27431,
+      "sha256": "8721d14cccb6725e53ed3246acf0446089ac996c99a2576239c6a2f47e6aa2bf"
+    },
+    {
+      "url": "https://bio.plantclaw.cn/api/v1/skills?platform=windows-x64",
+      "status": 200,
+      "bytes": 100657,
+      "sha256": "09017480d79d0f5b030339f64df1764dc7767cfda16ab9a89ec159255174d952"
+    },
+    {
+      "url": "https://bio.plantclaw.cn/api/v1/skills/heatmap",
+      "status": 200,
+      "bytes": 2494,
+      "sha256": "b7e080606b8b0eb11f51b2d53348f699d9837114210b7d587ce89774ed956236"
+    }
+  ],
+  "routes": [
+    "/",
+    "/skills",
+    "/skills/:slug",
+    "/docs",
+    "/docs/remote-compute",
+    "/download",
+    "/about",
+    "/changelog"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.pca","slug":"pca","name":"PCA 降维","version":"1.1.0","publisher":"BioClaw Official",
+  "description":"对表达或丰度矩阵进行主成分分析，输出样本得分图、解释方差、得分与载荷表。",
+  "kind":"analysis","category":"降维分析","tags":["PCA","主成分分析","降维","样本聚类"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0"},"platforms":["windows-x64"]},
+  "routing":{"summary":"对样本×特征矩阵进行主成分分析，查看主要变异方向和样本在 PC 空间中的分布。","keywords":["PCA","pca图","主成分分析","降维","样本分布","主成分"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","tab.gz","txt.gz","xlsx","xlsm","xls"],
+  "inputContract":{"kind":"numeric-matrix","layouts":["wide","long","transposed-wide"],"headerDetection":true,"guide":{"title":"PCA 矩阵格式","description":"默认一行一个特征、一列一个样本；也可自动识别长表或样本在行的转置表。","tips":["第一列推荐为唯一特征名。","至少需要 3 个样本和 2 个有效特征。","常数特征会被移除并记录在警告中。"]},"examples":[{"id":"expression-matrix","label":"表达矩阵","path":"assets/example-pca.csv","layout":"wide"}]},
+  "entry":"scripts/run_pca.py","actions":[{"name":"run_pca","description":"执行 PCA 并绘制 PC1/PC2 得分图","parameters":"actions/run-pca.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},"environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.beta","slug":"beta","name":"Beta 多样性","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"计算微生物群落样本距离、PCoA、PERMANOVA 和组内离散度，评估组间群落结构差异。","kind":"analysis","category":"微生物组与宏基因组",
+  "tags":["Beta多样性","PERMANOVA","Bray-Curtis","PCoA","群落结构"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"计算 Beta 多样性距离，执行 PERMANOVA、两两比较和组内离散度检查。","keywords":["Beta多样性","PERMANOVA","群落差异","Bray-Curtis","组内离散度","beta diversity"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"abundance-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"带分组信息的微生物丰度矩阵","description":"支持特征×样本或样本×特征；样本名采用 Group_01 形式时自动识别分组。","tips":["至少需要两个分组","建议每组至少 3 个样本","PERMANOVA 应同时查看组内离散度是否显著不同"]},"examples":[{"id":"microbiome-beta","label":"三组根际微生物丰度示例","path":"assets/example-microbiome-abundance.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/render_beta.py","actions":[{"name":"render_beta","description":"执行 Beta 多样性与 PERMANOVA","parameters":"actions/render-beta.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

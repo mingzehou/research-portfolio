@@ -1,0 +1,2 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["input_path"],"properties":{"input_path":{"type":"string"},"label_col":{"type":"string"},"score_col":{"type":"string"},"model_col":{"type":"string"},"positive_label":{},"palette":{"type":"string"},"title":{"type":"string"},"width":{"type":"number"},"height":{"type":"number"},"font_scale":{"type":"number"},"dpi":{"type":"integer"},"show_legend":{"type":"boolean"},"show_grid":{"type":"boolean"}},"additionalProperties":false}
+

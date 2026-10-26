@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.tablecheck",
+  "slug": "tablecheck",
+  "name": "表格与矩阵诊断",
+  "version": "1.0.1",
+  "publisher": "BioClaw Official",
+  "description": "检查科研表格的表头、行列方向、数据类型、缺失值、重复标识和异常单元格，并生成可执行修复建议。",
+  "kind": "analysis",
+  "category": "数据整理与质量检查",
+  "tags": ["表格诊断", "矩阵检查", "缺失值", "重复ID", "输入质控"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0-preview.27"}, "platforms": ["windows-x64"]},
+  "routing": {
+    "summary": "在分析前诊断科研表格的结构、表头、方向、缺失值、重复标识和数据类型。",
+    "keywords": ["检查表格", "数据格式", "矩阵诊断", "输入质控", "缺失值", "重复ID", "表头错误", "行列反了"]
+  },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls", "ods"],
+  "inputContract": {
+    "kind": "tabular",
+    "layouts": ["wide", "long", "transposed-wide", "unknown"],
+    "headerDetection": true,
+    "guide": {
+      "title": "待检查的科研表格",
+      "description": "可以直接选择原始 CSV、TSV 或 Excel，Skill 只读取并报告问题，不修改源文件。",
+      "tips": ["允许表头前存在少量说明行", "会检查重复 ID、缺失值和混合类型", "诊断结果可用于选择后续数据整理 Skill"]
+    },
+    "examples": [{"id": "expression-table", "label": "带分组信息的表达表", "path": "assets/example-tablecheck.csv", "layout": "wide"}]
+  },
+  "entry": "scripts/analyze_table.py",
+  "actions": [{"name": "analyze_table", "description": "诊断表格结构和数据质量", "parameters": "actions/analyze-table.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

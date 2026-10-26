@@ -1,0 +1,11 @@
+sequence,start,end,strand,label,feature,color
+Zm03_region,1000,2350,+,ZmNAC01,gene,#075fe4
+Zm03_region,1500,1780,+,NAC domain,domain,#17a5c8
+Zm03_region,2600,3250,-,ZmWRKY12,gene,#00a77c
+Zm03_region,2780,3020,-,WRKY domain,domain,#57c79b
+Zm03_region,3500,3650,+,promoter motif,regulatory,#f1b643
+Zm03_region,3800,5100,+,ZmDREB2A,gene,#e84c4c
+Zm03_region,4160,4490,+,AP2 domain,domain,#f07822
+Zm03_region,5400,6250,-,ZmPP2C07,gene,#8d5bd7
+Zm03_region,6500,7050,+,lncRNA-DR1,lncRNA,#64748b
+

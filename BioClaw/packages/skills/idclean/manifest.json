@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.idclean","slug":"idclean","name":"基因与蛋白 ID 清洗","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"清理基因、转录本和蛋白 ID，拆分复合值、移除版本号并生成去重映射。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["基因ID","蛋白ID","ID清洗","去重"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"整理混杂的基因或蛋白编号并识别常见 ID 格式。","keywords":["ID清洗","基因编号整理","蛋白ID","去版本号","Ensembl版本号"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"identifier-table","layouts":["records"],"headerDetection":true,"guide":{"title":"基因或蛋白 ID 表","description":"一行一个 ID，或在单元格中用分号、逗号或竖线分隔多个 ID。","tips":["推荐列名 ID、GeneID、ProteinID 或 Accession","默认移除末尾版本号","跨数据库转换应使用独立注释映射工具"]},"examples":[{"id":"mixed-identifiers","label":"混合基因蛋白 ID 示例","path":"assets/example-identifiers.csv","layout":"records"}]},
+  "entry":"scripts/run_idclean.py","actions":[{"name":"clean_identifiers","description":"清洗基因与蛋白 ID","parameters":"actions/clean-identifiers.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

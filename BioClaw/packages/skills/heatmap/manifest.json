@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.heatmap",
+  "legacyIds": ["bio.bioclaw.render-expression-heatmap"],
+  "slug": "heatmap",
+  "name": "表达矩阵热图",
+  "version": "1.2.0",
+  "publisher": "BioClaw Official",
+  "description": "读取表达或丰度矩阵，完成标准化、层次聚类并生成可继续修改的热图。",
+  "kind": "analysis",
+  "category": "数据可视化",
+  "tags": ["热图", "表达矩阵", "丰度矩阵", "层次聚类"],
+  "maturity": "stable",
+  "media": { "preview": "assets/preview.png" },
+  "compatibility": {
+    "host": { "min": "0.1.0" },
+    "platforms": ["windows-x64"]
+  },
+  "routing": {
+    "summary": "对表达或丰度矩阵进行标准化和层次聚类，生成可调整配色、标签与聚类参数的热图。",
+    "keywords": ["热图", "heatmap", "聚类热图", "表达矩阵", "丰度矩阵", "层次聚类"]
+  },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "tab.gz", "txt.gz", "xlsx", "xlsm", "xls"],
+  "inputContract": {
+    "kind": "numeric-matrix",
+    "layouts": ["wide", "long", "transposed-wide"],
+    "headerDetection": true,
+    "guide": {
+      "title": "输入格式参考",
+      "description": "Skill 会自动识别常见宽表、长表、转置表和表头前说明行；若识别结果不符合预期，可对照示例整理数据。",
+      "tips": [
+        "宽表：一行一个特征，一列一个样本，并保留一列唯一特征名。",
+        "长表：至少包含特征、样本和数值三列，常见中英文列名均可识别。",
+        "不要合并单元格；分组注释可作为独立非数值列保留。"
+      ]
+    },
+    "examples": [
+      { "id": "wide-expression", "label": "宽表表达矩阵", "path": "assets/example-expression.csv", "layout": "wide" },
+      { "id": "long-expression", "label": "长表表达数据", "path": "assets/example-expression-long.csv", "layout": "long" }
+    ]
+  },
+  "entry": "scripts/render_heatmap.py",
+  "actions": [
+    {
+      "name": "render_heatmap",
+      "description": "生成或根据新参数重新生成表达矩阵聚类热图",
+      "parameters": "actions/render-heatmap.schema.json"
+    }
+  ],
+  "permissions": {
+    "filesystem": {
+      "read": ["selected-input-files"],
+      "write": ["task-output-directory"]
+    },
+    "network": false,
+    "process": ["python-runtime"]
+  },
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "provenance", "log"]
+}

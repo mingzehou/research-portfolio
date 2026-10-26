@@ -1,0 +1,1278 @@
+{
+  "modules": [
+    {
+      "module": "website",
+      "commands": []
+    },
+    {
+      "module": "desktop-main",
+      "commands": [
+        {
+          "command": "plugin:resources|close",
+          "character_offset": 342002,
+          "code": "be(\"plugin:resources|close\",{rid:this.rid})",
+          "argument_keys": [
+            "rid"
+          ]
+        },
+        {
+          "command": "get_account_state",
+          "character_offset": 342232,
+          "code": "be(\"get_account_state\")",
+          "argument_keys": []
+        },
+        {
+          "command": "sign_in_account",
+          "character_offset": 342297,
+          "code": "be(\"sign_in_account\",{email:n,password:a})",
+          "argument_keys": [
+            "email",
+            "password"
+          ]
+        },
+        {
+          "command": "sign_out_account",
+          "character_offset": 342553,
+          "code": "be(\"sign_out_account\")",
+          "argument_keys": []
+        },
+        {
+          "command": "record_skill_installation",
+          "character_offset": 342632,
+          "code": "be(\"record_skill_installation\",{slug:n,eventType:a})",
+          "argument_keys": [
+            "slug",
+            "eventType"
+          ]
+        },
+        {
+          "command": "plugin:dialog|open",
+          "character_offset": 342771,
+          "code": "be(\"plugin:dialog|open\",{options:n})",
+          "argument_keys": [
+            "options"
+          ]
+        },
+        {
+          "command": "export_skill_artifacts",
+          "character_offset": 343018,
+          "code": "be(\"export_skill_artifacts\",{runId:n,artifactPaths:a,destination:i})",
+          "argument_keys": [
+            "runId",
+            "artifactPaths",
+            "destination"
+          ]
+        },
+        {
+          "command": "get_bootstrap_state",
+          "character_offset": 343124,
+          "code": "be(\"get_bootstrap_state\")",
+          "argument_keys": []
+        },
+        {
+          "command": "initialize_data_root",
+          "character_offset": 343343,
+          "code": "be(\"initialize_data_root\",{path:n})",
+          "argument_keys": [
+            "path"
+          ]
+        },
+        {
+          "command": "get_embedding_settings",
+          "character_offset": 343897,
+          "code": "be(\"get_embedding_settings\")",
+          "argument_keys": []
+        },
+        {
+          "command": "save_embedding_settings",
+          "character_offset": 344129,
+          "code": "be(\"save_embedding_settings\",n)",
+          "argument_keys": []
+        },
+        {
+          "command": "test_embedding_settings",
+          "character_offset": 344242,
+          "code": "be(\"test_embedding_settings\")",
+          "argument_keys": []
+        },
+        {
+          "command": "get_llm_settings",
+          "character_offset": 345006,
+          "code": "be(\"get_llm_settings\")",
+          "argument_keys": []
+        },
+        {
+          "command": "save_llm_settings",
+          "character_offset": 345243,
+          "code": "be(\"save_llm_settings\",{provider:n,baseUrl:a,apiKey:i,model:u})",
+          "argument_keys": [
+            "provider",
+            "baseUrl",
+            "apiKey",
+            "model"
+          ]
+        },
+        {
+          "command": "chat_completion",
+          "character_offset": 345404,
+          "code": "be(\"chat_completion\",{messages:n,skills:a})",
+          "argument_keys": [
+            "messages",
+            "skills"
+          ]
+        },
+        {
+          "command": "general_chat_completion",
+          "character_offset": 345548,
+          "code": "be(\"general_chat_completion\",{messages:n,contexts:a})",
+          "argument_keys": [
+            "messages",
+            "contexts"
+          ]
+        },
+        {
+          "command": "revise_skill_parameters",
+          "character_offset": 345736,
+          "code": "be(\"revise_skill_parameters\",{skillId:n,action:a,current:i,instruction:u})",
+          "argument_keys": [
+            "skillId",
+            "action",
+            "current",
+            "instruction"
+          ]
+        },
+        {
+          "command": "converse_about_skill_result",
+          "character_offset": 345952,
+          "code": "be(\"converse_about_skill_result\",{skillId:n,action:a,current:i,resultContext:u,instruction:o})",
+          "argument_keys": [
+            "skillId",
+            "action",
+            "current",
+            "resultContext",
+            "instruction"
+          ]
+        },
+        {
+          "command": "list_knowledge_libraries",
+          "character_offset": 346778,
+          "code": "be(\"list_knowledge_libraries\")",
+          "argument_keys": []
+        },
+        {
+          "command": "create_knowledge_library",
+          "character_offset": 346873,
+          "code": "be(\"create_knowledge_library\",{request:{name:n,description:a}})",
+          "argument_keys": [
+            "request"
+          ]
+        },
+        {
+          "command": "delete_knowledge_library",
+          "character_offset": 347144,
+          "code": "be(\"delete_knowledge_library\",{libraryId:n})",
+          "argument_keys": [
+            "libraryId"
+          ]
+        },
+        {
+          "command": "list_knowledge_documents",
+          "character_offset": 347324,
+          "code": "be(\"list_knowledge_documents\",{libraryId:n})",
+          "argument_keys": [
+            "libraryId"
+          ]
+        },
+        {
+          "command": "import_knowledge_documents",
+          "character_offset": 348006,
+          "code": "be(\"import_knowledge_documents\",{request:{libraryId:n,paths:a}})",
+          "argument_keys": [
+            "request"
+          ]
+        },
+        {
+          "command": "delete_knowledge_document",
+          "character_offset": 348166,
+          "code": "be(\"delete_knowledge_document\",{documentId:n})",
+          "argument_keys": [
+            "documentId"
+          ]
+        },
+        {
+          "command": "get_knowledge_index_status",
+          "character_offset": 348256,
+          "code": "be(\"get_knowledge_index_status\",{libraryId:n})",
+          "argument_keys": [
+            "libraryId"
+          ]
+        },
+        {
+          "command": "rebuild_knowledge_index",
+          "character_offset": 348466,
+          "code": "be(\"rebuild_knowledge_index\",{libraryId:n})",
+          "argument_keys": [
+            "libraryId"
+          ]
+        },
+        {
+          "command": "search_knowledge",
+          "character_offset": 348621,
+          "code": "be(\"search_knowledge\",{libraryIds:n,query:a,limit:i})",
+          "argument_keys": [
+            "libraryIds",
+            "query",
+            "limit"
+          ]
+        },
+        {
+          "command": "plugin:event|unlisten",
+          "character_offset": 349656,
+          "code": "be(\"plugin:event|unlisten\",{event:n,eventId:a})",
+          "argument_keys": [
+            "event",
+            "eventId"
+          ]
+        },
+        {
+          "command": "plugin:event|listen",
+          "character_offset": 349887,
+          "code": "be(\"plugin:event|listen\",{event:n,target:o,handler:ap(a)})",
+          "argument_keys": [
+            "event",
+            "target",
+            "handler"
+          ]
+        },
+        {
+          "command": "plugin:event|emit",
+          "character_offset": 350062,
+          "code": "be(\"plugin:event|emit\",{event:n,payload:a})",
+          "argument_keys": [
+            "event",
+            "payload"
+          ]
+        },
+        {
+          "command": "plugin:event|emit_to",
+          "character_offset": 350137,
+          "code": "be(\"plugin:event|emit_to\",{target:typeof n==\"string\"?{kind:\"AnyLabel\",label:n}:n,event:a,payload:i})",
+          "argument_keys": [
+            "target",
+            "event",
+            "payload"
+          ]
+        },
+        {
+          "command": "inspect_external_skill_source",
+          "character_offset": 350860,
+          "code": "be(\"inspect_external_skill_source\",{source:n})",
+          "argument_keys": [
+            "source"
+          ]
+        },
+        {
+          "command": "import_external_skill",
+          "character_offset": 350992,
+          "code": "be(\"import_external_skill\",{preparedPath:n})",
+          "argument_keys": [
+            "preparedPath"
+          ]
+        },
+        {
+          "command": "get_skill_prompt_contexts",
+          "character_offset": 351088,
+          "code": "be(\"get_skill_prompt_contexts\",{skillIds:n})",
+          "argument_keys": [
+            "skillIds"
+          ]
+        },
+        {
+          "command": "run_skill",
+          "character_offset": 351539,
+          "code": "be(\"run_skill\",{request:n})",
+          "argument_keys": [
+            "request"
+          ]
+        },
+        {
+          "command": "preview_attachment",
+          "character_offset": 351706,
+          "code": "be(\"preview_attachment\",{path:n})",
+          "argument_keys": [
+            "path"
+          ]
+        },
+        {
+          "command": "inspect_skill_environment",
+          "character_offset": 351821,
+          "code": "be(\"inspect_skill_environment\",{skillId:n})",
+          "argument_keys": [
+            "skillId"
+          ]
+        },
+        {
+          "command": "prepare_skill_environment",
+          "character_offset": 351999,
+          "code": "be(\"prepare_skill_environment\",{skillId:n})",
+          "argument_keys": [
+            "skillId"
+          ]
+        },
+        {
+          "command": "detect_python_interpreter",
+          "character_offset": 352182,
+          "code": "be(\"detect_python_interpreter\")",
+          "argument_keys": []
+        },
+        {
+          "command": "get_python_interpreter_setting",
+          "character_offset": 352385,
+          "code": "be(\"get_python_interpreter_setting\")",
+          "argument_keys": []
+        },
+        {
+          "command": "save_python_interpreter",
+          "character_offset": 352576,
+          "code": "be(\"save_python_interpreter\",{executable:n})",
+          "argument_keys": [
+            "executable"
+          ]
+        },
+        {
+          "command": "get_skill_input_guide",
+          "character_offset": 352654,
+          "code": "be(\"get_skill_input_guide\",{skillId:n})",
+          "argument_keys": [
+            "skillId"
+          ]
+        },
+        {
+          "command": "list_skill_catalog",
+          "character_offset": 352799,
+          "code": "be(\"list_skill_catalog\",{query:n||null,category:a||null})",
+          "argument_keys": [
+            "query",
+            "category"
+          ]
+        },
+        {
+          "command": "list_installed_skills",
+          "character_offset": 353143,
+          "code": "be(\"list_installed_skills\")",
+          "argument_keys": []
+        },
+        {
+          "command": "install_skill",
+          "character_offset": 353255,
+          "code": "be(\"install_skill\",{request:{slug:n,version:a||null}})",
+          "argument_keys": [
+            "request"
+          ]
+        },
+        {
+          "command": "uninstall_skill",
+          "character_offset": 353391,
+          "code": "be(\"uninstall_skill\",{request:{skillId:n,version:null}})",
+          "argument_keys": [
+            "request"
+          ]
+        },
+        {
+          "command": "set_skill_enabled",
+          "character_offset": 353529,
+          "code": "be(\"set_skill_enabled\",{skillId:n,enabled:a})",
+          "argument_keys": [
+            "skillId",
+            "enabled"
+          ]
+        },
+        {
+          "command": "load_workspace",
+          "character_offset": 353713,
+          "code": "be(\"load_workspace\")",
+          "argument_keys": []
+        },
+        {
+          "command": "save_workspace",
+          "character_offset": 353868,
+          "code": "be(\"save_workspace\",{snapshot:n})",
+          "argument_keys": [
+            "snapshot"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "desktop-remote",
+      "commands": [
+        {
+          "command": "list_remote_profiles",
+          "character_offset": 15976,
+          "code": "$(\"list_remote_profiles\")",
+          "argument_keys": []
+        },
+        {
+          "command": "save_remote_profile",
+          "character_offset": 16084,
+          "code": "$(\"save_remote_profile\",{profile:D})",
+          "argument_keys": [
+            "profile"
+          ]
+        },
+        {
+          "command": "delete_remote_profile",
+          "character_offset": 16154,
+          "code": "$(\"delete_remote_profile\",{profileId:D})",
+          "argument_keys": [
+            "profileId"
+          ]
+        },
+        {
+          "command": "detect_openssh",
+          "character_offset": 16230,
+          "code": "$(\"detect_openssh\")",
+          "argument_keys": []
+        },
+        {
+          "command": "start_remote_terminal",
+          "character_offset": 16815,
+          "code": "$(\"start_remote_terminal\",{profileId:D,cols:v,rows:T})",
+          "argument_keys": [
+            "profileId",
+            "cols",
+            "rows"
+          ]
+        },
+        {
+          "command": "start_remote_file_session",
+          "character_offset": 16963,
+          "code": "$(\"start_remote_file_session\",{profileId:D,cols:v,rows:T})",
+          "argument_keys": [
+            "profileId",
+            "cols",
+            "rows"
+          ]
+        },
+        {
+          "command": "inspect_local_transfer_sources",
+          "character_offset": 17055,
+          "code": "$(\"inspect_local_transfer_sources\",{paths:D})",
+          "argument_keys": [
+            "paths"
+          ]
+        },
+        {
+          "command": "write_remote_terminal",
+          "character_offset": 17236,
+          "code": "$(\"write_remote_terminal\",{sessionId:D,data:v})",
+          "argument_keys": [
+            "sessionId",
+            "data"
+          ]
+        },
+        {
+          "command": "resize_remote_terminal",
+          "character_offset": 17310,
+          "code": "$(\"resize_remote_terminal\",{sessionId:D,cols:v,rows:T})",
+          "argument_keys": [
+            "sessionId",
+            "cols",
+            "rows"
+          ]
+        },
+        {
+          "command": "close_remote_terminal",
+          "character_offset": 17388,
+          "code": "$(\"close_remote_terminal\",{sessionId:D})",
+          "argument_keys": [
+            "sessionId"
+          ]
+        },
+        {
+          "command": "plugin:image|new",
+          "character_offset": 332896,
+          "code": "$(\"plugin:image|new\",{rgba:Re(v),width:T,height:H})",
+          "argument_keys": [
+            "rgba",
+            "width",
+            "height"
+          ]
+        },
+        {
+          "command": "plugin:image|from_bytes",
+          "character_offset": 333000,
+          "code": "$(\"plugin:image|from_bytes\",{bytes:Re(v)})",
+          "argument_keys": [
+            "bytes"
+          ]
+        },
+        {
+          "command": "plugin:image|from_path",
+          "character_offset": 333094,
+          "code": "$(\"plugin:image|from_path\",{path:v})",
+          "argument_keys": [
+            "path"
+          ]
+        },
+        {
+          "command": "plugin:image|rgba",
+          "character_offset": 333170,
+          "code": "$(\"plugin:image|rgba\",{rid:this.rid})",
+          "argument_keys": [
+            "rid"
+          ]
+        },
+        {
+          "command": "plugin:image|size",
+          "character_offset": 333255,
+          "code": "$(\"plugin:image|size\",{rid:this.rid})",
+          "argument_keys": [
+            "rid"
+          ]
+        },
+        {
+          "command": "plugin:window|get_all_windows",
+          "character_offset": 333897,
+          "code": "$(\"plugin:window|get_all_windows\")",
+          "argument_keys": []
+        },
+        {
+          "command": "plugin:window|create",
+          "character_offset": 334116,
+          "code": "$(\"plugin:window|create\",{options:{...T,parent:typeof T.parent==\"string\"?T.parent:(H=T.parent)===null||H===void 0?void 0:H.label,label:v}})",
+          "argument_keys": [
+            "options"
+          ]
+        },
+        {
+          "command": "plugin:window|scale_factor",
+          "character_offset": 335334,
+          "code": "$(\"plugin:window|scale_factor\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|inner_position",
+          "character_offset": 335414,
+          "code": "$(\"plugin:window|inner_position\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|outer_position",
+          "character_offset": 335515,
+          "code": "$(\"plugin:window|outer_position\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|inner_size",
+          "character_offset": 335612,
+          "code": "$(\"plugin:window|inner_size\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|outer_size",
+          "character_offset": 335705,
+          "code": "$(\"plugin:window|outer_size\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_fullscreen",
+          "character_offset": 335801,
+          "code": "$(\"plugin:window|is_fullscreen\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_minimized",
+          "character_offset": 335880,
+          "code": "$(\"plugin:window|is_minimized\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_maximized",
+          "character_offset": 335958,
+          "code": "$(\"plugin:window|is_maximized\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_focused",
+          "character_offset": 336034,
+          "code": "$(\"plugin:window|is_focused\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_decorated",
+          "character_offset": 336110,
+          "code": "$(\"plugin:window|is_decorated\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_resizable",
+          "character_offset": 336188,
+          "code": "$(\"plugin:window|is_resizable\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_maximizable",
+          "character_offset": 336268,
+          "code": "$(\"plugin:window|is_maximizable\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_minimizable",
+          "character_offset": 336350,
+          "code": "$(\"plugin:window|is_minimizable\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_closable",
+          "character_offset": 336429,
+          "code": "$(\"plugin:window|is_closable\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_visible",
+          "character_offset": 336504,
+          "code": "$(\"plugin:window|is_visible\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|title",
+          "character_offset": 336574,
+          "code": "$(\"plugin:window|title\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|theme",
+          "character_offset": 336639,
+          "code": "$(\"plugin:window|theme\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|is_always_on_top",
+          "character_offset": 336712,
+          "code": "$(\"plugin:window|is_always_on_top\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|activity_name",
+          "character_offset": 336795,
+          "code": "$(\"plugin:window|activity_name\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|scene_identifier",
+          "character_offset": 336878,
+          "code": "$(\"plugin:window|scene_identifier\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|center",
+          "character_offset": 336955,
+          "code": "$(\"plugin:window|center\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|request_user_attention",
+          "character_offset": 337114,
+          "code": "$(\"plugin:window|request_user_attention\",{label:this.label,value:T})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_resizable",
+          "character_offset": 337212,
+          "code": "$(\"plugin:window|set_resizable\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_enabled",
+          "character_offset": 337299,
+          "code": "$(\"plugin:window|set_enabled\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|is_enabled",
+          "character_offset": 337382,
+          "code": "$(\"plugin:window|is_enabled\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|set_maximizable",
+          "character_offset": 337462,
+          "code": "$(\"plugin:window|set_maximizable\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_minimizable",
+          "character_offset": 337555,
+          "code": "$(\"plugin:window|set_minimizable\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_closable",
+          "character_offset": 337645,
+          "code": "$(\"plugin:window|set_closable\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_title",
+          "character_offset": 337729,
+          "code": "$(\"plugin:window|set_title\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|maximize",
+          "character_offset": 337809,
+          "code": "$(\"plugin:window|maximize\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|unmaximize",
+          "character_offset": 337882,
+          "code": "$(\"plugin:window|unmaximize\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|toggle_maximize",
+          "character_offset": 337961,
+          "code": "$(\"plugin:window|toggle_maximize\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|minimize",
+          "character_offset": 338039,
+          "code": "$(\"plugin:window|minimize\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|unminimize",
+          "character_offset": 338112,
+          "code": "$(\"plugin:window|unminimize\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|show",
+          "character_offset": 338181,
+          "code": "$(\"plugin:window|show\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|hide",
+          "character_offset": 338244,
+          "code": "$(\"plugin:window|hide\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|close",
+          "character_offset": 338308,
+          "code": "$(\"plugin:window|close\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|destroy",
+          "character_offset": 338375,
+          "code": "$(\"plugin:window|destroy\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|set_decorations",
+          "character_offset": 338452,
+          "code": "$(\"plugin:window|set_decorations\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_shadow",
+          "character_offset": 338540,
+          "code": "$(\"plugin:window|set_shadow\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_effects",
+          "character_offset": 338624,
+          "code": "$(\"plugin:window|set_effects\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_effects",
+          "character_offset": 338710,
+          "code": "$(\"plugin:window|set_effects\",{label:this.label,value:null})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_always_on_top",
+          "character_offset": 338802,
+          "code": "$(\"plugin:window|set_always_on_top\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_always_on_bottom",
+          "character_offset": 338900,
+          "code": "$(\"plugin:window|set_always_on_bottom\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_content_protected",
+          "character_offset": 339003,
+          "code": "$(\"plugin:window|set_content_protected\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_size",
+          "character_offset": 339095,
+          "code": "$(\"plugin:window|set_size\",{label:this.label,value:v instanceof de?v:new de(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_min_size",
+          "character_offset": 339203,
+          "code": "$(\"plugin:window|set_min_size\",{label:this.label,value:v instanceof de?v:v?new de(v):null})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_max_size",
+          "character_offset": 339322,
+          "code": "$(\"plugin:window|set_max_size\",{label:this.label,value:v instanceof de?v:v?new de(v):null})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_size_constraints",
+          "character_offset": 339489,
+          "code": "$(\"plugin:window|set_size_constraints\",{label:this.label,value:{minWidth:T(v==null?void 0:v.minWidth),minHeight:T(v==null?void 0:v.minHeight),maxWidth:T(v==null?void 0:v.maxWidth),maxHeight:T(v==null?void 0:v.maxHeight)}})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_position",
+          "character_offset": 339740,
+          "code": "$(\"plugin:window|set_position\",{label:this.label,value:v instanceof _e?v:new _e(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_fullscreen",
+          "character_offset": 339855,
+          "code": "$(\"plugin:window|set_fullscreen\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_simple_fullscreen",
+          "character_offset": 339952,
+          "code": "$(\"plugin:window|set_simple_fullscreen\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_focus",
+          "character_offset": 340044,
+          "code": "$(\"plugin:window|set_focus\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|set_focusable",
+          "character_offset": 340121,
+          "code": "$(\"plugin:window|set_focusable\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_icon",
+          "character_offset": 340205,
+          "code": "$(\"plugin:window|set_icon\",{label:this.label,value:Re(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_skip_taskbar",
+          "character_offset": 340295,
+          "code": "$(\"plugin:window|set_skip_taskbar\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_cursor_grab",
+          "character_offset": 340388,
+          "code": "$(\"plugin:window|set_cursor_grab\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_cursor_visible",
+          "character_offset": 340483,
+          "code": "$(\"plugin:window|set_cursor_visible\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_cursor_icon",
+          "character_offset": 340578,
+          "code": "$(\"plugin:window|set_cursor_icon\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_background_color",
+          "character_offset": 340675,
+          "code": "$(\"plugin:window|set_background_color\",{color:v})",
+          "argument_keys": [
+            "color"
+          ]
+        },
+        {
+          "command": "plugin:window|set_cursor_position",
+          "character_offset": 340759,
+          "code": "$(\"plugin:window|set_cursor_position\",{label:this.label,value:v instanceof _e?v:new _e(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_ignore_cursor_events",
+          "character_offset": 340889,
+          "code": "$(\"plugin:window|set_ignore_cursor_events\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|start_dragging",
+          "character_offset": 340989,
+          "code": "$(\"plugin:window|start_dragging\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:window|start_resize_dragging",
+          "character_offset": 341078,
+          "code": "$(\"plugin:window|start_resize_dragging\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_badge_count",
+          "character_offset": 341176,
+          "code": "$(\"plugin:window|set_badge_count\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_badge_label",
+          "character_offset": 341268,
+          "code": "$(\"plugin:window|set_badge_label\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_overlay_icon",
+          "character_offset": 341361,
+          "code": "$(\"plugin:window|set_overlay_icon\",{label:this.label,value:v?Re(v):void 0})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_progress_bar",
+          "character_offset": 341468,
+          "code": "$(\"plugin:window|set_progress_bar\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_visible_on_all_workspaces",
+          "character_offset": 341573,
+          "code": "$(\"plugin:window|set_visible_on_all_workspaces\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_title_bar_style",
+          "character_offset": 341682,
+          "code": "$(\"plugin:window|set_title_bar_style\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:window|set_theme",
+          "character_offset": 341773,
+          "code": "$(\"plugin:window|set_theme\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:webview|get_all_webviews",
+          "character_offset": 344094,
+          "code": "$(\"plugin:webview|get_all_webviews\")",
+          "argument_keys": []
+        },
+        {
+          "command": "plugin:webview|create_webview",
+          "character_offset": 344360,
+          "code": "$(\"plugin:webview|create_webview\",{windowLabel:v.label,options:{...H,label:T}})",
+          "argument_keys": [
+            "windowLabel",
+            "options"
+          ]
+        },
+        {
+          "command": "plugin:webview|webview_position",
+          "character_offset": 345415,
+          "code": "$(\"plugin:webview|webview_position\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|webview_size",
+          "character_offset": 345510,
+          "code": "$(\"plugin:webview|webview_size\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|webview_close",
+          "character_offset": 345602,
+          "code": "$(\"plugin:webview|webview_close\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|set_webview_size",
+          "character_offset": 345679,
+          "code": "$(\"plugin:webview|set_webview_size\",{label:this.label,value:v instanceof de?v:new de(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:webview|set_webview_position",
+          "character_offset": 345797,
+          "code": "$(\"plugin:webview|set_webview_position\",{label:this.label,value:v instanceof _e?v:new _e(v)})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:webview|set_webview_focus",
+          "character_offset": 345915,
+          "code": "$(\"plugin:webview|set_webview_focus\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|set_webview_auto_resize",
+          "character_offset": 346002,
+          "code": "$(\"plugin:webview|set_webview_auto_resize\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:webview|webview_hide",
+          "character_offset": 346093,
+          "code": "$(\"plugin:webview|webview_hide\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|webview_show",
+          "character_offset": 346165,
+          "code": "$(\"plugin:webview|webview_show\",{label:this.label})",
+          "argument_keys": [
+            "label"
+          ]
+        },
+        {
+          "command": "plugin:webview|set_webview_zoom",
+          "character_offset": 346241,
+          "code": "$(\"plugin:webview|set_webview_zoom\",{label:this.label,value:v})",
+          "argument_keys": [
+            "label",
+            "value"
+          ]
+        },
+        {
+          "command": "plugin:webview|reparent",
+          "character_offset": 346330,
+          "code": "$(\"plugin:webview|reparent\",{label:this.label,window:typeof v==\"string\"?v:v.label})",
+          "argument_keys": [
+            "label",
+            "window"
+          ]
+        },
+        {
+          "command": "plugin:webview|clear_all_browsing_data",
+          "character_offset": 346450,
+          "code": "$(\"plugin:webview|clear_all_browsing_data\")",
+          "argument_keys": []
+        },
+        {
+          "command": "plugin:webview|set_webview_background_color",
+          "character_offset": 346529,
+          "code": "$(\"plugin:webview|set_webview_background_color\",{color:v})",
+          "argument_keys": [
+            "color"
+          ]
+        }
+      ]
+    }
+  ]
+}

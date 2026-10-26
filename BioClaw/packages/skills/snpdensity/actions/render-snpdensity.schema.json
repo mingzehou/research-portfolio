@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "chromosome_column": {"type": ["string", "null"], "default": "auto", "title": "染色体列"},
+    "position_column": {"type": ["string", "null"], "default": "auto", "title": "位置列"},
+    "chromosome_length_column": {"type": ["string", "null"], "default": "auto", "title": "染色体长度列"},
+    "window_size": {"type": "integer", "minimum": 1000, "maximum": 100000000, "default": 5000000, "title": "窗口大小（bp）"},
+    "step_size": {"type": "integer", "minimum": 1000, "maximum": 100000000, "default": 5000000, "title": "步长（bp）"},
+    "value_mode": {"enum": ["count", "per_mb"], "default": "per_mb", "title": "显示数值"},
+    "palette": {"enum": ["bioclaw", "viridis", "magma", "YlOrRd", "Blues"], "default": "viridis", "title": "色带"},
+    "title": {"type": ["string", "null"], "maxLength": 160, "default": null, "title": "标题"},
+    "figure_width": {"type": "number", "minimum": 7, "maximum": 30, "default": 14, "title": "图宽"},
+    "figure_height": {"type": "number", "minimum": 4, "maximum": 24, "default": 7, "title": "图高"},
+    "font_scale": {"type": "number", "minimum": 0.6, "maximum": 2, "default": 0.95, "title": "字体缩放"},
+    "dpi": {"type": "integer", "minimum": 72, "maximum": 600, "default": 300, "title": "DPI"},
+    "show_colorbar": {"type": "boolean", "default": true, "title": "显示色标"},
+    "show_grid": {"type": "boolean", "default": false, "title": "显示网格"},
+    "header_row": {"oneOf": [{"const": "auto"}, {"type": "integer", "minimum": 0}], "default": "auto"},
+    "sheet_name": {"oneOf": [{"type": "string"}, {"type": "integer", "minimum": 0}], "default": 0}
+  },
+  "additionalProperties": false
+}

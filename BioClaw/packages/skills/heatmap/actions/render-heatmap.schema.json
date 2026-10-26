@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Render expression heatmap",
+  "type": "object",
+  "properties": {
+    "layout": { "enum": ["auto", "wide", "long"], "default": "auto" },
+    "header_row": { "oneOf": [{ "const": "auto" }, { "type": "integer", "minimum": 0 }, { "type": "null" }], "default": "auto" },
+    "index_column": { "oneOf": [{ "const": "auto" }, { "type": "integer", "minimum": 0 }], "default": "auto" },
+    "feature_column": { "type": ["string", "null"], "default": null },
+    "sample_column": { "type": ["string", "null"], "default": null },
+    "value_column": { "type": ["string", "null"], "default": null },
+    "sheet_name": { "oneOf": [{ "type": "string" }, { "type": "integer", "minimum": 0 }], "default": 0 },
+    "scaling": { "enum": ["none", "row-zscore", "column-zscore"], "default": "row-zscore" },
+    "cluster_rows": { "type": "boolean", "default": true },
+    "cluster_columns": { "type": "boolean", "default": true },
+    "metric": { "enum": ["euclidean", "correlation", "cosine", "cityblock"], "default": "euclidean" },
+    "method": { "enum": ["ward", "average", "complete", "single"], "default": "ward" },
+    "palette": { "enum": ["blue-white-red", "blue-white-orange", "viridis", "magma"], "default": "blue-white-red" },
+    "center": { "type": ["number", "null"], "default": 0 },
+    "figure_width": { "type": "number", "minimum": 4, "maximum": 40, "default": 12 },
+    "figure_height": { "type": "number", "minimum": 4, "maximum": 40, "default": 9 },
+    "row_label_size": { "type": "number", "minimum": 4, "maximum": 30, "default": 8 },
+    "column_label_size": { "type": "number", "minimum": 4, "maximum": 30, "default": 10 },
+    "title": { "type": ["string", "null"], "maxLength": 160, "default": null },
+    "font_scale": { "type": "number", "minimum": 0.6, "maximum": 2.0, "default": 1.0 },
+    "dpi": { "type": "integer", "minimum": 72, "maximum": 600, "default": 300 },
+    "show_row_labels": { "type": "boolean", "default": true },
+    "show_column_labels": { "type": "boolean", "default": true },
+    "max_plot_rows": { "type": "integer", "minimum": 20, "maximum": 5000, "default": 500 },
+    "output_stem": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "default": "heatmap" }
+  },
+  "additionalProperties": false
+}

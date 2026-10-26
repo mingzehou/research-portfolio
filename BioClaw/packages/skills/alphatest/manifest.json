@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.alphatest","slug":"alphatest","name":"Alpha 多样性组间检验","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"对 Alpha 多样性指数执行 Mann–Whitney U 或 Kruskal–Wallis 检验，并进行两两比较和 BH 校正。","kind":"analysis","category":"微生物组与宏基因组",
+  "tags":["Alpha多样性","组间检验","Kruskal-Wallis","Mann-Whitney","多重校正"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"检验两个或多个分组之间的 Alpha 多样性差异，并输出效应量和校正后 p 值。","keywords":["Alpha组间检验","Alpha差异","Kruskal-Wallis","Mann-Whitney","多样性显著性","两两比较"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"alpha-diversity-table-or-abundance-matrix","layouts":["alpha-index-table","features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"Alpha 指数表或丰度矩阵","description":"优先使用含 sample、group 和 Shannon 等指标的表；也可直接输入丰度矩阵并自动计算指数。","tips":["每组至少需要两个有效样本","两个分组使用 Mann–Whitney U，多组使用 Kruskal–Wallis","两两比较默认使用 BH 方法校正"]},"examples":[{"id":"alpha-group-test","label":"三组 Alpha 多样性指数示例","path":"assets/example-alpha-diversity.csv","layout":"alpha-index-table"}]},
+  "entry":"scripts/render_alphatest.py","actions":[{"name":"render_alphatest","description":"执行 Alpha 多样性组间检验","parameters":"actions/render-alphatest.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.preprocess","slug":"preprocess","name":"组学矩阵预处理","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"对组学矩阵执行缺失值处理、低质量过滤、归一化、变换与标准化。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["矩阵预处理","归一化","缺失值","标准化"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"生成适合后续统计和可视化的处理后组学矩阵。","keywords":["矩阵预处理","归一化","标准化","缺失值填补","低表达过滤"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"omics-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"待预处理的组学矩阵","description":"支持表达量、丰度或连续型组学宽表。","tips":["保留未经处理的原文件","自动模式会记录每个处理步骤","若已有明确预处理方案可在运行参数中指定"]},"examples":[{"id":"expression-preprocess","label":"三组表达矩阵预处理示例","path":"assets/example-expression-matrix.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/run_preprocess.py","actions":[{"name":"preprocess_matrix","description":"预处理组学矩阵","parameters":"actions/preprocess-matrix.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

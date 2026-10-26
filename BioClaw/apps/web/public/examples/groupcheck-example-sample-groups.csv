@@ -1,0 +1,17 @@
+Sample,Group,Batch
+Control_01,Control,Batch_A
+Control_02,Control,Batch_B
+Control_03,Control,Batch_A
+Control_04,Control,Batch_B
+Drought_01,Drought,Batch_A
+Drought_02,Drought,Batch_B
+Drought_03,Drought,Batch_A
+Drought_04,Drought,Batch_B
+Recovery_01,Recovery,Batch_A
+Recovery_02,Recovery,Batch_B
+Recovery_03,Recovery,Batch_A
+Recovery_04,Recovery,Batch_B
+Control_01,Drought,Batch_A
+Pilot_01,Pilot,Batch_C
+Unknown_01,unknown,Batch_C
+NoGroup_01,,Batch_C

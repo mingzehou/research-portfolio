@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.reshape","slug":"reshape","name":"长宽表转换","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"在科研长表和宽表之间安全转换，自动识别常见列角色并保存列映射与聚合记录。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["长表","宽表","数据转换","pivot","melt","tidy data"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"把宽矩阵转换成长表，或把 feature/sample/value 长表展开为宽矩阵。","keywords":["宽表转长表","长表转宽表","pivot","melt","reshape","tidy data","整理矩阵"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"tabular","layouts":["wide","long"],"headerDetection":true,"guide":{"title":"需要转换的长表或宽表","description":"自动模式会根据列名推断方向；正式分析建议在运行计划中核对列角色。","tips":["宽转长至少保留一个 ID 列","长转宽需要索引列、展开列和值列","重复组合不会被静默处理"]},"examples":[{"id":"expression-wide","label":"基因表达宽表","path":"assets/example-reshape.csv","layout":"wide"}]},
+  "entry":"scripts/reshape_table.py","actions":[{"name":"reshape_table","description":"执行长宽表转换","parameters":"actions/reshape-table.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

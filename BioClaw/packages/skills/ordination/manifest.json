@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.ordination","slug":"ordination","name":"PCoA 与 NMDS","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"从丰度矩阵计算样本距离，执行 PCoA 与非度量多维尺度分析并输出可复现排序坐标。","kind":"analysis","category":"微生物组与宏基因组",
+  "tags":["PCoA","NMDS","排序分析","Bray-Curtis","微生物组"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"对微生物丰度或多组学矩阵执行 PCoA、NMDS 和样本距离排序。","keywords":["PCoA","NMDS","主坐标分析","非度量多维尺度","排序分析","beta排序"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"abundance-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"微生物丰度矩阵","description":"支持特征×样本或样本×特征宽表，样本名使用 Group_01 形式时可自动识别分组。","tips":["丰度不能为负数","特征列可命名 Feature、Taxon、OTU 或 ASV","建议保留至少 3 个样本和 2 个非零特征"]},"examples":[{"id":"microbiome-ordination","label":"三组根际微生物丰度示例","path":"assets/example-microbiome-abundance.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/render_ordination.py","actions":[{"name":"render_ordination","description":"执行 PCoA 与 NMDS 排序分析","parameters":"actions/render-ordination.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

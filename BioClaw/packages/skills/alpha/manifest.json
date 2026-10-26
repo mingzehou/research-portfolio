@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.alpha","slug":"alpha","name":"Alpha 多样性","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"从微生物丰度矩阵计算观察特征数、Shannon、Simpson、Chao1 和 Pielou 均匀度等 Alpha 指数。","kind":"analysis","category":"微生物组与宏基因组",
+  "tags":["Alpha多样性","Shannon","Simpson","Chao1","丰富度"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"从丰度矩阵计算样本内丰富度、多样性和均匀度指标。","keywords":["Alpha多样性","Shannon指数","Simpson指数","Chao1","物种丰富度","均匀度"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"abundance-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"微生物丰度矩阵","description":"支持特征×样本或样本×特征宽表；原始计数最适合丰富度和 Chao1 计算。","tips":["不要输入负数或中心化后的丰度","不同测序深度会影响观察特征数和 Chao1","样本名可使用 Group_01 形式自动分组"]},"examples":[{"id":"microbiome-alpha","label":"三组根际微生物丰度示例","path":"assets/example-microbiome-abundance.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/render_alpha.py","actions":[{"name":"render_alpha","description":"计算并展示 Alpha 多样性","parameters":"actions/render-alpha.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

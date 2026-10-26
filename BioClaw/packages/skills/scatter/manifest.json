@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0", "id": "bioclaw.scatter", "slug": "scatter", "name": "散点图",
+  "version": "1.1.0", "publisher": "BioClaw Official",
+  "description": "从常见表格中识别横纵坐标和可选分组列，生成可复现的散点图与绘图数据。",
+  "kind": "analysis", "category": "数据可视化", "tags": ["散点图", "相关性", "分组", "可视化"], "maturity": "stable", "media": { "preview": "assets/preview.png" },
+  "compatibility": { "host": { "min": "0.1.0" }, "platforms": ["windows-x64"] },
+  "routing": { "summary": "绘制两个连续变量之间的散点图，可按分组着色并添加回归趋势线。", "keywords": ["散点图", "scatter", "相关图", "回归线", "两个变量"] },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "tab.gz", "txt.gz", "xlsx", "xlsm", "xls"],
+  "inputContract": { "kind": "tabular", "layouts": ["wide"], "headerDetection": true,
+    "guide": { "title": "散点图数据格式", "description": "每行是一条观测，至少包含两个数值列；分组列可选。",
+      "tips": ["推荐把坐标列命名为 x 和 y。", "也可以在运行参数中明确指定任意列。", "表头前允许少量说明行。"] },
+    "examples": [{ "id": "grouped-scatter", "label": "带分组的散点数据", "path": "assets/example-scatter.csv", "layout": "wide" }] },
+  "entry": "scripts/render_scatter.py",
+  "actions": [{ "name": "render_scatter", "description": "绘制散点图", "parameters": "actions/render-scatter.schema.json" }],
+  "permissions": { "filesystem": { "read": ["selected-input-files"], "write": ["task-output-directory"] }, "network": false, "process": ["python-runtime"] },
+  "environment": "environment.lock.json", "outputs": ["image", "table", "parameters", "log"]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.deduplicate","slug":"deduplicate","name":"重复 ID 聚合","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"发现重复基因或特征 ID，并按明确的数值和文本聚合策略生成唯一 ID 表。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["重复ID","基因聚合","探针映射","去重","矩阵整理"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"把重复基因、蛋白、OTU 或其他特征 ID 按明确规则聚合为唯一记录。","keywords":["重复ID","重复基因","duplicate id","行名重复","探针聚合","去重","合并相同基因"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"tabular","layouts":["wide","long"],"headerDetection":true,"guide":{"title":"包含重复 ID 的科研表格","description":"选择 ID 列并明确数值和文本列的聚合方式。","tips":["表达值常用均值或中位数","计数和丰度常用求和","原始文件不会被覆盖"]},"examples":[{"id":"probe-gene-map","label":"重复探针映射基因表","path":"assets/example-deduplicate.csv","layout":"wide"}]},
+  "entry":"scripts/aggregate_duplicates.py","actions":[{"name":"aggregate_duplicates","description":"按指定规则聚合重复 ID","parameters":"actions/aggregate-duplicates.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},"environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

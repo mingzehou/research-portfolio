@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
+  "properties": {
+    "title": {"type": ["string", "null"], "maxLength": 160, "default": null, "title": "标题"},
+    "palette": {"enum": ["bioclaw", "Set2", "tab10", "viridis", "husl"], "default": "bioclaw", "title": "配色"},
+    "figure_width": {"type": "number", "minimum": 10, "maximum": 36, "default": 18, "title": "图宽"},
+    "row_height": {"type": "number", "minimum": 0.28, "maximum": 1.2, "default": 0.48, "title": "每个基因的图高"},
+    "font_scale": {"type": "number", "minimum": 0.6, "maximum": 2, "default": 0.85, "title": "字体缩放"},
+    "dpi": {"type": "integer", "minimum": 72, "maximum": 600, "default": 300, "title": "DPI"},
+    "show_gene_labels": {"type": "boolean", "default": true, "title": "显示基因名"},
+    "show_motif_labels": {"type": "boolean", "default": true, "title": "显示 Motif 标签"},
+    "show_domain_labels": {"type": "boolean", "default": true, "title": "显示结构域标签"},
+    "show_legends": {"type": "boolean", "default": true, "title": "显示图例"},
+    "tree_line_width": {"type": "number", "minimum": 0.4, "maximum": 4, "default": 1.15, "title": "树枝线宽"},
+    "motif_height": {"type": "number", "minimum": 0.18, "maximum": 0.8, "default": 0.46, "title": "Motif 高度"},
+    "domain_height": {"type": "number", "minimum": 0.18, "maximum": 0.8, "default": 0.5, "title": "结构域高度"},
+    "exon_height": {"type": "number", "minimum": 0.18, "maximum": 0.8, "default": 0.48, "title": "外显子高度"},
+    "panels": {"type": "array", "items": {"enum": ["group", "motif", "domain", "structure"]}, "uniqueItems": true, "default": ["group", "motif", "domain", "structure"], "title": "显示面板"}
+  },
+  "additionalProperties": false
+}

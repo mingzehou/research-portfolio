@@ -1,0 +1,13 @@
+gene_id,sample_id,expression
+Gene_0001,Control_1,8.1
+Gene_0001,Control_2,7.9
+Gene_0001,Treatment_1,2.1
+Gene_0001,Treatment_2,2.4
+Gene_0002,Control_1,7.4
+Gene_0002,Control_2,7.8
+Gene_0002,Treatment_1,2.8
+Gene_0002,Treatment_2,2.5
+Gene_0003,Control_1,2.2
+Gene_0003,Control_2,2.0
+Gene_0003,Treatment_1,7.8
+Gene_0003,Treatment_2,8.1

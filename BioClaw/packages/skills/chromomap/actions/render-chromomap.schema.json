@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "chromosome_column": {"type": ["string", "null"], "default": "auto", "title": "染色体列"},
+    "start_column": {"type": ["string", "null"], "default": "auto", "title": "起点列"},
+    "end_column": {"type": ["string", "null"], "default": "auto", "title": "终点列"},
+    "label_column": {"type": ["string", "null"], "default": "auto", "title": "标签列"},
+    "group_column": {"type": ["string", "null"], "default": "auto", "title": "分组列"},
+    "chromosome_length_column": {"type": ["string", "null"], "default": "auto", "title": "染色体长度列"},
+    "gff_feature_types": {"type": "array", "items": {"type": "string"}, "default": ["gene", "QTL", "region"], "title": "GFF 特征类型"},
+    "palette": {"enum": ["bioclaw", "Set2", "tab10", "viridis", "husl"], "default": "bioclaw", "title": "配色"},
+    "chromosome_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#dbe4ef", "title": "染色体颜色"},
+    "title": {"type": ["string", "null"], "maxLength": 160, "default": null, "title": "标题"},
+    "figure_width": {"type": "number", "minimum": 6, "maximum": 30, "default": 14, "title": "图宽"},
+    "figure_height": {"type": "number", "minimum": 5, "maximum": 24, "default": 8, "title": "图高"},
+    "font_scale": {"type": "number", "minimum": 0.6, "maximum": 2, "default": 0.9, "title": "字体缩放"},
+    "dpi": {"type": "integer", "minimum": 72, "maximum": 600, "default": 300, "title": "DPI"},
+    "marker_width": {"type": "number", "minimum": 0.8, "maximum": 6, "default": 2.2, "title": "区间标记宽度"},
+    "show_labels": {"type": "boolean", "default": true, "title": "显示标签"},
+    "label_limit": {"type": "integer", "minimum": 0, "maximum": 300, "default": 80, "title": "最多显示标签数"},
+    "show_coordinates": {"type": "boolean", "default": true, "title": "显示坐标"},
+    "show_legend": {"type": "boolean", "default": true, "title": "显示图例"},
+    "header_row": {"oneOf": [{"const": "auto"}, {"type": "integer", "minimum": 0}], "default": "auto"},
+    "sheet_name": {"oneOf": [{"type": "string"}, {"type": "integer", "minimum": 0}], "default": 0}
+  },
+  "additionalProperties": false
+}

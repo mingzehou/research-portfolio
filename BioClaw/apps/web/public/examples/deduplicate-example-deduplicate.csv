@@ -1,0 +1,11 @@
+Gene,Probe,Control_1,Control_2,Treatment_1,Treatment_2,Annotation
+Zm00001,Probe_001,8.2,8.5,13.6,14.1,Photosynthesis
+Zm00001,Probe_002,8.5,8.3,13.9,14.0,Photosynthesis
+Zm00002,Probe_003,10.4,10.1,6.3,6.6,Stress response
+Zm00003,Probe_004,5.8,6.0,9.9,10.2,Hormone signaling
+Zm00003,Probe_005,5.6,5.9,10.1,9.8,Hormone signaling
+Zm00003,Probe_006,5.9,6.1,9.7,10.0,Defense crosstalk
+Zm00004,Probe_007,12.6,12.2,12.1,12.4,Primary metabolism
+Zm00005,Probe_008,4.1,4.4,8.6,8.9,Cell wall
+Zm00005,Probe_009,4.3,4.2,8.8,8.7,Cell wall
+Zm00006,Probe_010,7.7,7.4,5.2,5.0,Transport

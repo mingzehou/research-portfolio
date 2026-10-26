@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.matrixdiag","slug":"matrixdiag","name":"表达矩阵智能诊断","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"自动诊断表达矩阵的方向、缺失值、重复特征、异常样本与数据尺度。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["表达矩阵","数据诊断","质量检查","异常样本"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"在正式分析前检查表达矩阵或组学宽表的结构与质量。","keywords":["表达矩阵诊断","检查矩阵","数据质量","缺失值检查","矩阵方向"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"omics-matrix","layouts":["features-by-samples","samples-by-features"],"headerDetection":true,"guide":{"title":"表达或组学矩阵","description":"支持特征×样本或样本×特征宽表，第一列通常为基因、蛋白或代谢物 ID。","tips":["允许少量缺失值并在报告中标记","原始文件不会被修改","至少保留 3 个样本和 2 个特征"]},"examples":[{"id":"expression-diagnostic","label":"三组表达矩阵诊断示例","path":"assets/example-expression-matrix.csv","layout":"features-by-samples"}]},
+  "entry":"scripts/run_matrixdiag.py","actions":[{"name":"diagnose_matrix","description":"诊断表达或组学矩阵","parameters":"actions/diagnose-matrix.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

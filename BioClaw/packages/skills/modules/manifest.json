@@ -1,0 +1,13 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.modules","slug":"modules","name":"网络模块识别","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"从加权共表达、PPI 或调控网络中识别连接紧密的功能模块并生成模块网络图。","kind":"analysis","category":"网络与功能分析",
+  "tags":["网络模块","Louvain","社群发现","共表达网络","PPI"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"识别生物网络中的拓扑模块，输出节点模块归属、模块统计和可视化。","keywords":["网络模块","模块识别","功能模块","Louvain","community detection","共表达模块"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"network-edge-list","layouts":["edge-list"],"headerDetection":true,"guide":{"title":"生物网络边表","description":"每行一条边，至少包含 source 和 target；weight 可选。","tips":["共表达网络可使用相关系数作为 weight","PPI 网络没有权重时默认每条边权重为 1","负权重保留符号，模块识别使用绝对连接强度"]},"examples":[{"id":"maize-modules","label":"玉米调控网络模块示例","path":"assets/example-module-network.csv","layout":"edge-list"}]},
+  "entry":"scripts/render_modules.py","actions":[{"name":"render_modules","description":"识别并展示生物网络模块","parameters":"actions/render-modules.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}
+

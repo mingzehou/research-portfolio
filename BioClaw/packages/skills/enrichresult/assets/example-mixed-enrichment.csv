@@ -1,0 +1,9 @@
+ID,Description,GeneRatio,BgRatio,pvalue,Count,geneID,ONTOLOGY,Cluster
+BC:0001,Photosynthesis light reaction,15/20,18/120,2e-12,15,ZmG0001/ZmG0002/ZmG0003/ZmG0004/ZmG0005/ZmG0006/ZmG0007/ZmG0008/ZmG0009/ZmG0010/ZmG0011/ZmG0012/ZmG0013/ZmG0014/ZmG0015,CUSTOM_GMT,Treatment_vs_Control
+BC:0002,Carbon fixation,9/20,20/120,1e-05,9,ZmG0009/ZmG0010/ZmG0011/ZmG0012/ZmG0013/ZmG0014/ZmG0015/ZmG0016/ZmG0017,CUSTOM_GMT,Treatment_vs_Control
+BC:0003,Cell wall organization,4/20,20/120,0.004,4,ZmG0019/ZmG0020/ZmG0021/ZmG0022,CUSTOM_GMT,Treatment_vs_Control
+BC:0004,Drought stress response,2/20,22/120,0.03,2,ZmG0036/ZmG0037,CUSTOM_GMT,Treatment_vs_Control
+BC:0005,Defense signaling,1/20,24/120,0.18,1,ZmG0049,CUSTOM_GMT,Treatment_vs_Control
+BC:0006,Ribosome biogenesis,1/20,22/120,0.42,1,ZmG0071,CUSTOM_GMT,Treatment_vs_Control
+BC:0007,DNA repair,0/20,22/120,0.9,0,ZmG0085,CUSTOM_GMT,Treatment_vs_Control
+BC:0008,Hormone signaling,5/20,27/120,0.002,5,ZmG0021/ZmG0022/ZmG0023/ZmG0024/ZmG0025,CUSTOM_GMT,Treatment_vs_Control

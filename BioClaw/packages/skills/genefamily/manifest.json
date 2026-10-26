@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.genefamily",
+  "slug": "genefamily",
+  "name": "基因家族结构综合图",
+  "version": "1.0.0",
+  "publisher": "BioClaw Official",
+  "description": "将系统发育树、亚家族、保守基序、蛋白结构域与外显子结构按基因顺序对齐展示。",
+  "kind": "analysis",
+  "category": "植物基因组与农业生信",
+  "tags": ["基因家族", "系统发育树", "motif", "蛋白结构域", "基因结构"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0-preview.27"}, "platforms": ["windows-x64"]},
+  "routing": {"summary": "对齐展示基因家族的进化关系、亚家族、motif、蛋白结构域和外显子结构。", "keywords": ["基因家族结构图", "基因家族综合图", "进化树加motif", "蛋白结构域", "外显子结构", "gene family structure"]},
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["zip"],
+  "inputContract": {
+    "kind": "gene-family-package", "layouts": ["standard-zip"], "headerDetection": false,
+    "guide": {"title": "基因家族结构 ZIP 数据包", "description": "ZIP 中必须包含 tree.nwk 和 genes.csv，可选 motifs.csv、domains.csv 与 structures.csv。", "tips": ["所有表的 gene_id 应与树末端名称一致", "蛋白与基因结构坐标分别使用各自长度", "可直接下载示例 ZIP 后替换同名文件"]},
+    "examples": [{"id": "maize-nac-family", "label": "玉米 NAC 基因家族示例", "path": "assets/example-genefamily.zip", "layout": "standard-zip"}]
+  },
+  "entry": "scripts/render_genefamily.py",
+  "actions": [{"name": "render_genefamily", "description": "绘制基因家族结构综合图", "parameters": "actions/render-genefamily.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

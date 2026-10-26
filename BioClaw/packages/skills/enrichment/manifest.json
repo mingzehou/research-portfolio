@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.enrichment",
+  "slug": "enrichment",
+  "name": "富集气泡图",
+  "version": "1.1.0",
+  "publisher": "BioClaw Official",
+  "description": "从 GO、KEGG 或其他功能富集结果中识别条目、富集比例、计数和显著性并绘制气泡图。",
+  "kind": "analysis",
+  "category": "数据可视化",
+  "tags": ["富集分析", "气泡图", "GO", "KEGG"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0"}, "platforms": ["windows-x64"]},
+  "routing": {"summary": "将 GO、KEGG 等富集分析结果绘制为气泡图。", "keywords": ["富集气泡图", "enrichment", "GO", "KEGG", "通路富集"]},
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls"],
+  "inputContract": {
+    "kind": "enrichment-results", "layouts": ["wide"], "headerDetection": true,
+    "guide": {"title": "富集结果数据格式", "description": "每行一个功能条目，包含 term、GeneRatio 或 Count，以及 P 值、FDR 或 padj。", "tips": ["GeneRatio 可写成 12/180 或小数。", "优先使用 padj、FDR 或 qvalue 着色。", "兼容 BioClaw 标准字段 term_name、gene_ratio 和 overlap_count。", "该 Skill 只绘图，不重新进行富集检验。"]},
+    "examples": [{"id": "go-results", "label": "GO 富集结果", "path": "assets/example-enrichment.csv", "layout": "wide"}]
+  },
+  "entry": "scripts/render_enrichment.py",
+  "actions": [{"name": "render_enrichment", "description": "绘制富集气泡图", "parameters": "actions/render-enrichment.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

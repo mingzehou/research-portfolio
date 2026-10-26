@@ -1,0 +1,19 @@
+Term,GeneRatio,Count,padj,Ontology
+response to water deprivation,18/220,18,0.0000031,BP
+photosynthesis light harvesting,15/220,15,0.0000084,BP
+starch biosynthetic process,13/220,13,0.000021,BP
+response to oxidative stress,21/220,21,0.000047,BP
+chloroplast organization,17/220,17,0.000091,BP
+plant hormone signal transduction,24/220,24,0.00018,KEGG
+phenylpropanoid biosynthesis,19/220,19,0.00042,KEGG
+carbon fixation,14/220,14,0.00076,KEGG
+MAPK signaling pathway,16/220,16,0.0012,KEGG
+amino sugar metabolism,11/220,11,0.0021,KEGG
+cell wall modification,12/220,12,0.0034,BP
+protein folding,10/220,10,0.0058,BP
+flavonoid biosynthesis,9/220,9,0.0083,KEGG
+nitrogen metabolism,8/220,8,0.012,KEGG
+response to pathogen,13/220,13,0.018,BP
+lipid transport,7/220,7,0.027,BP
+ion homeostasis,9/220,9,0.035,BP
+ribosome biogenesis,6/220,6,0.044,BP

@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.groupcheck","slug":"groupcheck","name":"样本分组表校验","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"检查样本分组表中的空值、重复样本、冲突映射、批次列和过小分组。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["样本分组","实验设计","分组校验","批次"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"验证样本名、组别与批次信息是否完整且一致。","keywords":["分组表校验","样本分组","实验设计表","检查组别","重复样本"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"sample-metadata","layouts":["records"],"headerDetection":true,"guide":{"title":"样本分组表","description":"每行一个样本，至少包含样本列和分组列，可选批次列。","tips":["推荐列名 Sample、Group、Batch","同一样本只能对应一个分组","每组建议至少 3 个样本"]},"examples":[{"id":"sample-groups","label":"样本分组与批次示例","path":"assets/example-sample-groups.csv","layout":"records"}]},
+  "entry":"scripts/run_groupcheck.py","actions":[{"name":"validate_groups","description":"校验样本分组表","parameters":"actions/validate-groups.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

@@ -1,0 +1,36 @@
+gene,pathway,weight,gene_group
+ZmARF01,Plant hormone signal transduction,1.88,Regulator
+ZmARF02,Plant hormone signal transduction,1.0,Regulator
+ZmARF03,Plant hormone signal transduction,1.22,Regulator
+ZmWRKY02,Plant hormone signal transduction,1.44,Regulator
+ZmNAC04,Plant hormone signal transduction,1.66,Regulator
+ZmWRKY01,MAPK signaling pathway,1.44,Regulator
+ZmWRKY02,MAPK signaling pathway,1.66,Regulator
+ZmWRKY05,MAPK signaling pathway,1.88,Regulator
+ZmNAC04,MAPK signaling pathway,1.0,Regulator
+ZmERF03,MAPK signaling pathway,1.22,Regulator
+ZmPAL01,Phenylpropanoid biosynthesis,1.0,Enzyme
+Zm4CL02,Phenylpropanoid biosynthesis,1.22,Enzyme
+ZmC4H01,Phenylpropanoid biosynthesis,1.44,Enzyme
+ZmWRKY05,Phenylpropanoid biosynthesis,1.66,Regulator
+ZmGLK01,Photosynthesis antenna proteins,1.66,Regulator
+ZmLHC01,Photosynthesis antenna proteins,1.88,Enzyme
+ZmLHC02,Photosynthesis antenna proteins,1.0,Enzyme
+ZmCAB03,Photosynthesis antenna proteins,1.22,Enzyme
+ZmRBCS01,Carbon fixation,1.22,Enzyme
+ZmPEPC02,Carbon fixation,1.44,Enzyme
+ZmMDH03,Carbon fixation,1.66,Enzyme
+ZmGLK01,Carbon fixation,1.88,Regulator
+ZmSPS01,Starch and sucrose metabolism,1.88,Enzyme
+ZmSUS02,Starch and sucrose metabolism,1.0,Enzyme
+ZmAGP03,Starch and sucrose metabolism,1.22,Enzyme
+ZmPEPC02,Starch and sucrose metabolism,1.44,Enzyme
+ZmGST01,Glutathione metabolism,1.44,Enzyme
+ZmGST02,Glutathione metabolism,1.66,Enzyme
+ZmGPX03,Glutathione metabolism,1.88,Enzyme
+ZmWRKY01,Glutathione metabolism,1.0,Regulator
+ZmWRKY01,Plant-pathogen interaction,1.0,Regulator
+ZmWRKY05,Plant-pathogen interaction,1.22,Regulator
+ZmNAC04,Plant-pathogen interaction,1.44,Regulator
+ZmERF03,Plant-pathogen interaction,1.66,Regulator
+ZmGST01,Plant-pathogen interaction,1.88,Enzyme

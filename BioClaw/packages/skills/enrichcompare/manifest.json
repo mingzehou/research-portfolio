@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.enrichcompare","slug":"enrichcompare","name":"多组富集比较","version":"1.1.0","publisher":"BioClaw Official",
+  "description":"整合多个分组或对比的富集结果，生成气泡图、显著性热图与统一结果表。","kind":"analysis","category":"网络与功能分析",
+  "tags":["富集分析","多组比较","GO","KEGG","气泡图"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"比较多个实验组或多个差异对比的通路富集结果。","keywords":["多组富集比较","富集气泡图","多个GO结果","多个KEGG结果","通路比较"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"enrichment-results","layouts":["long-records"],"headerDetection":true,"guide":{"title":"多组富集结果长表","description":"每行一个组别或对比中的一个富集条目，至少包含 Group、Term 和 P 值。","tips":["可选 GeneRatio、Count 和 FDR 列","Group 表示实验组或差异对比","本 Skill 比较既有结果，不重新访问数据库做富集"]},"examples":[{"id":"multi-group-enrichment","label":"三个差异对比的富集结果示例","path":"assets/example-enrichment-comparison.csv","layout":"long-records"}]},
+  "entry":"scripts/run_enrichcompare.py","actions":[{"name":"compare_enrichment","description":"比较多组富集结果","parameters":"actions/compare-enrichment.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}

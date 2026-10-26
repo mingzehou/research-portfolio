@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{
+    "gene_column":{"type":["string","null"],"default":"auto","title":"基因列"},
+    "pathway_column":{"type":["string","null"],"default":"auto","title":"通路列"},
+    "weight_column":{"type":["string","null"],"default":"auto","title":"权重列"},
+    "gene_group_column":{"type":["string","null"],"default":"auto","title":"基因分组列"},
+    "min_weight":{"type":"number","minimum":0,"default":0,"title":"最小权重"},
+    "top_pathways":{"type":"integer","minimum":2,"maximum":30,"default":8,"title":"通路数上限"},
+    "top_genes":{"type":"integer","minimum":3,"maximum":80,"default":28,"title":"基因数上限"},
+    "palette":{"enum":["bioclaw","Set2","tab10","viridis","husl"],"default":"tab10","title":"通路配色"},
+    "title":{"type":["string","null"],"maxLength":160,"default":null,"title":"标题"},
+    "figure_width":{"type":"number","minimum":8,"maximum":30,"default":13,"title":"图宽"},
+    "figure_height":{"type":"number","minimum":7,"maximum":24,"default":9,"title":"图高"},
+    "font_scale":{"type":"number","minimum":0.6,"maximum":2,"default":0.9,"title":"字体缩放"},
+    "dpi":{"type":"integer","minimum":72,"maximum":600,"default":300,"title":"DPI"},
+    "show_gene_labels":{"type":"boolean","default":true,"title":"显示基因标签"},
+    "show_pathway_labels":{"type":"boolean","default":true,"title":"显示通路标签"},
+    "curve_alpha":{"type":"number","minimum":0.05,"maximum":1,"default":0.38,"title":"弦透明度"},
+    "header_row":{"oneOf":[{"const":"auto"},{"type":"integer","minimum":0}],"default":"auto"},
+    "sheet_name":{"oneOf":[{"type":"string"},{"type":"integer","minimum":0}],"default":0}
+  },"additionalProperties":false
+}
+

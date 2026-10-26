@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bioclaw.karyotype",
+  "slug": "karyotype",
+  "name": "染色体核型图",
+  "version": "1.0.0",
+  "publisher": "BioClaw Official",
+  "description": "按真实染色体长度、着丝粒和可选区带坐标绘制整套染色体核型图。",
+  "kind": "analysis",
+  "category": "植物基因组与农业生信",
+  "tags": ["核型图", "染色体", "着丝粒", "ideogram", "区带"],
+  "maturity": "stable",
+  "media": {"preview": "assets/preview.png"},
+  "compatibility": {"host": {"min": "0.1.0-preview.27"}, "platforms": ["windows-x64"]},
+  "routing": {
+    "summary": "根据染色体长度、着丝粒和区带坐标绘制共享尺度的染色体核型图。",
+    "keywords": ["核型图", "染色体核型", "染色体模式图", "着丝粒图", "karyotype", "ideogram"]
+  },
+  "resultContract": "bioclaw.skill-result/1.1",
+  "inputFormats": ["csv", "tsv", "tab", "txt", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls", "ods"],
+  "inputContract": {
+    "kind": "chromosome-ideogram",
+    "layouts": ["chromosome-rows", "band-rows"],
+    "headerDetection": true,
+    "guide": {
+      "title": "染色体长度、着丝粒与区带表",
+      "description": "至少包含染色体和染色体长度；着丝粒起止、区带起止、标签和颜色可选。",
+      "tips": ["同一染色体可用多行描述不同区带", "所有坐标使用相同单位，建议 bp", "缺少着丝粒时仍可绘制无缢痕的染色体模式图"]
+    },
+    "examples": [{"id": "maize-karyotype", "label": "玉米染色体核型示例", "path": "assets/example-karyotype.csv", "layout": "band-rows"}]
+  },
+  "entry": "scripts/render_karyotype.py",
+  "actions": [{"name": "render_karyotype", "description": "绘制染色体核型与区带图", "parameters": "actions/render-karyotype.schema.json"}],
+  "permissions": {"filesystem": {"read": ["selected-input-files"], "write": ["task-output-directory"]}, "network": false, "process": ["python-runtime"]},
+  "environment": "environment.lock.json",
+  "outputs": ["image", "table", "parameters", "log"]
+}

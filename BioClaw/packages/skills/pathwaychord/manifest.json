@@ -1,0 +1,13 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.pathwaychord","slug":"pathwaychord","name":"基因—通路弦图","version":"1.0.0","publisher":"BioClaw Official",
+  "description":"展示基因与通路、GO 条目或功能类别之间的多对多关联，并输出结构化汇总。","kind":"analysis","category":"网络与功能分析",
+  "tags":["弦图","基因通路","功能关联","GO","富集结果"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"把基因与通路或功能条目的多对多关系绘制为弦图。","keywords":["基因通路弦图","通路弦图","gene pathway chord","基因GO关系","功能关联弦图"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"gene-pathway-links","layouts":["long-table"],"headerDetection":true,"guide":{"title":"基因—通路长表","description":"每行一条基因与通路关联，至少包含 gene 和 pathway；weight、gene_group 可选。","tips":["权重可以是富集贡献、命中计数或其他非负关联强度","没有权重时每条关联按 1 处理","建议先筛选有解释价值的通路，避免图中过度拥挤"]},"examples":[{"id":"maize-gene-pathway","label":"玉米基因—通路弦图示例","path":"assets/example-gene-pathway.csv","layout":"long-table"}]},
+  "entry":"scripts/render_pathwaychord.py","actions":[{"name":"render_pathwaychord","description":"绘制基因—通路弦图","parameters":"actions/render-pathwaychord.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},
+  "environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}
+

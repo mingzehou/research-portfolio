@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","id":"bioclaw.transpose","slug":"transpose","name":"矩阵转置与方向识别","version":"1.0.1","publisher":"BioClaw Official",
+  "description":"识别矩阵中样本和特征所在方向，并按用户确认的目标方向保留或转置数据。","kind":"analysis","category":"数据整理与质量检查",
+  "tags":["矩阵转置","方向识别","样本","特征","行列转换"],"maturity":"stable","media":{"preview":"assets/preview.png"},
+  "compatibility":{"host":{"min":"0.1.0-preview.27"},"platforms":["windows-x64"]},
+  "routing":{"summary":"判断矩阵行列角色，并转换为特征×样本或样本×特征方向。","keywords":["矩阵转置","行列反了","样本在行","基因在列","transpose","features by samples","samples by features"]},
+  "resultContract":"bioclaw.skill-result/1.1","inputFormats":["csv","tsv","tab","txt","csv.gz","tsv.gz","xlsx","xlsm","xls","ods"],
+  "inputContract":{"kind":"tabular","layouts":["wide","transposed-wide"],"headerDetection":true,"guide":{"title":"带行标识的数值矩阵","description":"第一列应包含样本或特征标识，其余列为数值。","tips":["自动模式会判断当前方向","目标方向必须在运行计划中确认","重复或空白行列标识会被阻止"]},"examples":[{"id":"samples-in-rows","label":"样本位于行的表达矩阵","path":"assets/example-transpose.csv","layout":"transposed-wide"}]},
+  "entry":"scripts/transpose_matrix.py","actions":[{"name":"transpose_matrix","description":"识别并转换矩阵方向","parameters":"actions/transpose-matrix.schema.json"}],
+  "permissions":{"filesystem":{"read":["selected-input-files"],"write":["task-output-directory"]},"network":false,"process":["python-runtime"]},"environment":"environment.lock.json","outputs":["image","table","parameters","log"]
+}
