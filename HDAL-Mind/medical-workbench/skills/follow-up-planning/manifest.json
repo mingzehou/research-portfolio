@@ -1,0 +1,1 @@
+{"id":"follow-up-planning","name":"随访信息清单","category":"流程辅助","description":"从病历和来源中整理医生待确认的随访字段与复诊问题，不决定时间或分诊。","requires_review":true,"input_types":["text","document"],"output_sections":["已明确安排","尚缺信息","复诊可讨论问题","来源"],"risk":"high"}

@@ -1,0 +1,1 @@
+{"id":"trial-protocol-visit-check","name":"研究访视方案核对","category":"研究支持","description":"将访视记录与用户选定方案要求逐条对照，标记记录状态和待研究者复核事项，不做入组或方案偏离判定。","requires_review":true,"input_types":["text","document"],"output_sections":["访视要求来源","记录到的事项","未提供/冲突条目","研究者复核"],"risk":"中"}

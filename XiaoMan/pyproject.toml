@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "longshang-agri-agent"
+version = "0.1.0"
+description = "Agricultural equipment, crop protection and R&D after-sales agent workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.8,<3",
+  "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0,<3"]
+otel = ["opentelemetry-api>=1.26", "opentelemetry-sdk>=1.26", "opentelemetry-exporter-otlp>=1.26"]
+dev = ["ruff>=0.6", "mypy>=1.11", "pytest>=8.0", "pytest-cov>=5.0", "httpx>=0.27"]
+
+[project.scripts]
+longshang = "xiaoman.cli:main"
+longshang-mcp = "xiaoman.mcp_server:main"
+longshang-retrieval-eval = "xiaoman.retrieval.benchmark:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xiaoman"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/xiaoman/evals.json" = "xiaoman/evals.json"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]

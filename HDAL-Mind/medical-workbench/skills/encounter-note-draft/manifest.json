@@ -1,0 +1,19 @@
+{
+  "id": "encounter-note-draft",
+  "name": "就诊记录草拟",
+  "category": "临床文书",
+  "description": "把医生提供的谈话转录或要点整理成 SOAP/机构指定模板草稿。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "主诉与现病史",
+    "相关病史",
+    "评估（医生原话）",
+    "计划（医生原话）",
+    "缺失项"
+  ],
+  "risk": "medium"
+}

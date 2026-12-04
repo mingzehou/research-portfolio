@@ -1,0 +1,23 @@
+# Runtime state, private case files, credentials and generated weights
+.local/
+data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.nii
+*.nii.gz
+*.dcm
+*.sqlite3*
+*.log
+node_modules/
+apps/web/dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

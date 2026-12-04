@@ -13,6 +13,8 @@ export type Plan = {
   id: string; session: string; goal: string; skill: string; skillName: string; version: string;
   files: WorkspaceFile[]; digest: string; skillHash: string; reason: string; engine: string;
   permissions: string[]; parameters: Record<string, string | number>; executable: boolean;
+  pipeline?: { slug: string; name: string; version: string; skillHash: string; parameters: Record<string, string | number> }[];
+  routing?: { method: string; selected: string; candidates: { slug: string; name: string; score: number; matched_terms: string[]; input_compatible: boolean; reason?: string }[] };
   status: string; created: string;
 };
 export type Artifact = { name: string; type: string; content: string };

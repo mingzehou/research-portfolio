@@ -1,0 +1,1 @@
+{"id":"clinical-evidence-table","name":"临床证据表格整理","category":"循证支持","description":"把用户提供的文献或知识库片段整理为可追溯的证据表，不评价证据等级或替代指南。","requires_review":true,"input_types":["text","document"],"output_sections":["问题与来源","研究/材料特征","原文结果","适用性待核对项"],"risk":"中"}

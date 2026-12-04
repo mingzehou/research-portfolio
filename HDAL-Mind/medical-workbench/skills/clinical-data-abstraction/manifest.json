@@ -1,0 +1,19 @@
+{
+  "id": "clinical-data-abstraction",
+  "name": "临床研究数据抽取",
+  "category": "研究支持",
+  "description": "从已提供研究资料中按研究者数据字典抽取字段并附原文证据。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "数据字典版本",
+    "字段值草稿",
+    "来源位置",
+    "缺失/冲突状态",
+    "抽取复核项"
+  ],
+  "risk": "medium"
+}

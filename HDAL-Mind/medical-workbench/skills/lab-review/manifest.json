@@ -1,0 +1,1 @@
+{"id":"lab-review","name":"检验结果结构化归纳","category":"检验信息","description":"提取用户提供的检验项目、数值、单位与参考范围，标出缺失和冲突。","requires_review":true,"input_types":["text","document","image"],"output_sections":["项目与结果","原文参考范围","未提供字段","待人工核对"],"risk":"high"}

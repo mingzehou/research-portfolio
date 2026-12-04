@@ -1,0 +1,18 @@
+{
+  "id": "patient-message-draft",
+  "name": "患者消息回复草拟",
+  "category": "患者沟通",
+  "description": "基于医生批准的信息和知识库来源生成待审核的患者门户回复草稿。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "拟回复",
+    "引用的已批准资料",
+    "信息缺口",
+    "需医生处理的问题"
+  ],
+  "risk": "medium"
+}

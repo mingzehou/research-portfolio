@@ -1,0 +1,1 @@
+{"id":"case-intake","name":"病例材料归整","category":"临床文书","description":"把医生提供的病史、检查与问题整理为结构化摘要，并指出缺失字段。","requires_review":true,"input_types":["text","image","document"],"output_sections":["已提供信息","时间线","缺失信息","待核对问题"],"risk":"low"}

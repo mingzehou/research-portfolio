@@ -1,0 +1,20 @@
+{
+  "id": "handoff-summary",
+  "name": "临床交接摘要",
+  "category": "临床文书",
+  "description": "按交接模板整理医生确认的信息、待完成事项与接收方需知内容。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "患者/任务标识（由操作者填写）",
+    "当前状态（原文）",
+    "背景",
+    "已完成",
+    "待办与责任人",
+    "待核实信息"
+  ],
+  "risk": "medium"
+}

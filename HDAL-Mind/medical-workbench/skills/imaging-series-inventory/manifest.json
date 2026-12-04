@@ -1,0 +1,1 @@
+{"id":"imaging-series-inventory","name":"影像序列清单","category":"影像研究","description":"清点用户选择的影像文件及其可读取的基础元信息，不解释影像表现或诊断疾病。","requires_review":true,"input_types":["image","document"],"output_sections":["文件与序列名","基础元信息","读取失败/缺失","非诊断声明"],"risk":"低"}

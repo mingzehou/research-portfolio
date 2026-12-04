@@ -1,0 +1,21 @@
+services:
+  longshang:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      XIAOMAN_DATA_DIR: /app/data
+      XIAOMAN_DEMO_MODE: ${XIAOMAN_DEMO_MODE:-true}
+      XIAOMAN_MODEL_PROVIDER: ${XIAOMAN_MODEL_PROVIDER:-demo}
+      XIAOMAN_MODEL_BASE_URL: ${XIAOMAN_MODEL_BASE_URL:-https://api.openai.com/v1}
+      XIAOMAN_MODEL_NAME: ${XIAOMAN_MODEL_NAME:-gpt-4.1-mini}
+      XIAOMAN_MODEL_API_KEY: ${XIAOMAN_MODEL_API_KEY:-}
+      XIAOMAN_COMMERCE_API_BASE_URL: ${XIAOMAN_COMMERCE_API_BASE_URL:-}
+      XIAOMAN_COMMERCE_API_TOKEN: ${XIAOMAN_COMMERCE_API_TOKEN:-}
+      AGRI_API_BASE_URL: ${AGRI_API_BASE_URL:-}
+      AGRI_API_TOKEN: ${AGRI_API_TOKEN:-}
+      XIAOMAN_API_TOKEN: ${XIAOMAN_API_TOKEN:-}
+      XIAOMAN_AGENT_API_TOKEN: ${XIAOMAN_AGENT_API_TOKEN:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

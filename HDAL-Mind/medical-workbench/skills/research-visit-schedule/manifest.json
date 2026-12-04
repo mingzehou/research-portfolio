@@ -1,0 +1,1 @@
+{"id":"research-visit-schedule","name":"研究访视日程整理","category":"研究支持","description":"按研究方案原文和研究者提供的日期整理访视与窗口信息，不自动通知或安排受试者。","requires_review":true,"input_types":["text","document"],"output_sections":["方案版本与来源","访视/窗口列表","日期依据","未明确事项"],"risk":"中"}

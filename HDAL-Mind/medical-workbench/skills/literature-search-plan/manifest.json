@@ -1,0 +1,18 @@
+{
+  "id": "literature-search-plan",
+  "name": "循证检索问题与检索式",
+  "category": "循证支持",
+  "description": "把临床/科研问题拆成可检索框架并草拟数据库检索式。",
+  "requires_review": true,
+  "input_types": [
+    "text"
+  ],
+  "output_sections": [
+    "PICO/PECO或问题框架",
+    "概念与同义词",
+    "拟检索式",
+    "纳入排除标准草稿",
+    "尚需确认点"
+  ],
+  "risk": "medium"
+}

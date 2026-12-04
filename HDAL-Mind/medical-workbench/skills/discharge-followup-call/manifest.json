@@ -1,0 +1,1 @@
+{"id":"discharge-followup-call","name":"出院随访通话记录草稿","category":"患者沟通","description":"把工作人员提供的随访通话要点整理成草稿，不执行外呼、不进行分诊或给出治疗建议。","requires_review":true,"input_types":["text","audio"],"output_sections":["沟通信息","患者/照护者原话","记录到的事项","需要按机构流程升级的内容"],"risk":"中"}

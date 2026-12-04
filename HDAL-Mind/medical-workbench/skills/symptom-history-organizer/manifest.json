@@ -1,0 +1,1 @@
+{"id":"symptom-history-organizer","name":"症状病史结构化","category":"临床文书","description":"把患者或医生给出的症状描述按时间、部位、变化和来源整理为可核对记录。","requires_review":true,"input_types":["text","document"],"output_sections":["症状原话","时间与演变","伴随描述","缺失/冲突项"],"risk":"低"}

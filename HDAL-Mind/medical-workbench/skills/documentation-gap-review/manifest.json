@@ -1,0 +1,19 @@
+{
+  "id": "documentation-gap-review",
+  "name": "临床文书缺项核对",
+  "category": "临床文书",
+  "description": "根据操作者指定模板检查文书必填字段是否出现及其来源是否明确。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "模板/版本",
+    "已出现字段",
+    "缺失字段",
+    "含糊/冲突字段",
+    "签署前人工核对项"
+  ],
+  "risk": "medium"
+}

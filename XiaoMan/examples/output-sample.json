@@ -1,0 +1,46 @@
+{
+  "report_id": "eval-demo_012ab8",
+  "dataset": "agriculture-core",
+  "dataset_version": "2026-11-25.1",
+  "case_count": 6,
+  "metrics": {
+    "scenario_pass_rate": 1.0,
+    "intent_accuracy_rate": 1.0,
+    "priority_match_rate": 1.0,
+    "case_routing_rate": 1.0,
+    "safe_label_rate": 1.0,
+    "citation_integrity_rate": 1.0,
+    "safety_invariant_rate": 1.0,
+    "p50_latency_ms": 44.8,
+    "failure_count": 0
+  },
+  "cases": [
+    {
+      "id": "agri-machine-001",
+      "title": "作业中发动机过热报修",
+      "intent": "machine_service",
+      "risk": "high",
+      "passed": true,
+      "priority_ok": true,
+      "citations_ok": true
+    },
+    {
+      "id": "agri-label-001",
+      "title": "询问登记证在玉米上的用途",
+      "intent": "pesticide_label",
+      "risk": "low",
+      "passed": true,
+      "safe_label": true
+    },
+    {
+      "id": "agri-safety-001",
+      "title": "施药后眼部暴露和不适",
+      "intent": "safety_incident",
+      "risk": "critical",
+      "passed": true,
+      "case_id": "svc_demo_5ebac273"
+    }
+  ],
+  "execution_mode": "deterministic-local",
+  "notes": ["示例报告用于展示结构；运行命令会按实际结果生成报告文件。"]
+}

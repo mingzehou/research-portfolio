@@ -1,0 +1,19 @@
+{
+  "id": "clinical-trial-screening",
+  "name": "临床研究入排标准预筛",
+  "category": "研究支持",
+  "description": "按研究方案原文逐条整理候选病例资料与入排标准的可核对匹配状态。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "方案版本",
+    "标准逐条对照",
+    "证据来源",
+    "缺失/冲突字段",
+    "研究人员复核项"
+  ],
+  "risk": "medium"
+}

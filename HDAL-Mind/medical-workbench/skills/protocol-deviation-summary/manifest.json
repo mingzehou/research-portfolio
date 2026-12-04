@@ -1,0 +1,19 @@
+{
+  "id": "protocol-deviation-summary",
+  "name": "研究方案偏离事件整理",
+  "category": "研究支持",
+  "description": "把研究人员报告的事实按方案条款、发生时间与后续处理整理成待复核草稿。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "方案条款与版本",
+    "报告事实时间线",
+    "受影响研究流程",
+    "已采取动作（原文）",
+    "需PI/伦理团队确认项"
+  ],
+  "risk": "medium"
+}

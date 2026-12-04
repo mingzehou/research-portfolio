@@ -1,0 +1,1 @@
+{"id":"evidence-review","name":"循证资料摘要","category":"知识库","description":"基于本地检索到的有来源资料，生成带引用的简短证据摘要。","requires_review":true,"input_types":["text"],"output_sections":["问题","检索到的证据","来源与日期","适用限制"],"risk":"low"}

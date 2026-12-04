@@ -1,0 +1,1 @@
+{"id":"referral-packet-check","name":"转诊资料包完整性核对","category":"行政文书","description":"按指定接收方清单检查已选转诊材料是否齐全，不决定转诊必要性或发送资料。","requires_review":true,"input_types":["text","document"],"output_sections":["清单来源","已找到材料","缺失/不确定项","发送前人工核对"],"risk":"中"}

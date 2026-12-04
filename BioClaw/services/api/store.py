@@ -36,6 +36,10 @@ class Store:
                     content TEXT, created TEXT);
                 CREATE TABLE IF NOT EXISTS installations(slug TEXT PRIMARY KEY, enabled INTEGER,
                     installed INTEGER, manifest TEXT, sha256 TEXT);
+                CREATE TABLE IF NOT EXISTS skill_events(id TEXT PRIMARY KEY, slug TEXT NOT NULL,
+                    event TEXT NOT NULL, version TEXT NOT NULL, sha256 TEXT NOT NULL,
+                    details TEXT NOT NULL, created TEXT NOT NULL);
+                CREATE INDEX IF NOT EXISTS idx_skill_events_slug ON skill_events(slug,created DESC);
                 CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, session TEXT, name TEXT,
                     sha256 TEXT, content TEXT, created TEXT, UNIQUE(session,name));
                 CREATE TABLE IF NOT EXISTS chunks(id TEXT PRIMARY KEY, document TEXT, session TEXT,

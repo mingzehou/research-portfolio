@@ -1,0 +1,1 @@
+{"id":"clinical-uncertainty-report","name":"临床信息不确定性报告","category":"临床流程","description":"汇总资料缺失、表述不确定、时间不明和来源冲突，避免将推断写成事实。","requires_review":true,"input_types":["text","image","document"],"output_sections":["明确事实","不确定内容","冲突来源","需要人工澄清的问题"],"risk":"中"}

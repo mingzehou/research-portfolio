@@ -1,0 +1,19 @@
+{
+  "id": "referral-status-followup",
+  "name": "转诊闭环状态整理",
+  "category": "临床流程",
+  "description": "整理转诊是否已发送、接收、预约、完成及结果回传的已有记录。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "转诊目的与来源",
+    "发送/接收时间",
+    "预约/完成状态（原文）",
+    "结果回传状态",
+    "需人工追踪的缺口"
+  ],
+  "risk": "medium"
+}

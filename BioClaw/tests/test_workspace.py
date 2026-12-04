@@ -163,6 +163,76 @@ class WorkspaceTests(unittest.TestCase):
         self.app.skills.set_state('custom-demo','uninstall')
         self.assertFalse(any(s['slug']=='custom-demo' for s in self.app.skills.list()))
 
+    def test_skill_quality_report_checks_manifest_actions_and_examples(self):
+        report=self.app.skills.evaluate('tablecheck')
+        self.assertGreaterEqual(report['score'],80)
+        self.assertEqual(report['grade'],'ready')
+        self.assertIn('action-schema', {item['id'] for item in report['checks']})
+        self.assertIn('example-files', {item['id'] for item in report['checks']})
+
+    def test_skill_scaffold_creates_importable_standard_package(self):
+        result=self.app.post('/api/skills/scaffold',{'slug':'variant-review','name':'Variant Review',
+            'description':'Compare variant calls with a curated review checklist.','category':'变异分析',
+            'inputFormats':['.vcf','.tsv']})
+        raw=base64.b64decode(result['content'])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),result['sha256'])
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            manifest=json.loads(archive.read('variant-review/manifest.json'))
+            guide=archive.read('variant-review/SKILL.md').decode()
+            self.assertEqual(manifest['slug'],'variant-review')
+            self.assertTrue(guide.startswith('---\nname: variant-review\n'))
+            self.assertIn('variant-review/schemas/input.schema.json',archive.namelist())
+            self.assertIn('variant-review/tests/cases.json',archive.namelist())
+        imported=self.app.skills.import_zip(result['content'],result['sha256'])
+        self.assertFalse(imported['enabled'])
+        report=self.app.skills.evaluate('variant-review')
+        check=next(item for item in report['checks'] if item['id']=='agentskills-format')
+        self.assertEqual(check['status'],'pass')
+        self.assertEqual(report['grade'],'ready')
+
+    def test_skill_scaffold_rejects_builtin_slug_and_invalid_name(self):
+        with self.assertRaisesRegex(ValueError,'slug'):
+            self.app.post('/api/skills/scaffold',{'slug':'heatmap','name':'New Skill','description':'A valid description'})
+        with self.assertRaisesRegex(ValueError,'slug'):
+            self.app.post('/api/skills/scaffold',{'slug':'Upper Case','name':'New Skill','description':'A valid description'})
+    def test_lifecycle_history_records_version_and_state_changes(self):
+        self.app.skills.set_state('heatmap','install')
+        self.app.skills.set_state('heatmap','enable')
+        self.app.skills.set_state('heatmap','disable')
+        history=self.app.skills.history('heatmap')
+        self.assertEqual([item['event'] for item in history[:3]],['disable','enable','install'])
+        self.assertTrue(all(item['version']==self.app.skills.get('heatmap')['version'] for item in history))
+
+    def test_router_returns_ranked_skill_reasons_and_input_compatibility(self):
+        file=self.app.agent.example(self.session,'volcano')
+        plan=self.app.agent.plan(self.session,'绘制火山图','auto',[file['id']])
+        self.assertEqual(plan['routing']['selected'],'volcano')
+        candidate=next(item for item in plan['routing']['candidates'] if item['slug']=='volcano')
+        self.assertTrue(candidate['input_compatible'])
+        self.assertTrue(candidate['matched_terms'])
+
+    def test_explicit_skill_composition_runs_each_approved_step(self):
+        content='gene,log2FC,padj\nGeneA,2.0,0.01\nGeneB,-1.8,0.02\nGeneC,0.1,0.8\n'
+        file=self.app.agent.upload(self.session,'differential.csv',content)
+        plan=self.app.agent.plan(self.session,'先检查表格，再绘制火山图','compose',[file['id']],skill_chain=['tablecheck','volcano'])
+        self.assertEqual([item['slug'] for item in plan['pipeline']],['tablecheck','volcano'])
+        run=self.execute(plan)
+        self.assertEqual(run['status'],'completed',run.get('error'))
+        self.assertEqual([item['slug'] for item in run['steps']],['tablecheck','volcano'])
+        self.assertTrue(all(item['status']=='completed' for item in run['steps']))
+
+    def test_skill_composition_resolves_declared_conflicts(self):
+        content='gene,log2FC,padj\nGeneA,2.0,0.01\nGeneB,-1.8,0.02\n'
+        file=self.app.agent.upload(self.session,'differential.csv',content)
+        get=self.app.skills.get
+        def conflict(slug):
+            item=get(slug)
+            if slug=='volcano':item=dict(item,conflicts=['tablecheck'])
+            return item
+        self.app.skills.get=conflict
+        with self.assertRaisesRegex(ValueError,'冲突'):
+            self.app.agent.plan(self.session,'检查并绘图','compose',[file['id']],skill_chain=['tablecheck','volcano'])
+
     def test_zip_traversal_is_rejected(self):
         for path in ('../escape.py','/abs.py','C:/escape.py'):
             encoded,digest=self.package(path)

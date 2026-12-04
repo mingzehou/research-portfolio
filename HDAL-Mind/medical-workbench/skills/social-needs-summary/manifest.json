@@ -1,0 +1,18 @@
+{
+  "id": "social-needs-summary",
+  "name": "社会与照护支持需求摘要",
+  "category": "照护协调",
+  "description": "按患者明确陈述整理交通、语言、照护、经济/服务可及性等支持需求。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "患者明确陈述",
+    "支持需求类别",
+    "现有资源/安排",
+    "需要社工/团队核对项"
+  ],
+  "risk": "medium"
+}

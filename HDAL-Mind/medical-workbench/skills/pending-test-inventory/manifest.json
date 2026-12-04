@@ -1,0 +1,1 @@
+{"id":"pending-test-inventory","name":"待完成检查清单","category":"临床流程","description":"从用户选定的计划或记录中提取明示的待完成检查项，不判断检查紧急度或发起预约。","requires_review":true,"input_types":["text","document"],"output_sections":["原文待办项目","已记录状态","责任/日期（如有）","需人工确认项"],"risk":"中"}

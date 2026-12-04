@@ -1,0 +1,18 @@
+{
+  "id": "chart-review",
+  "name": "就诊前病历回顾",
+  "category": "临床文书",
+  "description": "按时间与来源整理既往病历，生成就诊前可快速核对的摘要。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "问题清单",
+    "重要时间线",
+    "既往检查",
+    "待核对事项"
+  ],
+  "risk": "medium"
+}

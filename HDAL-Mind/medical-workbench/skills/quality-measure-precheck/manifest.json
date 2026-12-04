@@ -1,0 +1,19 @@
+{
+  "id": "quality-measure-precheck",
+  "name": "质量指标资料预核",
+  "category": "质量改进",
+  "description": "按用户提供的指标规格逐项抽取资料并标出无法判定的数据。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "指标版本",
+    "分母候选资料",
+    "分子候选资料",
+    "排除条件证据",
+    "缺失与人工复核项"
+  ],
+  "risk": "medium"
+}

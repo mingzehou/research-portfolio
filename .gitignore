@@ -2,3 +2,9 @@
 *.py[cod]
 .DS_Store
 Thumbs.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.sqlite3*

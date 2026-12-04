@@ -1,0 +1,19 @@
+{
+  "id": "nursing-shift-handoff",
+  "name": "护理交班摘要",
+  "category": "临床文书",
+  "description": "按机构护理交班模板整理已记录的观察、护理事项和未完成任务。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "当前记录状态",
+    "已完成护理事项",
+    "待完成事项",
+    "患者/家属提出的问题",
+    "需核实信息"
+  ],
+  "risk": "medium"
+}

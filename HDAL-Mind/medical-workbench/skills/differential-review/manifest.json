@@ -1,0 +1,1 @@
+{"id":"differential-review","name":"鉴别方向证据整理","category":"临床推理支持","description":"整理医生提供的候选方向、支持/反对信息与需补证据项，不自行下诊断。","requires_review":true,"input_types":["text","image","document"],"output_sections":["候选方向（由医生提供）","支持信息","不支持/缺失信息","进一步核对项"],"risk":"high"}

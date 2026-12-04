@@ -1,0 +1,19 @@
+{
+  "id": "claim-appeal-draft",
+  "name": "支付方补件/申诉草稿",
+  "category": "行政文书",
+  "description": "根据正式拒付/补件通知和已存在临床记录整理事实索引与待审核草稿。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "通知要求摘要",
+    "已记录事实与来源",
+    "缺失附件",
+    "草稿段落",
+    "机构/编码员待确认项"
+  ],
+  "risk": "medium"
+}

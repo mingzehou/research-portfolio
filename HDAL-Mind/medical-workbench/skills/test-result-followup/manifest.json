@@ -1,0 +1,19 @@
+{
+  "id": "test-result-followup",
+  "name": "检查结果闭环清单",
+  "category": "临床流程",
+  "description": "把已提供的结果与流程状态整理成待审核跟进清单。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "结果与日期",
+    "已通知状态（如有）",
+    "确认/回执状态（如有）",
+    "未完成步骤",
+    "责任人待确认"
+  ],
+  "risk": "medium"
+}

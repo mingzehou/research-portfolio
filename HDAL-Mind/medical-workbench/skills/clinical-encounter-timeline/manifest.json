@@ -1,0 +1,1 @@
+{"id":"clinical-encounter-timeline","name":"就诊事件时间线","category":"临床文书","description":"根据病例文本与已选文档整理就诊事件及其时间来源，保留不确定日期。","requires_review":true,"input_types":["text","document"],"output_sections":["时间线","日期精度/来源","顺序冲突","待补充信息"],"risk":"低"}

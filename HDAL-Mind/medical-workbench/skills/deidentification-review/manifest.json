@@ -1,0 +1,1 @@
+{"id":"deidentification-review","name":"去标识化人工复核提示","category":"隐私治理","description":"提示文本中可能包含的直接标识符类别供授权人员复核；不自动脱敏，也不保证识别完整。","requires_review":true,"input_types":["text","document"],"output_sections":["候选敏感字段及位置","不确定项","人工复核清单","限制说明"],"risk":"高"}

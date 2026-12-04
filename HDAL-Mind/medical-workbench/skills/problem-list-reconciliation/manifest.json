@@ -1,0 +1,18 @@
+{
+  "id": "problem-list-reconciliation",
+  "name": "问题清单核对",
+  "category": "临床文书",
+  "description": "比较多份已提供的问题清单，标出重复、状态冲突与待确认字段。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "候选重复项",
+    "状态差异",
+    "来源/日期",
+    "待医生确认项"
+  ],
+  "risk": "medium"
+}

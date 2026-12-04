@@ -1,0 +1,18 @@
+{
+  "id": "procedure-prep-draft",
+  "name": "检查/操作准备说明草拟",
+  "category": "患者沟通",
+  "description": "把机构批准的检查准备说明整理成患者可读草稿，并列出未确认事项。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "适用检查/版本",
+    "准备步骤（原文约束）",
+    "患者需携带信息",
+    "未确认/需致电事项"
+  ],
+  "risk": "medium"
+}

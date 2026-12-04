@@ -1,0 +1,1 @@
+{"id":"case-conference-summary","name":"病例讨论摘要","category":"临床文书","description":"按提供的会议记录整理病例讨论、观点差异、已决定事项和未决问题。","requires_review":true,"input_types":["text","document","audio"],"output_sections":["讨论背景","各方观点","共识事项","未决问题与负责人"],"risk":"中"}

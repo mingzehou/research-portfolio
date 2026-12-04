@@ -1,0 +1,1 @@
+{"id":"procedure-note-abstract","name":"操作记录摘要","category":"临床文书","description":"从提供的操作记录中提取术前信息、过程记录和记录中的后续事项，不评价操作适当性。","requires_review":true,"input_types":["text","document"],"output_sections":["记录摘要","时间与参与者","原文事项","待核对项"],"risk":"中"}

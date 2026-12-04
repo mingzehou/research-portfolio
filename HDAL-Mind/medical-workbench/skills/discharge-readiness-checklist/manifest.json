@@ -1,0 +1,20 @@
+{
+  "id": "discharge-readiness-checklist",
+  "name": "出院交接资料核对清单",
+  "category": "临床流程",
+  "description": "根据机构提供的出院模板列出已填写、缺失和待确认的交接资料。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "出院摘要字段",
+    "用药清单状态",
+    "患者教育/理解记录",
+    "随访/检查待办",
+    "接收团队信息",
+    "缺失项"
+  ],
+  "risk": "medium"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vitals-trend-summary",
+  "name": "生命体征时间序列摘要",
+  "category": "临床文书",
+  "description": "按时间整理已提供生命体征数值、单位和来源，指出缺测或单位不一致。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "指标/单位",
+    "按时间列值",
+    "来源/测量条件",
+    "缺失/单位冲突",
+    "待人工解释项"
+  ],
+  "risk": "medium"
+}

@@ -1,0 +1,1 @@
+{"id":"patient-education","name":"患者教育草稿","category":"沟通支持","description":"把已检索到的教育材料改写成易读语言，并保留来源和适用限制。","requires_review":true,"input_types":["text"],"output_sections":["通俗说明","资料来源","需要向医生咨询的问题"],"risk":"medium"}

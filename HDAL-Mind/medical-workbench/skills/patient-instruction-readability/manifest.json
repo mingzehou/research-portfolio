@@ -1,0 +1,1 @@
+{"id":"patient-instruction-readability","name":"患者说明可读性检查","category":"患者沟通","description":"检查用户提供的患者说明是否存在术语、长句或结构障碍，提出通俗化编辑候选。","requires_review":true,"input_types":["text","document"],"output_sections":["难读片段","可读性改写候选","保留的医学含义","专业复核点"],"risk":"低"}

@@ -1,0 +1,19 @@
+{
+  "id": "portal-message-review",
+  "name": "患者门户消息初步归类",
+  "category": "临床流程",
+  "description": "按行政、信息澄清、预约/转诊、临床问题等类别整理消息和所需人工队列。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "主题类别",
+    "患者原问题",
+    "已有资料可回答部分",
+    "需人工回复/转交项",
+    "信息缺口"
+  ],
+  "risk": "medium"
+}

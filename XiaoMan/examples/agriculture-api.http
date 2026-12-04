@@ -1,0 +1,76 @@
+@base = http://127.0.0.1:8000/api/v1
+@tenant = demo-farm
+
+### 健康检查
+GET {{base}}/health
+
+### 智能接待：机具报修
+POST {{base}}/agri/assist
+Content-Type: application/json
+
+{
+  "tenant_id": "{{tenant}}",
+  "message": "MAQ-001 作业时水温报警，发动机过热，请帮我报修"
+}
+
+### 智能接待：标签核验
+POST {{base}}/agri/assist
+Content-Type: application/json
+
+{
+  "tenant_id": "{{tenant}}",
+  "message": "登记证 DEMO-REG-PL-001 在玉米上能用吗？剂量是多少？"
+}
+
+### 智能接待：疑似农药暴露
+POST {{base}}/agri/assist
+Content-Type: application/json
+
+{
+  "tenant_id": "{{tenant}}",
+  "message": "打药后头晕恶心，药液溅进眼睛了"
+}
+
+### 查阅可执行技能
+GET {{base}}/agri/skills
+
+### 查看运行事件
+GET {{base}}/runs
+
+### 运行农业核心评测
+POST {{base}}/evals/run?dataset=agriculture-core
+
+### 喷雾机流量校准（单喷头 1.2 L/min，6 km/h，间距 0.5 m）
+POST {{base}}/agri/sprayer/calibration
+Content-Type: application/json
+
+{
+  "flow_l_min_per_nozzle": 1.2,
+  "speed_kmh": 6,
+  "spacing_m": 0.5,
+  "target_rate_l_ha": 250,
+  "tolerance_percent": 10
+}
+
+### 追溯产品批次和销售去向
+POST {{base}}/agri/assist
+Content-Type: application/json
+
+{
+  "tenant_id": "{{tenant}}",
+  "message": "追溯批次 L2026-071 的销售去向"
+}
+
+### 记录试验观察
+POST {{base}}/agri/trials/TRIAL-RICE-26-01/observations
+Content-Type: application/json
+
+{
+  "tenant_id": "{{tenant}}",
+  "plot_id": "PLOT-A2",
+  "observed_at": "2026-06-18T09:30:00+08:00",
+  "metric": "leaf_injury_pct",
+  "value": 4.5,
+  "unit": "%",
+  "note": "样例观察值；由采集人确认后录入"
+}

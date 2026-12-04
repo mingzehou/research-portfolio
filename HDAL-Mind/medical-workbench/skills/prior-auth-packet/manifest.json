@@ -1,0 +1,19 @@
+{
+  "id": "prior-auth-packet",
+  "name": "事前授权材料核对",
+  "category": "行政文书",
+  "description": "根据操作者提供的支付方要求，整理申请材料清单和现有证据索引。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "要求清单",
+    "已有支持材料",
+    "缺失材料",
+    "需临床确认项",
+    "来源与版本"
+  ],
+  "risk": "medium"
+}

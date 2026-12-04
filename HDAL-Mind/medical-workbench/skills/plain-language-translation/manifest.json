@@ -1,0 +1,18 @@
+{
+  "id": "plain-language-translation",
+  "name": "患者材料通俗改写/翻译",
+  "category": "患者沟通",
+  "description": "把医生批准的材料改写成指定语言或易读版本，并保留关键医学含义待复核。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "目标语言与阅读风格",
+    "改写/译文",
+    "保留术语表",
+    "歧义/需专业译员确认项"
+  ],
+  "risk": "medium"
+}

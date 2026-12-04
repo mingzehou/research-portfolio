@@ -6,8 +6,8 @@ export function Home() {
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">科研计算 AI Agent 工作台</span>
-          <h1>从研究目标，<br />到可复现的结果。</h1>
-          <p>让自然语言、专业工具与研究数据，在同一个工作空间协同。</p>
+          <h1>科研分析工作台</h1>
+          <p>上传数据表，选择分析方法，核对参数后运行。图表和输入文件指纹保存在同一条记录里。</p>
           <div className="hero-actions"><a className="button primary" href="#workbench">进入工作台 <ArrowRight /></a><a className="text-link" href="#skills">探索 Skill <ArrowUpRight /></a></div>
         </div>
         <figure className="hero-visual">

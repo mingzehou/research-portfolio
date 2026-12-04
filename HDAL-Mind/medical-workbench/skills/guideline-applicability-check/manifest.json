@@ -1,0 +1,1 @@
+{"id":"guideline-applicability-check","name":"指南适用条件核对","category":"循证支持","description":"逐项对照用户提供的指南原文与病例已知信息，标明匹配、未提供或冲突，不生成诊疗建议。","requires_review":true,"input_types":["text","document"],"output_sections":["指南版本与来源","逐项条件核对","缺失/冲突信息","人工复核"],"risk":"中"}

@@ -1,0 +1,19 @@
+{
+  "id": "care-coordination",
+  "name": "照护协调待办",
+  "category": "临床流程",
+  "description": "从团队记录提取跨团队协作事项、依赖条件和待确认责任人。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "事项",
+    "涉及团队",
+    "前置条件",
+    "状态（原文）",
+    "责任人/截止时间缺口"
+  ],
+  "risk": "medium"
+}

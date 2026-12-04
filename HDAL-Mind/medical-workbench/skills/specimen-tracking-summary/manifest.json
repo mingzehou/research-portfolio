@@ -1,0 +1,1 @@
+{"id":"specimen-tracking-summary","name":"标本状态信息摘要","category":"临床流程","description":"从已提供记录中整理标本标识、记录状态和时间，不据此判断检验结果或处置。","requires_review":true,"input_types":["text","document"],"output_sections":["记录的标本信息","状态与时间来源","不一致项","人工核对字段"],"risk":"中"}

@@ -1,0 +1,1 @@
+{"id":"discharge-draft","name":"出院/门诊记录草拟","category":"临床文书","description":"按模板汇总明确给出的诊疗过程、检查和随访信息，空项标未提供。","requires_review":true,"input_types":["text","document"],"output_sections":["诊疗经过","检查摘要","用药（原文）","随访安排（原文）","未提供字段"],"risk":"high"}

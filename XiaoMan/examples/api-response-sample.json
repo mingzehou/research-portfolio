@@ -1,0 +1,59 @@
+{
+  "run_id": "run_demo_7f0217e8291c",
+  "trace_id": "trc_demo_0cb139af",
+  "intent": "machine_service",
+  "intent_label": "农机售后",
+  "risk": {
+    "level": "high",
+    "code": "machine_fault",
+    "queue": "农机技术支持",
+    "rationale": "故障可能影响作业或人员安全"
+  },
+  "identifiers": {"equipment_id": "MAQ-001"},
+  "skill": {
+    "name": "equipment_diagnosis",
+    "version": "1.0.0",
+    "title": "农机故障受理",
+    "execution": "completed_with_human_review",
+    "missing_fields": []
+  },
+  "facts": {
+    "equipment": {
+      "id": "MAQ-001",
+      "model": "垄虎机械 LH-1204 拖拉机（演示机型）",
+      "engine_hours": 628,
+      "warranty_until": "2027-03-15",
+      "synthetic": true
+    },
+    "warranty_until": "2027-03-15"
+  },
+  "missing_fields": [],
+  "next_steps": [
+    "设备保持停机，关闭发动机、拔下钥匙并切断动力输出；升起部件先锁定机械支撑，再由技术人员按机型说明书检查。",
+    "核对保修凭证、累计小时、作业工况与历史维修记录，由服务网点确认到场安排和所需备件。"
+  ],
+  "evidence": [
+    {
+      "id": "kb-agri-machinery-precheck",
+      "title": "农机报修：停机与隔离确认",
+      "citation": "[kb:kb-agri-machinery-precheck]",
+      "source": {
+        "source_org": "农业农村部农业机械化总站",
+        "source_title": "2022年‘三夏’‘双抢’农业生产农机检修技术指引",
+        "source_url": "https://njhs.moa.gov.cn/qcjxhtjxd/202205/t20220513_6399114.htm"
+      }
+    }
+  ],
+  "case": {
+    "id": "svc_demo_5ebac273",
+    "status": "open",
+    "priority": "high",
+    "payload": {"external_sync": "accepted_locally"}
+  },
+  "requires_human": true,
+  "auto_sent": false,
+  "reply_draft": "设备档案已调出，故障请求已进入农机技术支持队列。设备保持停机、拔下钥匙并切断动力输出，服务人员会核对现场工况和维修记录后安排检查。[kb:kb-agri-machinery-precheck]",
+  "usage": {"model": "machine-safety-template", "input_tokens": 0, "output_tokens": 0},
+  "guardrails": {"blocked": false, "flags": []},
+  "elapsed_ms": 42.6
+}

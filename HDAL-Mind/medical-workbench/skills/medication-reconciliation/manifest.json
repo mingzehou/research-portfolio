@@ -1,0 +1,1 @@
+{"id":"medication-reconciliation","name":"用药清单核对","category":"用药信息","description":"比对用户提供的用药清单与来源资料，整理重复、缺字段及需药师确认的问题。","requires_review":true,"input_types":["text","document"],"output_sections":["原始用药清单","缺失字段","需药师/医生确认项","引用来源"],"risk":"high"}

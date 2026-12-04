@@ -1,0 +1,19 @@
+{
+  "id": "referral-draft",
+  "name": "转诊/会诊申请草拟",
+  "category": "临床文书",
+  "description": "整理医生已提出的转诊目的、相关病史、检查与具体咨询问题。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "转诊原因（医生原文）",
+    "相关背景",
+    "检查/资料清单",
+    "咨询问题",
+    "缺失信息"
+  ],
+  "risk": "medium"
+}

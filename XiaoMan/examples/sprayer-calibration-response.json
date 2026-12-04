@@ -1,0 +1,13 @@
+{
+  "rate_l_ha": 240.0,
+  "target_rate_l_ha": 250.0,
+  "deviation_percent": -4.0,
+  "tolerance_percent": 10.0,
+  "status": "within_target",
+  "formula": "600 × 单喷头流量（L/min）÷ [作业速度（km/h）× 喷头间距（m）]",
+  "skill": {
+    "name": "sprayer_calibration",
+    "version": "1.0.0",
+    "title": "喷雾机流量校准"
+  }
+}

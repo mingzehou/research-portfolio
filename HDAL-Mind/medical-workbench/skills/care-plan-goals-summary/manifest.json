@@ -1,0 +1,1 @@
+{"id":"care-plan-goals-summary","name":"照护目标摘要","category":"照护协调","description":"整理患者、照护者和专业人员明确表达的目标与偏好，不替代共享决策或制定治疗计划。","requires_review":true,"input_types":["text","document"],"output_sections":["各方表达的目标","优先事项","意见差异","需确认的偏好"],"risk":"中"}

@@ -1,0 +1,1 @@
+{"id":"multidisciplinary-case-summary","name":"多学科病例摘要","category":"临床文书","description":"整合用户提供的多专业记录，区分各来源观点并标出未解决分歧，不输出综合诊断或处置方案。","requires_review":true,"input_types":["text","document","image"],"output_sections":["病例背景","按来源归纳观点","共识与分歧","待团队确认事项"],"risk":"中"}

@@ -1,0 +1,19 @@
+{
+  "id": "allergy-reconciliation",
+  "name": "过敏史来源核对",
+  "category": "临床文书",
+  "description": "并列整理病历、患者陈述与附件中出现的过敏信息和来源冲突。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "来源对照表",
+    "反应原文",
+    "时间/状态",
+    "不一致项",
+    "待确认问题"
+  ],
+  "risk": "medium"
+}

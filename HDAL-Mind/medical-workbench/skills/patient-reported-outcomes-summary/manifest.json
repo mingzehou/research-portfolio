@@ -1,0 +1,1 @@
+{"id":"patient-reported-outcomes-summary","name":"患者报告结局整理","category":"研究支持","description":"按量表原始记录和指定版本整理患者报告结局，不擅自解释临床意义或推导风险。","requires_review":true,"input_types":["text","document"],"output_sections":["工具与版本","原始作答/记录摘要","缺失项","解释限制与复核"],"risk":"中"}

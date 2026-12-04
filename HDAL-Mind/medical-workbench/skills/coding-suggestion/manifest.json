@@ -1,0 +1,18 @@
+{
+  "id": "coding-suggestion",
+  "name": "医疗编码候选项整理",
+  "category": "行政文书",
+  "description": "从已确认的临床文书中提取编码候选术语及其原文证据，供编码人员复核。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "候选术语",
+    "来源原句",
+    "缺少的编码要素",
+    "待编码员核对事项"
+  ],
+  "risk": "medium"
+}

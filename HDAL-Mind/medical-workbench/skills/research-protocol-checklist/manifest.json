@@ -1,0 +1,19 @@
+{
+  "id": "research-protocol-checklist",
+  "name": "研究方案一致性核对",
+  "category": "研究支持",
+  "description": "按上传的方案版本列出研究问题、访视、终点和数据采集项，帮助人工发现文本不一致。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "方案版本",
+    "研究目标/终点",
+    "访视时间点",
+    "入排标准引用",
+    "表述不一致/待PI确认项"
+  ],
+  "risk": "medium"
+}

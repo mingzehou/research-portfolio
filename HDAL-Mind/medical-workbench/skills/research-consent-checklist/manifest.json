@@ -1,0 +1,1 @@
+{"id":"research-consent-checklist","name":"研究同意材料核对清单","category":"研究支持","description":"依据研究团队提供的版本与清单核对材料项，不判断受试者是否具备同意能力或替代伦理审查。","requires_review":true,"input_types":["text","document"],"output_sections":["材料版本","清单逐项状态","缺失/版本冲突","授权人员复核"],"risk":"中"}

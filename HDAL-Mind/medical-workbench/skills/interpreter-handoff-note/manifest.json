@@ -1,0 +1,1 @@
+{"id":"interpreter-handoff-note","name":"口译交接摘要","category":"患者沟通","description":"整理沟通语言、口译需求和已确认的沟通事项，不替代合格医疗口译。","requires_review":true,"input_types":["text","audio"],"output_sections":["语言与沟通偏好","已传达信息","未解决沟通问题","交接注意事项"],"risk":"中"}

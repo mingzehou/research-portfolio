@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#f3f5f1"/>
+  <title>垄上服务台 · 农业装备与植保服务</title>
+  <link rel="stylesheet" href="/assets/styles.css"/><link rel="stylesheet" href="/assets/redesign.css"/><link rel="stylesheet" href="/assets/agriculture.css"/>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="垄上服务台首页"><span class="brand-mark">垄</span><span class="brand-name"><strong>垄上服务台</strong><small>农业装备 · 植保 · 研发</small></span></a>
+      <div class="workspace-switch"><span class="workspace-dot"></span><span>演示农服中心</span><span class="workspace-caret">⌄</span></div>
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-section">工作</span>
+        <a class="nav-link active" data-view="overview" href="#overview"><span class="nav-icon">▦</span><span>服务总览</span></a>
+        <a class="nav-link" data-view="assistant" href="#assistant"><span class="nav-icon">▤</span><span>智能接待</span></a>
+        <a class="nav-link" data-view="cases" href="#cases"><span class="nav-icon">◷</span><span>服务工单</span><span id="case-count" class="nav-count">0</span></a>
+        <span class="nav-section">产品与技术</span>
+        <a class="nav-link" data-view="equipment" href="#equipment"><span class="nav-icon">⚙</span><span>机具与备件</span></a>
+        <a class="nav-link" data-view="products" href="#products"><span class="nav-icon">▧</span><span>植保产品</span></a>
+        <a class="nav-link" data-view="trials" href="#trials"><span class="nav-icon">⌁</span><span>研发试验</span></a>
+        <span class="nav-section">工程管理</span>
+        <a class="nav-link" data-view="knowledge" href="#knowledge"><span class="nav-icon">▥</span><span>知识与标签</span></a>
+        <a class="nav-link" data-view="traces" href="#traces"><span class="nav-icon">⌘</span><span>运行追踪</span></a>
+        <a class="nav-link" data-view="evals" href="#evals"><span class="nav-icon">◉</span><span>场景评测</span></a>
+        <a class="nav-link" data-view="tools" href="#tools"><span class="nav-icon">⇄</span><span>接口与工具</span></a>
+        <a class="nav-link" data-view="audit" href="#audit"><span class="nav-icon">≡</span><span>审计记录</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-health"><i class="health-dot"></i><div><strong>服务正常</strong><small id="provider-label">本地规则与样例数据</small></div></div><a class="profile" href="#audit"><span class="avatar">农</span><span><strong>演示技术坐席</strong><small>本地工作区</small></span></a></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumbs"><span>垄上服务台</span><span class="crumb-slash">/</span><strong id="page-title">服务总览</strong></div><div class="top-actions"><span class="env-pill"><i></i><span id="data-mode">演示数据</span></span><button class="icon-button" id="refresh-button" title="刷新当前页面">↻</button><a class="help-button" href="/docs" title="打开 API 文档">API</a></div></header>
+      <div id="toast" class="toast" role="status"></div>
+
+      <section id="view-overview" class="view active-view">
+        <div class="page-heading"><div><div class="eyebrow">农业服务运营</div><h1>早上好，今天从哪块田开始？</h1><p>设备报修、植保标签核验和试验记录都在这里处理。</p></div><button class="primary-button" data-goto="assistant">＋ 新建服务请求</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>待处理工单</span><span class="stat-mark">工</span></div><div class="stat-value" id="metric-cases">—</div><div class="stat-foot">本地与企业服务队列</div></article>
+          <article class="stat-card"><div class="stat-top"><span>紧急事件</span><span class="stat-mark stat-warn">!</span></div><div class="stat-value" id="metric-urgent">—</div><div class="stat-foot">安全、环境与设备风险</div></article>
+          <article class="stat-card"><div class="stat-top"><span>在档机具</span><span class="stat-mark">机</span></div><div class="stat-value" id="metric-equipment">—</div><div class="stat-foot">含保养与维修记录</div></article>
+          <article class="stat-card"><div class="stat-top"><span>进行中的试验</span><span class="stat-mark">研</span></div><div class="stat-value" id="metric-trials">—</div><div class="stat-foot">方案版本与小区观察</div></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel activity-panel"><div class="panel-head"><div><div class="eyebrow">服务队列</div><h2>最近工单</h2></div><button class="text-button" data-goto="cases">查看全部 <span>→</span></button></div><div id="recent-cases" class="activity-list"><div class="empty-state">正在加载工单…</div></div></article>
+          <article class="panel feature-panel"><div class="panel-head"><div><div class="eyebrow">当前工作区</div><h2>数据连接</h2></div><span class="status-pill" id="backend-status">本地</span></div><div class="workspace-facts"><div><span>设备与工单</span><strong><i class="fact-dot"></i><span id="asset-source">演示数据</span></strong></div><div><span>农药登记</span><strong>官方查询入口 + 企业接口</strong></div><div><span>模型调用</span><strong id="model-name">确定性样例</strong></div><div><span>操作留痕</span><strong>运行追踪与审计记录</strong></div></div><a class="source-link" href="https://zzys.moa.gov.cn/gzjl/202401/t20240130_6446755.htm" target="_blank" rel="noreferrer">农业农村部农药登记查询说明 ↗</a></article>
+        </div>
+        <div class="bottom-grid"><article class="panel cases-panel"><div class="panel-head"><div><div class="eyebrow">快捷接待</div><h2>常见服务场景</h2></div><button class="text-button" data-goto="assistant">打开接待台 <span>→</span></button></div><div class="scenario-list">
+          <button class="scenario-card" data-scenario="machine"><span class="scenario-glyph green">01</span><span><strong>农机故障报修</strong><small>水温、液压、喷头、异响与作业异常</small></span><span class="scenario-arrow">→</span></button>
+          <button class="scenario-card" data-scenario="label"><span class="scenario-glyph blue">02</span><span><strong>农药登记与标签</strong><small>核对作物、防治对象、剂量与安全间隔期</small></span><span class="scenario-arrow">→</span></button>
+          <button class="scenario-card" data-scenario="exposure"><span class="scenario-glyph amber">03</span><span><strong>安全与环境事件</strong><small>人员暴露、药害漂移、设备伤害快速分流</small></span><span class="scenario-arrow">→</span></button>
+          <button class="scenario-card" data-scenario="trial"><span class="scenario-glyph violet">04</span><span><strong>田间试验记录</strong><small>项目、批次、小区、时间和观察指标</small></span><span class="scenario-arrow">→</span></button>
+          <button class="scenario-card" data-scenario="maintenance"><span class="scenario-glyph green">05</span><span><strong>保养节点查询</strong><small>对照机具工时与厂家维护计划</small></span><span class="scenario-arrow">→</span></button>
+          <button class="scenario-card" data-scenario="calibration"><span class="scenario-glyph blue">06</span><span><strong>喷雾机流量校准</strong><small>按流量、速度和喷头间距计算喷液量</small></span><span class="scenario-arrow">→</span></button>
+        </div></article><article class="queue-note"><span class="queue-note-index">处理节奏</span><strong>查设备、对标签、留证据。</strong><p>一条请求里同时保留现场描述、企业数据、知识来源和下一步任务，坐席可以接着处理。</p><button class="text-button" data-goto="knowledge">打开技术知识 <span>→</span></button></article></div>
+      </section>
+
+      <section id="view-assistant" class="view"><div class="page-heading compact"><div><div class="eyebrow">统一服务入口</div><h1>智能接待</h1><p>写下作业现场的问题或产品编号，系统会并行查找相关设备、库存、试验和知识记录。</p></div><div class="review-only"><span>●</span> 工单可自动登记 · 对外回复由坐席确认</div></div>
+        <div class="copilot-layout agri-copilot-layout"><aside class="conversation-rail panel"><div class="rail-head"><div><div class="eyebrow">服务队列</div><h3>最近处理</h3></div><button id="refresh-cases" class="small-primary">↻ 刷新</button></div><div id="assistant-cases" class="conversation-list"></div><div class="rail-samples"><div class="eyebrow">演示场景</div><button data-fill="MAQ-001 作业中水温报警，发动机温度偏高，帮我报修"><b>机</b> 拖拉机过热 <span>报修</span></button><button data-fill="DEMO-REG-PL-001 登记证在玉米上能用吗？请查标签"><b>药</b> 标签核验 <span>登记证</span></button><button data-fill="打药后头晕恶心，药液溅进眼睛"><b>急</b> 疑似药剂暴露 <span>紧急</span></button><button data-fill="TRIAL-RICE-26-01 的小区观察记录怎么补录？"><b>研</b> 试验记录 <span>方案</span></button></div></aside>
+          <section class="chat-panel panel"><div class="chat-header"><div class="chat-order-icon">农</div><div><strong id="chat-title">新的服务请求</strong><small id="chat-subtitle">农机 · 植保 · 研发 · 销售</small></div><div class="chat-header-right"><span class="read-only-tag">工具按权限运行</span><button class="icon-button" id="clear-chat" title="新建会话">＋</button></div></div><div id="chat-messages" class="chat-messages"><div class="welcome-card"><div class="welcome-asterisk">田</div><h2>描述一条现场问题</h2><p>例如：“MAQ-001 水温报警，帮我报修”或“登记证号 PD……在水稻上登记了什么用途？”</p></div></div><div class="composer-wrap"><div class="composer-tools"><span>服务描述</span><span>Ctrl + Enter 提交</span></div><form id="message-form" class="composer"><textarea id="message-input" rows="2" placeholder="输入机具编号、农药登记证号、试验编号或现场问题…" required></textarea><button class="send-button" type="submit" aria-label="分析请求">↑</button></form><div class="composer-disclaimer">系统生成核验清单与工单草稿；施药与维修操作按核准标签、机具说明书和岗位授权执行。</div></div></section>
+          <aside id="evidence-panel" class="evidence-panel panel"><div class="evidence-placeholder"><span>查</span><strong>现场依据</strong><p>提交请求后，这里会展示设备记录、登记标签来源、研发资料和风险路由。</p></div></aside>
+        </div>
+      </section>
+
+      <section id="view-cases" class="view"><div class="page-heading compact"><div><div class="eyebrow">服务运营</div><h1>服务工单</h1><p>设备故障、安全事件与质量投诉统一排队，按优先级跟进。</p></div><button class="secondary-button" id="refresh-case-page">↻ 刷新工单</button></div><div class="case-tools"><label class="case-search"><span>⌕</span><input id="case-search" type="search" placeholder="搜索主题、编号、设备或描述" aria-label="搜索工单"/></label><div class="case-filters" role="group" aria-label="工单筛选"><button class="filter-chip active" data-case-filter="all" aria-pressed="true">全部 <b id="case-filter-all">0</b></button><button class="filter-chip" data-case-filter="urgent" aria-pressed="false">紧急 <b id="case-filter-urgent">0</b></button><button class="filter-chip" data-case-filter="missing" aria-pressed="false">待补信息 <b id="case-filter-missing">0</b></button><button class="filter-chip" data-case-filter="sync" aria-pressed="false">待同步 <b id="case-filter-sync">0</b></button></div></div><div id="case-detail" class="panel case-detail hidden"></div><div id="case-table" class="panel table-panel"></div></section>
+
+      <section id="view-equipment" class="view"><div class="page-heading compact"><div><div class="eyebrow">设备与供应链</div><h1>机具与备件</h1><p>设备档案、历史维修、保养节点与服务站库存。</p></div><span class="mode-chip" id="equipment-mode">演示企业数据</span></div><div id="equipment-list" class="asset-grid"></div><div class="panel table-panel inventory-panel"><div class="panel-head"><div><div class="eyebrow">服务站</div><h2>备件库存</h2></div></div><div id="parts-list"></div></div></section>
+
+      <section id="view-products" class="view"><div class="page-heading compact"><div><div class="eyebrow">植保产品支持</div><h1>登记产品</h1><p>演示目录与官方登记查询入口分开展示；每条标签信息保留来源和核验时间。</p></div><a class="primary-button" href="https://www.chinapesticide.org.cn/" target="_blank" rel="noreferrer">打开中国农药信息网 ↗</a></div><div id="pesticide-list" class="product-grid"></div><div class="panel table-panel inventory-panel"><div class="panel-head"><div><div class="eyebrow">销售订单</div><h2>近期订单</h2></div></div><div id="sales-orders"></div></div></section>
+
+      <section id="view-trials" class="view"><div class="page-heading compact"><div><div class="eyebrow">研发协作</div><h1>田间试验</h1><p>查看方案版本和样品批次，按项目、地块与观察指标补充原始记录。</p></div><a class="source-link" href="https://zzys.moa.gov.cn/gsgg/202202/t20220216_6388835.htm" target="_blank" rel="noreferrer">登记试验质量规范 ↗</a></div><div id="trial-list" class="trial-grid"></div><article class="panel observation-panel"><div class="panel-head"><div><div class="eyebrow">数据采集</div><h2>新增观察记录</h2></div><span class="mode-chip">写入审计</span></div><form id="trial-observation-form" class="observation-form"><label>试验项目<select name="trial_id" id="trial-select" required></select></label><label>地块 / 小区<input name="plot_id" value="PLOT-A2" required maxlength="100"/></label><label>观察时间<input name="observed_at" type="datetime-local" required/></label><label>指标名称<input name="metric" value="leaf_injury_pct" required maxlength="100"/></label><label>观测值<input name="value" type="number" step="any" required/></label><label>单位<input name="unit" value="%" required maxlength="32"/></label><label class="note-field">现场记录<input name="note" placeholder="天气、植株长势、异常情况等" maxlength="2000"/></label><button class="primary-button" type="submit">保存观察值</button></form></article></section>
+
+      <section id="view-knowledge" class="view"><div class="page-heading compact"><div><div class="eyebrow">技术知识库</div><h1>知识与标签</h1><p>制度、机具检修指引、登记试验规范和安全流程，按来源、主题与内容一起检索。</p></div><span class="mode-chip">混合检索 · 来源可追溯</span></div><div class="knowledge-layout"><article class="panel knowledge-search"><div class="panel-head"><div><div class="eyebrow">资料检索</div><h2>查找作物、设备和规则</h2></div></div><form id="knowledge-search-form" class="search-line"><input id="knowledge-query" placeholder="例如：拖拉机水温报警停机检查"/><button class="primary-button" type="submit">查找 →</button></form><div id="knowledge-results" class="search-results"><div class="empty-state">检索结果会显示正文摘要、融合得分与原始来源。</div></div></article><article class="panel knowledge-form-panel"><div class="panel-head"><div><div class="eyebrow">团队资料</div><h2>添加内部知识</h2></div></div><form id="knowledge-form" class="stack-form"><label>标题<input name="title" required maxlength="200" placeholder="机型保养规程名称"/></label><label>类别<select name="kind"><option value="machine_sop">农机 SOP</option><option value="regulatory">登记与法规</option><option value="safety">安全流程</option><option value="research_sop">研发试验</option><option value="sales_sop">销售服务</option><option value="warranty_policy">质量与保修</option></select></label><label>内容<textarea name="content" rows="4" required placeholder="记录适用机型/作物、版本、步骤和负责人"></textarea></label><label>来源链接<input name="source_url" type="url" placeholder="https://…"/></label><button class="primary-button" type="submit">保存资料</button></form></article></div><div id="knowledge-list" class="knowledge-cards"></div></section>
+
+      <section id="view-traces" class="view"><div class="page-heading compact"><div><div class="eyebrow">Agent 工程</div><h1>运行追踪</h1><p>查看意图分类、风险路由、数据工具、知识来源与生成耗时。</p></div><button class="secondary-button" id="refresh-traces">↻ 刷新记录</button></div><div class="panel table-panel"><div id="trace-table"></div></div><div id="trace-detail" class="panel detail-panel hidden"></div></section>
+
+      <section id="view-evals" class="view"><div class="page-heading compact"><div><div class="eyebrow">质量控制</div><h1>场景评测</h1><p>检查工单路由、关键事实、人工复核、标签边界和引用来源。</p></div><div class="eval-actions"><select id="eval-dataset" aria-label="评测场景集"><option value="agriculture-core">日常场景 · 11 项</option><option value="agriculture-hard">边界场景 · 13 项</option></select><button id="run-eval" class="primary-button">▶ 运行评测</button></div></div><div class="eval-banner"><div class="eval-symbol">测</div><div><strong>农业服务回归集</strong><p>覆盖报修、标签、校准、批次、保修和退换流程；边界集加入缺字段、未知记录、异常测量与紧急事件。</p></div></div><div id="eval-result" class="eval-result"></div><div id="dataset-list" class="dataset-list"></div></section>
+
+      <section id="view-tools" class="view"><div class="page-heading compact"><div><div class="eyebrow">集成与权限</div><h1>接口与工具</h1><p>工具只使用固定参数和租户路径。报修请求生成服务工单并保留同步状态。</p></div><span class="mode-chip">REST · MCP · OpenAI 兼容</span></div><div id="tool-catalog" class="tool-grid"></div><article class="panel integration-panel"><div class="eyebrow">企业接入</div><h2>模型、设备和业务数据</h2><p>在项目根目录的 <code>.env</code> 配置兼容模型与农服 REST 地址。接口字段与鉴权要求见部署手册。</p><a href="/docs" target="_blank" rel="noreferrer">查看 OpenAPI 端点 ↗</a></article></section>
+
+      <section id="view-audit" class="view"><div class="page-heading compact"><div><div class="eyebrow">可追溯记录</div><h1>审计记录</h1><p>服务工单、研发数据、坐席反馈与策略变更。</p></div></div><div class="panel table-panel"><div id="audit-table"></div></div></section>
+      <footer class="app-footer"><span>垄上农业服务台</span><span>本地样例与引用来源可在“知识与标签”查看</span></footer>
+    </main>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

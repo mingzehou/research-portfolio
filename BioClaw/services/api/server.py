@@ -29,6 +29,12 @@ class Application:
                 'embedding':bool(self.model.key and self.model.embedding_model),'version':'1.0.0'}
         if path=='/api/skills':
             return {'items':self.skills.list()}
+        if path.startswith('/api/skills/') and path.endswith('/evaluate'):
+            slug=path.split('/')[-2]
+            return self.skills.evaluate(slug)
+        if path.startswith('/api/skills/') and path.endswith('/history'):
+            slug=path.split('/')[-2]
+            return {'items':self.skills.history(slug)}
         if path=='/api/sessions':
             return {'items':self.store.rows('SELECT * FROM sessions ORDER BY created DESC')}
         if path=='/api/workspace':
@@ -45,7 +51,7 @@ class Application:
             return self.agent.example(session,body.get('slug','heatmap'))
         if path=='/api/plans':
             return self.agent.plan(session,body['goal'],body.get('mode','auto'),body.get('fileIds',[]),
-                body.get('slug'),body.get('parameters'),body.get('useModel') is True)
+                body.get('slug'),body.get('parameters'),body.get('useModel') is True,body.get('skillChain'))
         if path=='/api/execute':
             return self.agent.execute(session,body['planId'],body['digest'],body.get('approvedFiles',[]),body.get('approved'))
         if path=='/api/rerun':
@@ -54,6 +60,8 @@ class Application:
             return self.skills.set_state(body['slug'],body['action'])
         if path=='/api/skills/import':
             return self.skills.import_zip(body['content'],body.get('sha256',''))
+        if path=='/api/skills/scaffold':
+            return self.skills.scaffold(body)
         if path=='/api/knowledge':
             return self.knowledge.index(session,body['name'],body['content'])
         if path=='/api/knowledge/search':

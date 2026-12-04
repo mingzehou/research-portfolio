@@ -1,0 +1,19 @@
+{
+  "id": "consent-summary",
+  "name": "知情同意材料要点摘要",
+  "category": "患者沟通",
+  "description": "基于正式同意文件总结目的、流程、风险、替代方案与联系人信息供沟通前复核。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "文件版本",
+    "目的/流程",
+    "已列明风险与替代方案",
+    "费用/隐私要点（若存在）",
+    "需当面解释项"
+  ],
+  "risk": "medium"
+}

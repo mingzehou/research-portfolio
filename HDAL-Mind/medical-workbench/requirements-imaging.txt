@@ -1,0 +1,5 @@
+# Install a PyTorch build matching the target computer's OS, Python and CUDA first:
+# https://pytorch.org/get-started/locally/
+numpy>=1.26,<3
+nibabel>=5.2,<6
+PyYAML>=6.0,<7

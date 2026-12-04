@@ -1,0 +1,1 @@
+{"id":"mri-observation","name":"MRI 影像观察草稿","category":"医学影像","description":"仅描述已授权 2D 影像中模型可见内容，并明确序列、方向和图像限制。","requires_review":true,"input_types":["image"],"output_sections":["输入影像信息","可见征象","图像质量限制","待影像科医师核对"],"risk":"high"}

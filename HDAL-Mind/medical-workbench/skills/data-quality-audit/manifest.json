@@ -1,0 +1,1 @@
+{"id":"data-quality-audit","name":"临床数据质量审阅","category":"研究支持","description":"按照用户给定数据字典检查字段空缺、格式和内部一致性，不自动修正原始临床记录。","requires_review":true,"input_types":["text","document"],"output_sections":["检查规则","发现的问题","原始值与位置","建议人工核对"],"risk":"中"}

@@ -1,0 +1,19 @@
+{
+  "id": "pathology-report-structuring",
+  "name": "病理报告结构化摘录",
+  "category": "临床文书",
+  "description": "从已签署病理文本中提取标本、诊断原文、关键描述和检测字段。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "标本/部位",
+    "诊断原文",
+    "描述字段",
+    "检测与结果",
+    "缺失/待病理科确认项"
+  ],
+  "risk": "medium"
+}

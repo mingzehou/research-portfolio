@@ -1,0 +1,18 @@
+{
+  "id": "visit-question-list",
+  "name": "复诊问题清单",
+  "category": "患者沟通",
+  "description": "将患者/照护者提出的问题归类成就诊时可讨论的清单。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "患者问题原文",
+    "主题分组",
+    "需要带来的资料",
+    "待医护人员补充的问题"
+  ],
+  "risk": "medium"
+}

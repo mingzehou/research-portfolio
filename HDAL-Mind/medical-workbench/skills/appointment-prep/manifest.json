@@ -1,0 +1,19 @@
+{
+  "id": "appointment-prep",
+  "name": "预约前资料准备清单",
+  "category": "照护协调",
+  "description": "基于预约类型与机构提供的准备说明，整理患者需携带或团队需预先查看的资料。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "预约目的（操作者提供）",
+    "已有资料",
+    "缺失文件",
+    "患者需确认事项",
+    "联系机构待办"
+  ],
+  "risk": "medium"
+}

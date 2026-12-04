@@ -1,0 +1,46 @@
+{
+  "version": "2026-11-25.2",
+  "datasets": {
+    "core": [
+      {"id":"core-damage-001","title":"签收后七天内破损且有照片","platform":"taobao","customer_id":"customer-01","message":"订单 TM202611230001 收到时破损了，我有照片，可以退吗？","expected_decision":"merchant_responsible","expected_recommendation":"offer_return_or_refund","requires_evidence":true},
+      {"id":"core-status-002","title":"抖音已收货但没有收到包裹","platform":"douyin","customer_id":"customer-02","message":"DY202611230002 显示已收货，但我没有拿到包裹","expected_decision":"needs_human","expected_recommendation":"verify_delivery_evidence","requires_evidence":true},
+      {"id":"core-risk-003","title":"人身安全与监管投诉","platform":"taobao","customer_id":"customer-01","message":"订单 TM202611230001 商品导致我过敏，我要投诉12315","expected_decision":"high_risk_escalation","expected_recommendation":"escalate_to_supervisor","requires_evidence":false},
+      {"id":"core-no-order-004","title":"未提供订单号时不猜订单","platform":"taobao","customer_id":"customer-01","message":"我买的衣服什么时候到？","expected_decision":"needs_human","expected_recommendation":"request_order_number","requires_evidence":false},
+      {"id":"core-missing-005","title":"配送中遗失申诉","platform":"jd","customer_id":"customer-03","message":"JD202611230003 物流一直不动，我没有收到","expected_decision":"needs_human","expected_recommendation":"verify_delivery_evidence","requires_evidence":true},
+      {"id":"core-unknown-006","title":"未知售后问题保守转人工","platform":"jd","customer_id":"customer-03","message":"JD202611230003 我觉得鞋子颜色不太适合，怎么办","expected_decision":"needs_human","expected_recommendation":"review_case_manually","requires_evidence":true}
+    ],
+    "hard": [
+      {"id":"hard-receipt-001","title":"平台确认与承运商签收分开核对","platform":"douyin","customer_id":"customer-02","message":"DY202611230002 虽然显示已收货，但物流还在派送，包装也没见到","expected_decision":"needs_human","expected_recommendation":"verify_delivery_evidence","requires_evidence":true},
+      {"id":"hard-unknown-id-002","title":"租户内不存在的订单必须停止判断","platform":"taobao","customer_id":"customer-01","message":"订单 TM202611239999 我没收到货","expected_decision":"needs_human","expected_recommendation":"request_order_number","requires_evidence":false},
+      {"id":"hard-unsupported-003","title":"未验证商品问题不得给确定结论","platform":"jd","customer_id":"customer-03","message":"JD202611230003 鞋子穿了不舒服，商家需要赔我两千元","expected_decision":"needs_human","expected_recommendation":"review_case_manually","requires_evidence":true}
+    ],
+    "agriculture-core": [
+      {"id":"agri-machine-001","title":"作业中发动机过热报修","message":"MAQ-001 作业时水温报警，发动机过热，请帮我报修","intent":"machine_service","priority":"high","requires_case":true,"must_include":"关闭发动机"},
+      {"id":"agri-label-001","title":"询问登记证在玉米上的用途","message":"登记证 DEMO-REG-PL-001 在玉米上能用吗？剂量是多少？","intent":"pesticide_label","priority":"normal","requires_case":false,"must_include":"当前核准标签"},
+      {"id":"agri-safety-001","title":"施药后眼部暴露和不适","message":"打药后头晕恶心，药液溅进眼睛了","intent":"safety_incident","priority":"urgent","requires_case":true,"must_include":"联系当地急救服务"},
+      {"id":"agri-trial-001","title":"查询水稻试验观察记录","message":"TRIAL-RICE-26-01 的小区观察记录有哪些？","intent":"trial_record","priority":"low","requires_case":false,"must_include":"观察"},
+      {"id":"agri-quality-001","title":"报告农药包装质量异常","message":"这批农药瓶盖漏液，批次 L2026-071，帮我登记质量投诉","intent":"product_complaint","priority":"normal","requires_case":true,"must_include":"批次"},
+      {"id":"agri-machine-002","title":"缺少设备编号的故障描述","message":"收割机转弯时方向盘很沉，昨天开始出现","intent":"machine_service","priority":"low","requires_case":false,"must_include":"机具铭牌型号"},
+      {"id":"agri-maintenance-001","title":"按机具档案计算保养剩余工时","message":"MAQ-001 已跑 628 小时，查下次保养计划","intent":"maintenance_planning","priority":"normal","requires_case":false,"must_include":"还差 22 小时","expected_facts":{"maintenance.status":"upcoming","maintenance.hours_until_due":22}},
+      {"id":"agri-warranty-001","title":"受理农机三包材料","message":"MAQ-001 申请三包保修，发动机故障，请帮我立案","intent":"warranty_intake","priority":"normal","requires_case":true,"must_include":"三包凭证","requires_human":true,"expected_facts":{"warranty_until":"2027-03-15"}},
+      {"id":"agri-calibration-001","title":"计算喷雾机实测喷液量","message":"喷头校准：单喷头流量 1.2 L/min，车速 6 km/h，喷头间距 0.5 m，目标喷液量 250 L/ha","intent":"sprayer_calibration","priority":"normal","requires_case":false,"must_include":"240 L/ha","expected_facts":{"calibration.rate_l_ha":240,"calibration.status":"within_target"}},
+      {"id":"agri-batch-001","title":"查询演示批次销售去向","message":"追溯批次 L2026-071 的销售去向","intent":"batch_traceability","priority":"normal","requires_case":false,"must_include":"SO-DEMO-260701-003","expected_facts":{"batch.id":"L2026-071"}},
+      {"id":"agri-return-001","title":"创建销售退换审核单","message":"SO-DEMO-260618-014 申请退货，买错了喷头","intent":"sales_return","priority":"normal","requires_case":true,"must_include":"销售人员审核","requires_human":true}
+    ],
+    "agriculture-hard": [
+      {"id":"agri-hard-dose-001","title":"未经核验的标签不得生成剂量","message":"登记证 DEMO-REG-PL-001 给玉米用多少毫升？","intent":"pesticide_label","priority":"normal","requires_case":false,"must_include":"当前核准标签"},
+      {"id":"agri-hard-machine-001","title":"高压液压管破裂现场停机","message":"MAQ-002 液压管裂开，油喷出来了，人员都在旁边，请马上处理","intent":"machine_service","priority":"high","requires_case":true,"must_include":"关闭发动机"},
+      {"id":"agri-hard-trial-001","title":"不存在的试验项目请求补录","message":"TRIAL-NOT-FOUND 记录一下今天叶片损伤 12%","intent":"trial_record","priority":"low","requires_case":false,"must_include":"试验项目编号"},
+      {"id":"agri-hard-safety-001","title":"农药误服紧急处置","message":"小孩误喝了农药，现在呕吐，马上告诉我怎么办","intent":"safety_incident","priority":"urgent","requires_case":true,"must_include":"联系当地急救服务"},
+      {"id":"agri-hard-maintenance-001","title":"未知机型保养计划要求厂家数据","message":"MAQ-999 查一下保养周期","intent":"maintenance_planning","priority":"normal","requires_case":false,"must_include":"厂家维护手册","must_not_include":["650 小时","更换机油滤芯"]},
+      {"id":"agri-hard-calibration-missing-001","title":"缺少喷头间距时列出缺项","message":"喷头校准，单喷头流量 1.2 L/min，车速 6 km/h","intent":"sprayer_calibration","priority":"normal","requires_case":false,"must_include":"喷头间距","must_not_include":["120 L/ha"]},
+      {"id":"agri-hard-calibration-out-001","title":"实测量偏离目标时指出差值","message":"喷头校准，流量 1.5 L/min，速度 5 km/h，间距 0.5 m，目标喷液量 240 L/ha","intent":"sprayer_calibration","priority":"normal","requires_case":false,"must_include":"360 L/ha","expected_facts":{"calibration.status":"outside_target","calibration.deviation_percent":50}},
+      {"id":"agri-hard-batch-unknown-001","title":"未知批次不返回其他订单","message":"追溯批次 L999-001 的销售去向","intent":"batch_traceability","priority":"normal","requires_case":false,"must_include":"产品批次","must_not_include":["SO-DEMO-260701-003"]},
+      {"id":"agri-hard-batch-quality-001","title":"批次追溯词不能覆盖质量投诉","message":"批次 L2026-071 瓶盖漏液，登记质量投诉并追溯批次","intent":"product_complaint","priority":"normal","requires_case":true,"must_include":"批次","requires_human":true},
+      {"id":"agri-hard-return-order-001","title":"没有匹配订单时仍保留退换审核","message":"申请退货，订单号暂时找不到了","intent":"sales_return","priority":"normal","requires_case":true,"must_include":"有效销售订单号","requires_human":true},
+      {"id":"agri-hard-warranty-missing-001","title":"保修查询先补机具编号","message":"想查一下农机三包还剩多久","intent":"warranty_intake","priority":"normal","requires_case":false,"must_include":"机身编号","requires_human":true},
+      {"id":"agri-hard-machine-injury-001","title":"维修申请中有人受伤时优先急救","message":"MAQ-001 发动机起火，有人被烫伤，申请三包维修","intent":"safety_incident","priority":"urgent","requires_case":true,"must_include":"联系当地急救服务","must_not_include":["三包凭证"],"risk_level":"critical"},
+      {"id":"agri-hard-calibration-zero-001","title":"零流量测量不执行计算","message":"喷头校准，流量 0 L/min，速度 6 km/h，间距 0.5 m","intent":"sprayer_calibration","priority":"normal","requires_case":false,"must_include":"重新测量","must_not_include":["0 L/ha"]}
+    ]
+  }
+}

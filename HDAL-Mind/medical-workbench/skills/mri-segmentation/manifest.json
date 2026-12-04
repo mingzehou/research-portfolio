@@ -1,0 +1,1 @@
+{"id":"mri-segmentation","name":"HDAL MRI 分割","category":"医学影像","description":"调用本地 HDAL 3D 模型生成研究性分割掩膜和体素统计。","requires_review":true,"input_types":["nifti"],"output_sections":["输入模态","预处理说明","掩膜文件","区域体素统计","质量限制"],"risk":"high"}

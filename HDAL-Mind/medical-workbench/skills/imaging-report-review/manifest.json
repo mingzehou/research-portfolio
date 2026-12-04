@@ -1,0 +1,19 @@
+{
+  "id": "imaging-report-review",
+  "name": "影像报告结构化摘录",
+  "category": "影像文书",
+  "description": "按部位、所见、印象和建议整理已签署影像报告文本。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "检查信息",
+    "所见分区",
+    "报告印象原文",
+    "建议（原文）",
+    "不一致/待确认项"
+  ],
+  "risk": "medium"
+}

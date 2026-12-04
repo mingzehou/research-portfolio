@@ -1,0 +1,19 @@
+{
+  "id": "adverse-event-summary",
+  "name": "不良事件叙述整理",
+  "category": "研究支持",
+  "description": "把报告者提供的不良事件信息按时间、来源和已知处置组织成草稿。",
+  "requires_review": true,
+  "input_types": [
+    "text",
+    "document"
+  ],
+  "output_sections": [
+    "事件叙述",
+    "时间线",
+    "已知结局",
+    "报告者原话",
+    "缺失字段"
+  ],
+  "risk": "medium"
+}

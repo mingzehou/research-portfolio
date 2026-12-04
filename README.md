@@ -1,13 +1,36 @@
-# Research Portfolio
+# 项目作品集总览
 
-This repository brings together two projects:
+本作品集包含三个可独立运行的 AI 智能体（Agent）与科研工程项目，分别面向**科研计算（BioClaw）**、**医疗影像辅助研究（HDAL-Mind）**和**农业业务服务（XiaoMan）**三大垂直专业场景。
 
-## BioClaw
+三个项目均围绕“大模型如何安全、可控、可追溯地接入真实专业工作流”展开系统级设计与工程实现：通过结构化 Skill 规范任务边界，通过受限工具调用与 MCP 协议连接底层计算或业务系统，通过混合检索与知识图谱提供循证依据，并通过人工审批、输出护栏与审计日志保障最终结果的可核验性。
 
-A local research workflow workspace with skill routing, reviewable execution plans, analysis tools, and session history. See [BioClaw](BioClaw/README.md) for setup, architecture, and implementation details.
+---
 
-## HDAL
+## 一、项目一览
 
-Code for the HDAL experiments reported in the paper, including SMU-Net, GSS, RFNet, and mmFormer baselines. See [HDAL](HDAL/README.md) for the experiment layout.
+| 项目 | 应用方向 | 核心内容 | 主要技术栈 | 详细文档 |
+| --- | --- | --- | --- | --- |
+| **BioClaw** | 科研计算 Agent 工作台 | Skill 路由与流水线组合、结构化计划审批、本地分析执行、父子切片混合检索与运行复现 | React / TypeScript / Python / SQLite / Tool Calling / Hybrid RAG | [BioClaw.md](BioClaw.md) |
+| **HDAL-Mind** | 缺失模态 MRI 与医疗辅助研究 | 缺失模态脑肿瘤分割（HDAL-SMU）、MCP 几何量化、循证 GraphRAG 推理与复核门控病例记忆 | PyTorch / React / TypeScript / Python / MCP / GraphRAG / SQLite | [HDAL-Mind.md](HDAL-Mind.md) |
+| **XiaoMan（垄上服务台）** | 农业业务型 Agent 工作台 | 13 个农业场景 Skills、分层风控与受限函数调用、隐私脱敏记忆、租户级混合检索与双维度评测 | Python 3.11 / FastAPI / Pydantic / SQLite / Vanilla JS / Docker | [XiaoMan.md](XiaoMan.md) |
 
-The projects are kept in separate directories because they have different purposes and setup requirements.
+---
+
+## 二、各项目核心解决的问题与实现要点
+
+### 1. [BioClaw：面向科研计算的智能体工作台](BioClaw.md)
+针对生信分析中工具链碎片化、输入契约异构、非受控代码执行风险高及实验过程难以复现的问题，BioClaw 构建了涵盖 48 个标准化生信 Skill 的统一工作台。系统支持本地启发式与模型 Tool Calling 双轨路由，以及 2–5 个 Skill 的顺序流水线编排；所有计算均须经“结构化计划 + 文件权限确认”后触发，并将文件指纹、Skill 指纹、参数与结果图表持久化至 SQLite，支持一键导出与精确重跑。
+
+### 2. [HDAL-Mind：融合缺失模态 MRI 分割与循证 GraphRAG 的医疗辅助研究系统](HDAL-Mind.md)
+针对临床脑肿瘤 MRI 模态缺失导致分割精度退化、且底层掩膜结果与临床辅助研究流程脱节的问题，HDAL-Mind 在算法层设计了联合指标层动态平衡（ALE）与亚区域层方差不确定性加权（VUW）的 HDAL 分割模块，并完成多基线对比与消融验证；在系统层打通“影像分割推理 → MCP 几何量化 → 循证 GraphRAG 多跳溯源 → 辅助报告草稿生成 → 人工复核准入”的端到端工作流，有效约束模型幻觉并保障辅助结论可核验。
+
+### 3. [XiaoMan（垄上服务台）：面向农业多场景的业务型 Agent 工作台](XiaoMan.md)
+针对农业一线反馈非结构化、业务场景跨度大、高风险决策容错率低及多租户数据隔离需求，XiaoMan 设计了 13 个版本化农业场景 Skills 以自动化抽取关键事实并识别缺项；在安全机制上采用前置隐私脱敏、高风险确定性应急路由、低风险白名单只读工具调用及输出引用校验护栏；同时构建了涵盖 24 个业务/边界案例的场景评测集与基于 Recall@K、MRR 的检索基准评测体系。
+
+---
+
+## 三、共性工程设计原则
+
+1. **受控规划与权限边界**：三个项目均将大语言模型的能力限定在“意图解析、工具路由与基于证据的草稿生成”范围内，通过结构化计划审批（BioClaw）、白名单工具与医生复核（HDAL-Mind）以及分层风控规则与输出护栏（XiaoMan）守住系统安全底线。
+2. **全链路可追溯与可复现**：输入文件指纹、Skill 版本事件、知识检索出处、GraphRAG 多跳推理路径、工具调用参数及运行 Trace 均作为核心元数据持久化存储，支持审计回放与结果复查。
+3. **离线可用与模块化解耦**：核心工作流在无外部云端模型密钥时均可依托本地启发式规则、确定性哈希向量与本地适配器完整运行；接入 OpenAI 兼容模型或本地 Ollama 服务后可进一步增强语义理解与生成能力。
